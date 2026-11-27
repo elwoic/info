@@ -23,6 +23,7 @@
       --border: #B8D4EE;
       --required: #C0392B;
       --success: #1A7A4A;
+      --success-bg: #EAF7F0;
       --warn: #7A5000;
       --warn-bg: #FFF8E6;
       --font-ml: 'Noto Sans Malayalam', sans-serif;
@@ -83,10 +84,11 @@
     body.lang-en .btn-primary { font-family: var(--font-en); }
     .btn-primary:hover { background: var(--blue-mid); }
     .btn-primary:active { background: #144e80; }
-    .btn-primary.loading { background: var(--blue-mid); pointer-events: none; opacity: 0.82; }
+    .btn-primary.loading, .btn-primary:disabled { background: var(--blue-mid); pointer-events: none; opacity: 0.65; }
     .btn-secondary { padding: 9px 14px; border: 1px solid var(--blue); background: var(--white); color: var(--blue); font-weight: 600; cursor: pointer; font-size: 13px; font-family: var(--font-ml); transition: background 0.15s; }
     body.lang-en .btn-secondary { font-family: var(--font-en); }
     .btn-secondary:hover { background: var(--blue-light); }
+    .btn-secondary:disabled { opacity: 0.55; pointer-events: none; }
     .field-group { margin-bottom: 15px; }
     .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
     .field-label .req { color: var(--required); margin-left: 2px; }
@@ -124,6 +126,47 @@
     .form-notice { border: 1px solid var(--border); border-left: 3px solid var(--blue); background: var(--blue-light); padding: 10px 14px; font-size: 13px; color: var(--text-sub); margin-bottom: 14px; line-height: 1.55; }
     .submit-error { background: #FDE8E8; border: 1px solid #C0392B; color: #7B1212; padding: 11px 14px; font-size: 13px; margin-bottom: 12px; display: none; font-family: var(--font-en); line-height: 1.5; }
     .submit-error.visible { display: block; }
+
+    /* ── Verification Box Styles ── */
+    .verify-tabs { display: flex; border: 1px solid var(--border); margin-bottom: 14px; }
+    .verify-tab-btn {
+      flex: 1; padding: 10px 8px; border: none; border-right: 1px solid var(--border);
+      background: var(--white); color: var(--text-sub); font-size: 13px; font-weight: 600;
+      cursor: pointer; text-align: center; transition: background 0.15s, color 0.15s;
+      font-family: var(--font-ml);
+    }
+    body.lang-en .verify-tab-btn { font-family: var(--font-en); }
+    .verify-tab-btn:last-child { border-right: none; }
+    .verify-tab-btn.active { background: var(--blue); color: #fff; }
+    .verify-box { background: var(--blue-light); border: 1px solid var(--border); padding: 14px; }
+    .verify-code-pill {
+      display: inline-block; font-family: var(--font-en); font-size: 18px; font-weight: 700;
+      letter-spacing: 0.08em; background: var(--white); color: var(--blue);
+      border: 1px dashed var(--blue); padding: 6px 14px; margin: 8px 0;
+    }
+    .btn-wa {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; background: #1E8E5A; color: #fff; text-decoration: none;
+      font-size: 13.5px; font-weight: 700; border: none; cursor: pointer; margin-right: 8px; margin-top: 6px;
+    }
+    .btn-wa:hover { background: #177348; }
+    .otp-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .otp-input {
+      width: 150px; padding: 9px 12px; border: 1px solid var(--border); background: var(--white);
+      font-family: var(--font-en); font-size: 16px; font-weight: 700; letter-spacing: 0.18em; text-align: center;
+    }
+    .verify-status-msg { font-size: 12.5px; margin-top: 8px; color: var(--text-sub); line-height: 1.5; }
+    .verify-status-msg.err { color: var(--required); font-weight: 600; }
+    .verified-banner {
+      background: var(--success-bg); border: 1px solid var(--success); border-left: 4px solid var(--success);
+      color: var(--success); padding: 12px 14px; font-size: 13.5px; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .btn-link-reset {
+      background: none; border: none; color: var(--blue); text-decoration: underline;
+      font-size: 12px; cursor: pointer; font-weight: 600;
+    }
+
     .success-hero { text-align: center; padding: 28px 18px 22px; background: var(--white); border: 1px solid var(--border); border-bottom: 3px solid var(--success); margin-bottom: 16px; }
     .success-tick { width: 50px; height: 50px; background: var(--success); margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; }
     .success-tick svg { width: 26px; height: 26px; fill: #fff; }
@@ -228,7 +271,7 @@
       <img src="/images/ELWOIC.png" alt="ELWOIC Logo" onerror="this.style.display='none'" />
     </div>
     <div class="header-text">
-      <div class="header-title" data-ml="ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം" data-en="Elamkulam Local Weather Observation and Information Centre">ഇലംകുളം ലോക്കൽ വെതർ ഒബ്സർവേഷൻ ആൻഡ് ഇൻഫർമേഷൻ സെന്റർ</div>
+      <div class="header-title" data-ml="ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം" data-en="Elamkulam Local Weather Observation and Information Centre">ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം</div>
       <div class="header-sub">ELWOIC · Registration Portal</div>
     </div>
   </div>
@@ -281,8 +324,8 @@
       <div class="panel-body">
         <div class="steps-row">
           <div class="step-item"><span class="step-num">1</span><span class="step-label" data-ml="ഫോം പൂരിപ്പിക്കുക" data-en="Fill the form">ഫോം പൂരിപ്പിക്കുക</span></div>
-          <div class="step-item"><span class="step-num">2</span><span class="step-label" data-ml="Submit ചെയ്യുക" data-en="Submit it">Submit ചെയ്യുക</span></div>
-          <div class="step-item"><span class="step-num">3</span><span class="step-label" data-ml="ELWOIC വിവരങ്ങൾ സൂക്ഷിക്കുന്നു" data-en="ELWOIC stores your data">ELWOIC വിവരങ്ങൾ സൂക്ഷിക്കുന്നു</span></div>
+          <div class="step-item"><span class="step-num">2</span><span class="step-label" data-ml="സ്ഥിരീകരിക്കുക" data-en="Verify identity">സ്ഥിരീകരിക്കുക</span></div>
+          <div class="step-item"><span class="step-num">3</span><span class="step-label" data-ml="Submit ചെയ്യുക" data-en="Submit it">Submit ചെയ്യുക</span></div>
           <div class="step-item"><span class="step-num">4</span><span class="step-label" data-ml="നിങ്ങൾക്ക് നമ്പർ കിട്ടുന്നു" data-en="You get your number">നിങ്ങൾക്ക് നമ്പർ കിട്ടുന്നു</span></div>
         </div>
         <p style="font-size:13px;color:var(--text-sub);line-height:1.6;" data-ml="ഇത് ഒരു തവണ മാത്രം ചെയ്‌താൽ മതി. കിട്ടുന്ന നമ്പർ സ്ഥിരമാണ് — ഒരിക്കലും മാറില്ല." data-en="This is a one-time process. The number you receive is permanent — it will never change.">ഇത് ഒരു തവണ മാത്രം ചെയ്‌താൽ മതി. കിട്ടുന്ന നമ്പർ സ്ഥിരമാണ് — ഒരിക്കലും മാറില്ല.</p>
@@ -293,8 +336,8 @@
       <ul>
         <li data-ml="വീടിന്റെ / കടയുടെ / സ്ഥാപനത്തിന്റെ പേര്" data-en="Name of your house / shop / property">വീടിന്റെ / കടയുടെ / സ്ഥാപനത്തിന്റെ പേര്</li>
         <li data-ml="വാർഡ് നമ്പർ, വാർഡ് പേര്" data-en="Your ward number and ward name">വാർഡ് നമ്പർ, വാർഡ് പേര്</li>
-        <li data-ml="ഏലംകുളത്തിൽ നിങ്ങളുടെ വീട് ഏത് ഭാഗത്താണ്(വടക്ക്/കിഴക്ക്/തെക്ക്/പടിഞ്ഞാറ്)?" data-en="Which direction of Elamkulam is your property?">ഇലംകുളത്തിൽ നിങ്ങളുടെ വീട് ഏത് ദിശയിലാണ്?</li>
-        <li data-ml="WhatsApp നമ്പർ" data-en="Your WhatsApp number">WhatsApp നമ്പർ</li>
+        <li data-ml="ഏലംകുളത്തിൽ നിങ്ങളുടെ വീട് ഏത് ഭാഗത്താണ്(വടക്ക്/കിഴക്ക്/തെക്ക്/പടിഞ്ഞാറ്)?" data-en="Which direction of Elamkulam is your property?">ഏലംകുളത്തിൽ നിങ്ങളുടെ വീട് ഏത് ദിശയിലാണ്?</li>
+        <li data-ml="WhatsApp നമ്പർ (സ്ഥിരീകരണത്തിന് ആവശ്യമാണ്)" data-en="Your WhatsApp number (needed for verification)">WhatsApp നമ്പർ (സ്ഥിരീകരണത്തിന് ആവശ്യമാണ്)</li>
       </ul>
     </div>
     <button type="button" class="btn-primary" onclick="goToForm()" data-ml="രജിസ്ട്രേഷൻ ആരംഭിക്കുക →" data-en="Proceed to Registration →">രജിസ്ട്രേഷൻ ആരംഭിക്കുക →</button>
@@ -326,7 +369,7 @@
           <div class="field-group">
             <label class="field-label" for="f-whatsapp"><span data-ml="WhatsApp നമ്പർ" data-en="WhatsApp Number">WhatsApp നമ്പർ</span><span class="req">*</span></label>
             <div class="field-hint" data-ml="ELWOIC നിങ്ങളെ ബന്ധപ്പെടാൻ ഈ നമ്പർ ഉപയോഗിക്കും. ഉദാ: 9876543210" data-en="ELWOIC will use this to contact you. e.g. 9876543210">ELWOIC നിങ്ങളെ ബന്ധപ്പെടാൻ ഈ നമ്പർ ഉപയോഗിക്കും. ഉദാ: 9876543210</div>
-            <input class="field-input" type="tel" id="f-whatsapp" name="whatsapp" autocomplete="tel" inputmode="numeric" maxlength="15" />
+            <input class="field-input" type="tel" id="f-whatsapp" name="whatsapp" autocomplete="tel" inputmode="numeric" maxlength="15" oninput="onContactInputChanged('whatsapp')" />
             <div class="field-error" id="err-whatsapp" data-ml="ശരിയായ WhatsApp നമ്പർ നൽകുക." data-en="Please enter a valid WhatsApp number.">ശരിയായ WhatsApp നമ്പർ നൽകുക.</div>
           </div>
           <div class="field-group">
@@ -334,8 +377,8 @@
             <input class="field-input" type="tel" id="f-alt-contact" name="alt_contact" autocomplete="tel" inputmode="numeric" maxlength="15" />
           </div>
           <div class="field-group">
-            <label class="field-label" for="f-email"><span data-ml="ഇ-മെയിൽ" data-en="Email Address">ഇ-മെയിൽ</span><span class="opt" data-ml="(ഐഛ്ഛിക)" data-en="(optional)">(ഐഛ്ഛിക)</span></label>
-            <input class="field-input" type="email" id="f-email" name="email" autocomplete="email" inputmode="email" />
+            <label class="field-label" for="f-email"><span data-ml="ഇ-മെയിൽ" data-en="Email Address">ഇ-മെയിൽ</span><span class="opt" data-ml="(ഐഛ്ഛിക — Email OTP-ക്ക് ആവശ്യമാണ്)" data-en="(optional — needed if verifying via Email OTP)">(ഐഛ്ഛിക — Email OTP-ക്ക് ആവശ്യമാണ്)</span></label>
+            <input class="field-input" type="email" id="f-email" name="email" autocomplete="email" inputmode="email" oninput="onContactInputChanged('email')" />
           </div>
         </div>
       </div>
@@ -429,14 +472,14 @@
       <div class="panel">
         <div class="panel-head">
           <div class="panel-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z"/></svg></div>
-          <div class="panel-title" data-ml="ഏലംകുളത്തിൽ ഏത് ഭാഗം?" data-en="Which part of Elamkulam?">ഇലംകുളത്തിൽ ഏത് ഭാഗം?</div>
+          <div class="panel-title" data-ml="ഏലംകുളത്തിൽ ഏത് ഭാഗം?" data-en="Which part of Elamkulam?">ഏലംകുളത്തിൽ ഏത് ഭാഗം?</div>
         </div>
         <div class="panel-body">
-          <p style="font-size:13.5px;margin-bottom:14px;line-height:1.6;" data-ml="നിങ്ങളുടെ വീട് / കട / സ്ഥാപനം ഏലംകുളത്തിൽ ഏത് ഭാഗത്താണ്?" data-en="In which direction of Elamkulam is your house / shop / property?">നിങ്ങളുടെ വീട് / കട / സ്ഥാപനം ഇലംകുളത്തിൽ ഏത് ദിശയിലാണ്?</p>
+          <p style="font-size:13.5px;margin-bottom:14px;line-height:1.6;" data-ml="നിങ്ങളുടെ വീട് / കട / സ്ഥാപനം ഏലംകുളത്തിൽ ഏത് ഭാഗത്താണ്?" data-en="In which direction of Elamkulam is your house / shop / property?">നിങ്ങളുടെ വീട് / കട / സ്ഥാപനം ഏലംകുളത്തിൽ ഏത് ദിശയിലാണ്?</p>
           <div class="region-grid">
             <div class="region-opt"><input type="radio" name="region" id="r-north" value="N" /><label for="r-north"><span class="region-code">N</span><span data-ml="വടക്ക്" data-en="North">വടക്ക്</span></label></div>
             <div class="region-opt"><input type="radio" name="region" id="r-south" value="S" /><label for="r-south"><span class="region-code">S</span><span data-ml="തെക്ക്" data-en="South">തെക്ക്</span></label></div>
-            <div class="region-opt"><input type="radio" name="region" id="r-east" value="E" /><label for="r-east"><span class="region-code">E</span><span data-ml="കിഴക്ക്" data-en="East">കിഴക്ക്</span></div>
+            <div class="region-opt"><input type="radio" name="region" id="r-east" value="E" /><label for="r-east"><span class="region-code">E</span><span data-ml="കിഴക്ക്" data-en="East">കിഴക്ക്</span></label></div>
             <div class="region-opt"><input type="radio" name="region" id="r-west" value="W" /><label for="r-west"><span class="region-code">W</span><span data-ml="പടിഞ്ഞാറ്" data-en="West">പടിഞ്ഞാറ്</span></label></div>
           </div>
           <div class="field-error" id="err-region" style="margin-top:8px;" data-ml="ദിശ തിരഞ്ഞെടുക്കുക." data-en="Please select a region.">ദിശ തിരഞ്ഞെടുക്കുക.</div>
@@ -476,7 +519,66 @@
           <div class="vuln-item"><input type="checkbox" id="v-solar" name="weather_sensitive_setup" /><label class="vuln-label" for="v-solar" data-ml="ഞാൻ സോളാർ പാനൽ / മേൽക്കൂര കാലാവസ്ഥ സ്വാധീനിക്കുന്ന സംവിധാനങ്ങൾ ഉപയോഗിക്കുന്നു." data-en="I use solar panels or rooftop setups affected by weather.">ഞാൻ സോളാർ പാനൽ / മേൽക്കൂര കാലാവസ്ഥ സ്വാധീനിക്കുന്ന സംവിധാനങ്ങൾ ഉപയോഗിക്കുന്നു.</label></div>
           <div class="vuln-item"><input type="checkbox" id="v-landslide" name="landslide_prone" /><label class="vuln-label" for="v-landslide" data-ml="എന്റെ സ്ഥലം മലയോര / ഉരുൾപൊട്ടൽ സാധ്യതയുള്ള ഇടത്ത് ആണ്." data-en="My area is in a hilly / landslide-prone zone.">എന്റെ സ്ഥലം മലയോര / ഉരുൾപൊട്ടൽ സാധ്യതയുള്ള ഇടത്ത് ആണ്.</label></div>
           <div class="vuln-item"><input type="checkbox" id="v-hill" name="high_altitude" /><label class="vuln-label" for="v-hill" data-ml="എന്റെ സ്ഥലം ഉയരം കൂടിയ / കുന്നിൻ മുകളിലുള്ള പ്രദേശത്ത് ആണ്." data-en="My property is at a higher elevation / hilltop area.">എന്റെ സ്ഥലം ഉയരം കൂടിയ / കുന്നിൻ മുകളിലുള്ള പ്രദേശത്ത് ആണ്.</label></div>
-          <div class="vuln-item"><input type="checkbox" id="v-safe" name="safe_area" /><label class="vuln-label" for="v-safe" data-ml="എന്റെ വീട് / സ്ഥാപനം ഏലംകുളത്തിലെ സുരക്ഷിതമായ ഭാഗത്ത് ആണെന്ന് ഞാൻ വിശ്വസിക്കുന്നു." data-en="I believe my house / property is in a safe part of Elamkulam.">എന്റെ വീട് / സ്ഥാപനം ഇലംകുളത്തിലെ സുരക്ഷിതമായ ഭാഗത്ത് ആണെന്ന് ഞാൻ വിശ്വസിക്കുന്നു.</label></div>
+          <div class="vuln-item"><input type="checkbox" id="v-safe" name="safe_area" /><label class="vuln-label" for="v-safe" data-ml="എന്റെ വീട് / സ്ഥാപനം ഏലംകുളത്തിലെ സുരക്ഷിതമായ ഭാഗത്ത് ആണെന്ന് ഞാൻ വിശ്വസിക്കുന്നു." data-en="I believe my house / property is in a safe part of Elamkulam.">എന്റെ വീട് / സ്ഥാപനം ഏലംകുളത്തിലെ സുരക്ഷിതമായ ഭാഗത്ത് ആണെന്ന് ഞാൻ വിശ്വസിക്കുന്നു.</label></div>
+        </div>
+      </div>
+
+      <!-- ── IDENTITY VERIFICATION PANEL (Reverse WhatsApp OTP OR Email OTP) ── -->
+      <div class="panel" id="verification-panel">
+        <div class="panel-head">
+          <div class="panel-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
+          <div class="panel-title" data-ml="തിരിച്ചറിയൽ സ്ഥിരീകരണം (നിർബന്ധം)" data-en="Identity Verification (Required)">തിരിച്ചറിയൽ സ്ഥിരീകരണം (നിർബന്ധം)</div>
+        </div>
+        <div class="panel-body">
+          <p style="font-size:13px;color:var(--text-sub);margin-bottom:12px;line-height:1.55;" data-ml="സമർപ്പിക്കുന്നതിന് മുൻപ് താഴെ പറയുന്ന ഏതെങ്കിലും ഒരു മാർഗ്ഗത്തിലൂടെ നിങ്ങളുടെ നമ്പറോ ഇ-മെയിലോ സ്ഥിരീകരിക്കുക:" data-en="Before submitting, verify either your WhatsApp number or your Email address using one of the options below:">സമർപ്പിക്കുന്നതിന് മുൻപ് താഴെ പറയുന്ന ഏതെങ്കിലും ഒരു മാർഗ്ഗത്തിലൂടെ നിങ്ങളുടെ നമ്പറോ ഇ-മെയിലോ സ്ഥിരീകരിക്കുക:</p>
+
+          <!-- Verified state banner -->
+          <div id="verified-banner" class="verified-banner" style="display:none;">
+            <span id="verified-banner-text">✓ Verified</span>
+            <button type="button" class="btn-link-reset" onclick="resetVerification(true)" data-ml="മാറ്റുക" data-en="Change">മാറ്റുക</button>
+          </div>
+
+          <!-- Unverified interactive flow -->
+          <div id="unverified-controls">
+            <div class="verify-tabs">
+              <button type="button" class="verify-tab-btn active" id="vtab-wa" onclick="switchVerifyTab('whatsapp')" data-ml="1 · WhatsApp വഴി (Reverse OTP)" data-en="1 · Via WhatsApp (Reverse OTP)">1 · WhatsApp വഴി (Reverse OTP)</button>
+              <button type="button" class="verify-tab-btn" id="vtab-email" onclick="switchVerifyTab('email')" data-ml="2 · ഇ-മെയിൽ OTP വഴി" data-en="2 · Via Email OTP">2 · ഇ-മെയിൽ OTP വഴി</button>
+            </div>
+
+            <!-- Tab 1: Reverse WhatsApp OTP -->
+            <div id="verify-pane-wa" class="verify-box">
+              <p style="font-size:13px;line-height:1.55;" data-ml="മുകളിൽ നൽകിയ WhatsApp നമ്പറിൽ നിന്ന് ELWOIC-ലേക്ക് ഒരു സ്ഥിരീകരണ കോഡ് അയച്ച് നിങ്ങളുടെ നമ്പർ ഉറപ്പാക്കാം (പൂർണ്ണമായും സൗജന്യം)." data-en="Confirm your WhatsApp number by sending a one-tap verification code from your WhatsApp to ELWOIC (100% free).">മുകളിൽ നൽകിയ WhatsApp നമ്പറിൽ നിന്ന് ELWOIC-ലേക്ക് ഒരു സ്ഥിരീകരണ കോഡ് അയച്ച് നിങ്ങളുടെ നമ്പർ ഉറപ്പാക്കാം (പൂർണ്ണമായും സൗജന്യം).</p>
+              <div style="margin-top:10px;">
+                <button type="button" class="btn-secondary" id="btn-wa-start" onclick="startWhatsappReverseOtp()" data-ml="സ്ഥിരീകരണ കോഡ് നിർമ്മിക്കുക" data-en="Generate Verification Code">സ്ഥിരീകരണ കോഡ് നിർമ്മിക്കുക</button>
+              </div>
+              <div id="wa-challenge-area" style="display:none;margin-top:10px;">
+                <div style="font-size:12px;color:var(--text-sub);" data-ml="നിങ്ങളുടെ കോഡ്:" data-en="Your verification code:">നിങ്ങളുടെ കോഡ്:</div>
+                <div class="verify-code-pill" id="wa-code-display">ELW-000000</div>
+                <div>
+                  <a id="wa-open-link" class="btn-wa" href="#" target="_blank" rel="noopener" data-ml="WhatsApp തുറന്ന് അയക്കുക ↗" data-en="Open WhatsApp & Send ↗">WhatsApp തുറന്ന് അയക്കുക ↗</a>
+                  <button type="button" class="btn-secondary" id="btn-wa-check" onclick="checkWhatsappReverseStatus(true)" data-ml="സ്ഥിരീകരണം പരിശോധിക്കുക" data-en="Check Verification">സ്ഥിരീകരണം പരിശോധിക്കുക</button>
+                </div>
+              </div>
+              <div class="verify-status-msg" id="wa-verify-status"></div>
+            </div>
+
+            <!-- Tab 2: Email OTP -->
+            <div id="verify-pane-email" class="verify-box" style="display:none;">
+              <p style="font-size:13px;line-height:1.55;" data-ml="മുകളിൽ നൽകിയ ഇ-മെയിൽ വിലാസത്തിലേക്ക് 6 അക്ക OTP അയച്ച് സ്ഥിരീകരിക്കുക." data-en="Send a 6-digit OTP to the email address entered above to verify.">മുകളിൽ നൽകിയ ഇ-മെയിൽ വിലാസത്തിലേക്ക് 6 അക്ക OTP അയച്ച് സ്ഥിരീകരിക്കുക.</p>
+              <div style="margin-top:10px;">
+                <button type="button" class="btn-secondary" id="btn-email-send" onclick="sendEmailOtp()" data-ml="ഇ-മെയിലിലേക്ക് OTP അയക്കുക" data-en="Send OTP to Email">ഇ-മെയിലിലേക്ക് OTP അയക്കുക</button>
+              </div>
+              <div id="email-otp-entry" style="display:none;margin-top:10px;">
+                <div class="otp-row">
+                  <input type="text" id="email-otp-code" class="otp-input" maxlength="6" inputmode="numeric" placeholder="000000" />
+                  <button type="button" class="btn-secondary" id="btn-email-verify" onclick="verifyEmailOtp()" data-ml="കോഡ് പരിശോധിക്കുക" data-en="Verify Code">കോഡ് പരിശോധിക്കുക</button>
+                </div>
+              </div>
+              <div class="verify-status-msg" id="email-verify-status"></div>
+            </div>
+          </div>
+
+          <div class="field-error" id="err-verification" style="margin-top:8px;" data-ml="സമർപ്പിക്കുന്നതിന് മുൻപ് WhatsApp അല്ലെങ്കിൽ ഇ-മെയിൽ സ്ഥിരീകരിക്കുക." data-en="Please complete either WhatsApp or Email verification before submitting.">സമർപ്പിക്കുന്നതിന് മുൻപ് WhatsApp അല്ലെങ്കിൽ ഇ-മെയിൽ സ്ഥിരീകരിക്കുക.</div>
         </div>
       </div>
 
@@ -527,7 +629,7 @@
           <div class="wn-text" data-ml="നിങ്ങളുടെ വിവരങ്ങൾ ELWOIC-ൽ സൂക്ഷിക്കപ്പെട്ടു. <strong>നിങ്ങൾ ഒന്നും കൂടി ചെയ്യേണ്ടതില്ല.</strong>" data-en="Your details are now stored with ELWOIC. <strong>No further action is needed from you.</strong>">നിങ്ങളുടെ വിവരങ്ങൾ ELWOIC-ൽ സൂക്ഷിക്കപ്പെട്ടു. <strong>നിങ്ങൾ ഒന്നും കൂടി ചെയ്യേണ്ടതില്ല.</strong></div>
         </div>
         <div class="what-next-item">
-          <div class="wn-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
+          <div class="wn-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c-1.1-.9-2-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
           <div class="wn-text" data-ml="കാലാവസ്ഥ ഡേറ്റ വേണമെങ്കിൽ <strong>elwoic.in</strong> സന്ദർശിക്കൂ." data-en="To request weather data, visit <strong>elwoic.in</strong>.">കാലാവസ്ഥ ഡേറ്റ വേണമെങ്കിൽ <strong>elwoic.in</strong> സന്ദർശിക്കൂ.</div>
         </div>
       </div>
@@ -627,6 +729,16 @@
   let leafletMarker = null;
   let submittedData = {};
 
+  // ── Verification state ───────────────────────────────────────────────────
+  let verificationProof = null; // { method: 'whatsapp_reverse' | 'email_otp', challenge_id, whatsapp?, email? }
+  let activeWaChallengeId = null;
+  let activeEmailChallengeId = null;
+  let waPollTimer = null;
+
+  function normaliseWa10(n) {
+    return String(n || '').replace(/\D/g, '').replace(/^91/, '').slice(-10);
+  }
+
   function setLang(lang) {
     currentLang = lang;
     document.documentElement.lang = lang;
@@ -640,6 +752,7 @@
     document.querySelectorAll('select option[data-ml]').forEach(o => {
       o.textContent = o.getAttribute('data-' + lang);
     });
+    refreshVerifiedBannerText();
   }
 
   function showStage(n) {
@@ -705,6 +818,237 @@
     if (leafletMarker && leafletMap) { leafletMap.removeLayer(leafletMarker); leafletMarker = null; }
   }
 
+  // ── Verification UI & API Helpers ────────────────────────────────────────
+  function switchVerifyTab(tab) {
+    const isWa = tab === 'whatsapp';
+    document.getElementById('vtab-wa').classList.toggle('active', isWa);
+    document.getElementById('vtab-email').classList.toggle('active', !isWa);
+    document.getElementById('verify-pane-wa').style.display = isWa ? 'block' : 'none';
+    document.getElementById('verify-pane-email').style.display = isWa ? 'none' : 'block';
+  }
+
+  function stopWaPolling() {
+    if (waPollTimer) {
+      clearInterval(waPollTimer);
+      waPollTimer = null;
+    }
+  }
+
+  function onContactInputChanged(field) {
+    if (!verificationProof) return;
+    if (field === 'whatsapp' && verificationProof.method === 'whatsapp_reverse') {
+      const currentWa = normaliseWa10(document.getElementById('f-whatsapp').value);
+      if (currentWa !== verificationProof.whatsapp) resetVerification(false);
+    }
+    if (field === 'email' && verificationProof.method === 'email_otp') {
+      const currentEmail = document.getElementById('f-email').value.trim().toLowerCase();
+      if (currentEmail !== verificationProof.email) resetVerification(false);
+    }
+  }
+
+  function refreshVerifiedBannerText() {
+    if (!verificationProof) return;
+    const el = document.getElementById('verified-banner-text');
+    if (!el) return;
+    if (verificationProof.method === 'whatsapp_reverse') {
+      el.textContent = currentLang === 'ml'
+        ? `✓ WhatsApp നമ്പർ സ്ഥിരീകരിച്ചു (${verificationProof.whatsapp})`
+        : `✓ WhatsApp Verified (${verificationProof.whatsapp})`;
+    } else {
+      el.textContent = currentLang === 'ml'
+        ? `✓ ഇ-മെയിൽ സ്ഥിരീകരിച്ചു (${verificationProof.email})`
+        : `✓ Email Verified (${verificationProof.email})`;
+    }
+  }
+
+  function markVerified(proof) {
+    stopWaPolling();
+    verificationProof = proof;
+    showFieldError('verification', false);
+    refreshVerifiedBannerText();
+    document.getElementById('verified-banner').style.display = 'flex';
+    document.getElementById('unverified-controls').style.display = 'none';
+  }
+
+  function resetVerification(clearChallenges) {
+    stopWaPolling();
+    verificationProof = null;
+    if (clearChallenges) {
+      activeWaChallengeId = null;
+      activeEmailChallengeId = null;
+      document.getElementById('wa-challenge-area').style.display = 'none';
+      document.getElementById('email-otp-entry').style.display = 'none';
+      document.getElementById('wa-verify-status').textContent = '';
+      document.getElementById('email-verify-status').textContent = '';
+    }
+    document.getElementById('verified-banner').style.display = 'none';
+    document.getElementById('unverified-controls').style.display = 'block';
+  }
+
+  function setStatusText(elId, msg, isError = false) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.toggle('err', Boolean(isError));
+  }
+
+  async function startWhatsappReverseOtp() {
+    const rawWa = document.getElementById('f-whatsapp').value.trim();
+    const normWa = normaliseWa10(rawWa);
+    if (normWa.length !== 10) {
+      markInput('f-whatsapp', true);
+      showFieldError('whatsapp', true);
+      document.getElementById('f-whatsapp').focus();
+      return;
+    }
+    markInput('f-whatsapp', false);
+    showFieldError('whatsapp', false);
+
+    const btn = document.getElementById('btn-wa-start');
+    btn.disabled = true;
+    setStatusText('wa-verify-status', currentLang === 'ml' ? 'കോഡ് തയ്യാറാക്കുന്നു...' : 'Generating code...');
+
+    try {
+      const res = await fetch(WORKER_URL + '/auth/otp/whatsapp/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ whatsapp: normWa, purpose: 'registration' })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Could not create WhatsApp verification.');
+      }
+
+      activeWaChallengeId = data.challenge_id;
+      document.getElementById('wa-code-display').textContent = data.verify_code;
+      document.getElementById('wa-open-link').href = data.whatsapp_url;
+      document.getElementById('wa-challenge-area').style.display = 'block';
+
+      setStatusText(
+        'wa-verify-status',
+        currentLang === 'ml'
+          ? 'മുകളിലെ പച്ച ബട്ടൺ അമർത്തി WhatsApp-ൽ സന്ദേശം അയച്ച ശേഷം ഈ പേജിലേക്ക് മടങ്ങുക. സ്ഥിരീകരണം സ്വയമേവ പരിശോധിക്കുന്നതാണ്...'
+          : 'Tap the green button above to send the message on WhatsApp, then return here. Checking verification automatically...'
+      );
+
+      stopWaPolling();
+      waPollTimer = setInterval(() => checkWhatsappReverseStatus(false), 3000);
+    } catch (err) {
+      setStatusText('wa-verify-status', err.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function checkWhatsappReverseStatus(manualClick) {
+    if (!activeWaChallengeId) return;
+    if (manualClick) {
+      setStatusText('wa-verify-status', currentLang === 'ml' ? 'പരിശോധിക്കുന്നു...' : 'Checking...');
+    }
+    try {
+      const res = await fetch(`${WORKER_URL}/auth/otp/whatsapp/status?challenge_id=${encodeURIComponent(activeWaChallengeId)}`);
+      const data = await res.json();
+      if (!res.ok || !data.success) return;
+
+      if (data.verified && data.proof) {
+        markVerified(data.proof);
+      } else if (data.expired) {
+        stopWaPolling();
+        setStatusText(
+          'wa-verify-status',
+          currentLang === 'ml' ? 'സമയം കഴിഞ്ഞു. പുതിയ കോഡ് നിർമ്മിക്കുക.' : 'Verification expired. Please generate a new code.',
+          true
+        );
+      } else if (manualClick) {
+        setStatusText(
+          'wa-verify-status',
+          currentLang === 'ml'
+            ? 'ഇതുവരെ സന്ദേശം ലഭിച്ചിട്ടില്ല. WhatsApp-ൽ "VERIFY ..." സന്ദേശം അയച്ചുവെന്ന് ഉറപ്പാക്കുക.'
+            : 'Message not received yet. Make sure you sent the "VERIFY ..." message in WhatsApp.',
+          true
+        );
+      }
+    } catch (_) {}
+  }
+
+  async function sendEmailOtp() {
+    const email = document.getElementById('f-email').value.trim();
+    const rawWa = document.getElementById('f-whatsapp').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatusText(
+        'email-verify-status',
+        currentLang === 'ml' ? 'ആദ്യം മുകളിൽ ശരിയായ ഇ-മെയിൽ വിലാസം നൽകുക.' : 'Please enter a valid email address above first.',
+        true
+      );
+      document.getElementById('f-email').focus();
+      return;
+    }
+
+    const btn = document.getElementById('btn-email-send');
+    btn.disabled = true;
+    setStatusText('email-verify-status', currentLang === 'ml' ? 'OTP അയക്കുന്നു...' : 'Sending OTP...');
+
+    try {
+      const res = await fetch(WORKER_URL + '/auth/otp/email/send', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, whatsapp: rawWa, purpose: 'registration' })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || 'Failed to send OTP.');
+      }
+
+      activeEmailChallengeId = data.challenge_id;
+      document.getElementById('email-otp-entry').style.display = 'block';
+      document.getElementById('email-otp-code').value = '';
+      document.getElementById('email-otp-code').focus();
+      setStatusText(
+        'email-verify-status',
+        currentLang === 'ml'
+          ? `${data.masked_email} എന്ന വിലാസത്തിലേക്ക് 6 അക്ക OTP അയച്ചിട്ടുണ്ട്.`
+          : `A 6-digit OTP has been sent to ${data.masked_email}.`
+      );
+    } catch (err) {
+      setStatusText('email-verify-status', err.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function verifyEmailOtp() {
+    const otp = document.getElementById('email-otp-code').value.trim();
+    if (!activeEmailChallengeId || !/^\d{6}$/.test(otp)) {
+      setStatusText(
+        'email-verify-status',
+        currentLang === 'ml' ? '6 അക്ക OTP ശരിയായി നൽകുക.' : 'Please enter the 6-digit OTP.',
+        true
+      );
+      return;
+    }
+
+    const btn = document.getElementById('btn-email-verify');
+    btn.disabled = true;
+    setStatusText('email-verify-status', currentLang === 'ml' ? 'പരിശോധിക്കുന്നു...' : 'Verifying...');
+
+    try {
+      const res = await fetch(WORKER_URL + '/auth/otp/email/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ challenge_id: activeEmailChallengeId, otp })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success || !data.proof) {
+        throw new Error(data.error || 'OTP verification failed.');
+      }
+      markVerified(data.proof);
+    } catch (err) {
+      setStatusText('email-verify-status', err.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
   function showFieldError(id, show) {
     const el = document.getElementById('err-' + id);
     if (!el) return;
@@ -719,7 +1063,7 @@
 
   async function submitForm(e) {
     e.preventDefault();
-    ['name','whatsapp','house','ward-no','ward-name','po','pin','building-type','occupation','region']
+    ['name','whatsapp','house','ward-no','ward-name','po','pin','building-type','registrant-type','occupation','region','verification']
       .forEach(id => showFieldError(id, false));
     document.getElementById('submit-error').classList.remove('visible');
 
@@ -746,7 +1090,7 @@
     let valid = true;
     const check = (fId, eId, cond) => { const b = !cond; markInput(fId, b); showFieldError(eId, b); if (b) valid = false; };
     check('f-name',         'name',          name.length > 0);
-    check('f-whatsapp',     'whatsapp',      /^[0-9+\s\-]{7,15}$/.test(whatsapp));
+    check('f-whatsapp',     'whatsapp',      normaliseWa10(whatsapp).length === 10);
     check('f-house',        'house',         house_name.length > 0);
     check('f-ward-no',      'ward-no',       ward_number.length > 0);
     check('f-ward-name',    'ward-name',     ward_name.length > 0);
@@ -756,6 +1100,12 @@
     check('f-occupation',      'occupation',       occupation.length > 0);
     check('f-registrant-type', 'registrant-type', registrant_type.length > 0);
     if (!region) { showFieldError('region', true); valid = false; }
+
+    if (!verificationProof) {
+      showFieldError('verification', true);
+      valid = false;
+    }
+
     if (!valid) return;
 
     const btn = document.getElementById('submit-btn');
@@ -774,7 +1124,8 @@
       weather_sensitive_setup: document.getElementById('v-solar').checked,
       landslide_prone:         document.getElementById('v-landslide').checked,
       high_altitude:           document.getElementById('v-hill').checked,
-      safe_area:               document.getElementById('v-safe').checked
+      safe_area:               document.getElementById('v-safe').checked,
+      verification_proof:      verificationProof
     };
 
     try {
