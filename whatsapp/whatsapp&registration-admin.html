@@ -85,8 +85,11 @@
     #commsRoot .flag-pill { background: #fef3c7; color: #92400e; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
     #commsRoot .details-empty { font-size: 13px; color: #64748b; }
     #commsRoot .details-hint { font-size: 11.5px; color: #94a3b8; margin-top: 4px; }
-    #commsRoot .jump-btn { margin-top: 14px; background: #4f46e5; color: #fff; border: none; font-size: 12px; font-weight: 700; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+    #commsRoot .details-actions { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    #commsRoot .jump-btn { background: #4f46e5; color: #fff; border: none; font-size: 12px; font-weight: 700; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
     #commsRoot .jump-btn:hover { background: #4338ca; }
+    #commsRoot .jump-btn-secondary { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; font-size: 12px; font-weight: 700; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+    #commsRoot .jump-btn-secondary:hover { background: #e0e7ff; }
 
     #commsRoot #messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
     #commsRoot .msg { max-width: 65%; padding: 8px 14px; border-radius: 8px; font-size: 14.5px; color: #111b21; box-shadow: 0 1px 1px rgba(0,0,0,0.05); position: relative; line-height: 1.4; word-wrap: break-word; white-space: pre-wrap; display: inline-block;}
@@ -528,6 +531,7 @@
       </div>
     </div>
   </div>
+
 <!-- ═══════════════════════════ SUPPORT DESK TAB ═══════════════════════════ -->
   <div id="tab-support" class="hidden">
     <div class="bg-indigo-900 text-white shadow-md px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
@@ -556,6 +560,7 @@
       </div>
     </main>
   </div>
+
   <!-- ═══════════════════════════ COMMUNICATIONS TAB ═══════════════════════════ -->
   <div id="tab-communications">
     <div id="commsRoot">
@@ -640,7 +645,6 @@
                 <option value="hi"></option>
                 <option value="ta"></option>
               </datalist>
-              <!-- NEW: body variables ({{1}}, {{2}}, ...) -->
               <input type="text" id="templateVars" placeholder="Variables for {{1}}, {{2}}… (comma separated, leave empty if none)">
               <button class="send-btn" onclick="sendMessage()">Send Template</button>
               <button type="button" class="manage-tpl-btn" onclick="openTemplateManager()" title="Manage saved templates">
@@ -884,17 +888,17 @@
       const isReg = tab === 'registration';
       const isComms = tab === 'communications';
       const isEwa = tab === 'ewa';
-      const isSupport = tab === 'support'; // NEW
+      const isSupport = tab === 'support';
 
       document.getElementById('tab-registration').classList.toggle('hidden', !isReg);
       document.getElementById('tab-communications').classList.toggle('hidden', !isComms);
       document.getElementById('tab-ewa').classList.toggle('hidden', !isEwa);
-      document.getElementById('tab-support').classList.toggle('hidden', !isSupport); // NEW
+      document.getElementById('tab-support').classList.toggle('hidden', !isSupport);
 
       document.getElementById('navBtn-registration').classList.toggle('nav-active', isReg);
       document.getElementById('navBtn-communications').classList.toggle('nav-active', isComms);
       document.getElementById('navBtn-ewa').classList.toggle('nav-active', isEwa);
-      document.getElementById('navBtn-support').classList.toggle('nav-active', isSupport); // NEW
+      document.getElementById('navBtn-support').classList.toggle('nav-active', isSupport);
     }
 
     // --- Phone Normalization & Indexes ---
@@ -907,9 +911,6 @@
       return cleaned;
     }
 
-    // Rebuilds the phone -> registration-record lookup used throughout the
-    // Communications tab (chat list labels, the details panel). Called at the
-    // end of loadDashboardData() once MASTER_DATASET has fresh rows.
     function buildPhoneIndex() {
       REG_BY_PHONE = {};
       MASTER_DATASET.forEach(row => {
@@ -922,8 +923,8 @@
     }
 
     // Jumps from a matched contact in the Communications details panel to
-    // that person's full record in the Registration tab.
-    function jumpToRegistration(regNumber) {
+    // that person's record in the Registration tab (and optionally opens/loads logs).
+    function jumpToRegistration(regNumber, openLogs = false) {
       switchTab('registration');
 
       document.getElementById('filterFolder').value = '';
@@ -937,9 +938,15 @@
         const regDiv = row.querySelector('td.font-mono > div');
         const regText = regDiv && regDiv.childNodes[0] ? regDiv.childNodes[0].textContent.trim() : '';
         if (regText === regNumber) {
+          const rowIndex = row.getAttribute('data-row');
           row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          const detailsRow = document.getElementById(`details-${row.getAttribute('data-row')}`);
-          if (detailsRow && detailsRow.classList.contains('hidden')) row.click();
+          const detailsRow = document.getElementById(`details-${rowIndex}`);
+          if (detailsRow && detailsRow.classList.contains('hidden')) toggleRowDetails(`details-${rowIndex}`, row);
+          if (openLogs && typeof loadRegistrationLogs === 'function') {
+            loadRegistrationLogs(regNumber, Number(rowIndex));
+            const logsBox = document.getElementById(`reg-logs-${rowIndex}`);
+            if (logsBox) logsBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
           row.classList.add('ring-2', 'ring-indigo-400');
           setTimeout(() => row.classList.remove('ring-2', 'ring-indigo-400'), 2000);
           break;
@@ -957,7 +964,7 @@
     function initEwaDates() {
       const toDate = new Date();
       const fromDate = new Date();
-      fromDate.setDate(toDate.getDate() - 7); // Default to last 7 days
+      fromDate.setDate(toDate.getDate() - 7);
 
       if(!document.getElementById('ewaDateTo').value) {
         document.getElementById('ewaDateTo').valueAsDate = toDate;
@@ -965,7 +972,6 @@
       }
     }
 
-    // Hook into tab switch
     const originalSwitchTab = switchTab;
     switchTab = function(tab) {
       originalSwitchTab(tab);
@@ -978,9 +984,9 @@
     function autoDetectEwaId() {
       const idInput = document.getElementById('ewaInputId');
       const text = document.getElementById('ewaInputText').value;
-      const category = document.getElementById('ewaCategory').value; // 'EWA' or 'EWAE'
+      const category = document.getElementById('ewaCategory').value;
 
-      if (idInput.value.trim() !== '') return; // Don't overwrite manual edits
+      if (idInput.value.trim() !== '') return;
 
       const exactIdMatch = text.match(/\b(EWAE?\d{6,10}[A-Za-z]?)\b/i);
       if (exactIdMatch) {
@@ -1155,6 +1161,7 @@
     const WORKER_BASE_URL = "https://elwoic-registration.bold-waterfall-0d01.workers.dev";
     let MASTER_DATASET = [];
     let UPDATE_REQUESTS = {};
+    const REG_LOGS_CACHE = {}; // regNumber -> array of log objects
 
     // ── Auth helpers ────────────────────────────────────────────────────────
     function getToken()  { return document.getElementById("adminToken").value.trim(); }
@@ -1389,13 +1396,297 @@
         }
 
         renderTable(MASTER_DATASET);
-        buildPhoneIndex(); // refresh the Communications cross-reference lookup
+        buildPhoneIndex();
         refreshNewRegistrantsCount();
 
       } catch (err) {
         alert("Error: " + err.message);
         tableBody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-rose-500 font-medium">
           <i class="fa-solid fa-circle-exclamation mr-2"></i>${err.message}</td></tr>`;
+      }
+    }
+
+    // ── Per-Registration Activity Logs ──────────────────────────────────────
+    function buildLogsSectionHtml(regNumber, index) {
+      const safeRegAttr = escAttr(regNumber);
+      return `
+        <div id="reg-logs-${index}" class="bg-white border border-slate-200 rounded-xl p-4 space-y-4 shadow-sm" onclick="event.stopPropagation()">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i>
+              <h4 class="text-indigo-900 font-bold uppercase tracking-wider text-xs">Registration Activity Logs</h4>
+              <span class="font-mono text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${escHtml(regNumber)}</span>
+            </div>
+            <button type="button" onclick="loadRegistrationLogs('${safeRegAttr}', ${index})"
+              class="text-xs font-semibold text-indigo-700 hover:bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded cursor-pointer">
+              <i class="fa-solid fa-rotate mr-1"></i>Refresh Logs
+            </button>
+          </div>
+
+          <!-- Add custom / manual log -->
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2.5 text-xs">
+            <div class="font-bold text-slate-700 flex items-center gap-1.5">
+              <i class="fa-solid fa-plus-circle text-indigo-600"></i>Add Custom Log Entry
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+              <input type="text" id="logTitle-${index}" placeholder="Title * (e.g. Site check completed)"
+                class="md:col-span-2 bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
+              <input type="text" id="logEventType-${index}" value="custom" placeholder="Event type (e.g. custom, verified)"
+                class="bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
+              <input type="text" id="logRefId-${index}" placeholder="Ref ID (optional, e.g. EWAW172UAB)"
+                class="bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
+            </div>
+            <textarea id="logDetails-${index}" rows="2" placeholder="Details / notes (what happened, status, remarks)..."
+              class="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="logInternal-${index}" class="rounded text-indigo-600">
+                  <span>Internal Only (hide from public portal)</span>
+                </label>
+                <div class="flex items-center gap-1 text-[11px] text-slate-500">
+                  <span>Date/Time (optional):</span>
+                  <input type="datetime-local" id="logCreatedAt-${index}"
+                    class="bg-white border border-slate-300 rounded px-2 py-0.5 text-[11px]">
+                </div>
+              </div>
+              <button type="button" onclick="createRegistrationLog(event, '${safeRegAttr}', ${index})"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-3.5 py-1.5 rounded cursor-pointer flex items-center gap-1.5">
+                <i class="fa-solid fa-paper-plane"></i>Add Log
+              </button>
+            </div>
+          </div>
+
+          <!-- Timeline list -->
+          <div id="reg-logs-list-${index}" class="space-y-2 text-xs text-slate-600">
+            <div class="text-slate-400 italic py-2">Expand row or click Refresh Logs to load timeline.</div>
+          </div>
+        </div>`;
+    }
+
+    async function loadRegistrationLogs(regNumber, index) {
+      const listEl = document.getElementById(`reg-logs-list-${index}`);
+      if (!listEl) return;
+
+      if (!getUser() || !getPass() || !getToken()) {
+        listEl.innerHTML = `<div class="text-amber-700 bg-amber-50 border border-amber-200 rounded p-2.5">Log in with Admin credentials above to view and manage registration logs.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = `<div class="text-slate-500 py-2"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Loading logs...</div>`;
+
+      try {
+        const res = await fetch(`${WORKER_BASE_URL}/admin/logs?reg_number=${encodeURIComponent(regNumber)}&newest_first=true`, {
+          method: "GET",
+          headers: adminHeaders()
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.error || "Failed to load logs.");
+
+        const logs = Array.isArray(json.logs) ? json.logs : [];
+        REG_LOGS_CACHE[regNumber] = logs;
+        renderRegistrationLogsList(regNumber, index, logs);
+      } catch (err) {
+        listEl.innerHTML = `<div class="text-rose-600 bg-rose-50 border border-rose-200 rounded p-2.5"><i class="fa-solid fa-circle-exclamation mr-1"></i>${escHtml(err.message)}</div>`;
+      }
+    }
+
+    function renderRegistrationLogsList(regNumber, index, logs) {
+      const listEl = document.getElementById(`reg-logs-list-${index}`);
+      if (!listEl) return;
+
+      if (!logs.length) {
+        listEl.innerHTML = `<div class="text-slate-400 italic py-3 text-center border border-dashed border-slate-200 rounded-lg">No activity logs recorded for ${escHtml(regNumber)} yet.</div>`;
+        return;
+      }
+
+      const safeRegAttr = escAttr(regNumber);
+      listEl.innerHTML = logs.map(log => {
+        const safeLogIdAttr = escAttr(log.log_id);
+        const createdStr = log.created_at ? new Date(log.created_at).toLocaleString("en-IN") : "—";
+        const editedStr = log.updated_at ? ` · Edited ${new Date(log.updated_at).toLocaleString("en-IN")}` : "";
+        const internalBadge = log.internal_only
+          ? `<span class="inline-flex items-center gap-1 bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold px-1.5 py-0.5 rounded"><i class="fa-solid fa-lock text-[9px]"></i>Internal Only</span>`
+          : `<span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold px-1.5 py-0.5 rounded"><i class="fa-solid fa-globe text-[9px]"></i>Public</span>`;
+
+        return `
+          <div id="log-card-${safeLogIdAttr}" class="border border-slate-200 rounded-lg p-3 bg-slate-50/40 space-y-2">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-mono text-[10px] font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">${escHtml(log.event_type || "log")}</span>
+                  <span class="font-bold text-slate-800 text-xs">${escHtml(log.title || "")}</span>
+                  ${internalBadge}
+                  <span class="text-[10px] text-slate-400 font-mono">actor: ${escHtml(log.actor || "system")}</span>
+                  ${log.ref_id ? `<span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-mono">ref: ${escHtml(log.ref_id)}</span>` : ""}
+                </div>
+                ${log.details ? `<div class="text-slate-700 whitespace-pre-wrap text-xs">${escHtml(log.details)}</div>` : ""}
+                <div class="text-[10px] text-slate-400 font-mono">${escHtml(createdStr)}${escHtml(editedStr)} · ID: ${escHtml(log.log_id)}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openEditRegistrationLog('${safeRegAttr}', '${safeLogIdAttr}', ${index})"
+                  class="text-indigo-600 hover:bg-indigo-50 border border-indigo-200 px-2 py-1 rounded text-[11px] font-semibold cursor-pointer" title="Edit log">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button type="button" onclick="deleteRegistrationLog('${safeRegAttr}', '${safeLogIdAttr}', ${index})"
+                  class="text-rose-600 hover:bg-rose-50 border border-rose-200 px-2 py-1 rounded text-[11px] font-semibold cursor-pointer" title="Delete log">
+                  <i class="fa-regular fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline editor (hidden until Edit clicked) -->
+            <div id="log-edit-${safeLogIdAttr}" class="hidden pt-2 border-t border-slate-200 space-y-2 bg-white p-2.5 rounded-lg">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                <input type="text" id="editLogTitle-${safeLogIdAttr}" value="${escAttr(log.title || "")}" placeholder="Title"
+                  class="md:col-span-2 bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs">
+                <input type="text" id="editLogEvent-${safeLogIdAttr}" value="${escAttr(log.event_type || "")}" placeholder="Event type"
+                  class="bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs">
+              </div>
+              <textarea id="editLogDetails-${safeLogIdAttr}" rows="2" placeholder="Details"
+                class="w-full bg-slate-50 border border-slate-300 rounded px-2 py-1 text-xs">${escHtml(log.details || "")}</textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-3">
+                  <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-700 cursor-pointer">
+                    <input type="checkbox" id="editLogInternal-${safeLogIdAttr}" ${log.internal_only ? "checked" : ""} class="rounded text-indigo-600">
+                    <span>Internal Only</span>
+                  </label>
+                  <input type="text" id="editLogRef-${safeLogIdAttr}" value="${escAttr(log.ref_id || "")}" placeholder="Ref ID (optional)"
+                    class="bg-slate-50 border border-slate-300 rounded px-2 py-0.5 text-[11px] w-32">
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="cancelEditRegistrationLog('${safeLogIdAttr}')"
+                    class="px-2.5 py-1 rounded border border-slate-300 text-slate-600 hover:bg-slate-100 text-[11px] cursor-pointer">Cancel</button>
+                  <button type="button" onclick="saveEditedRegistrationLog('${safeRegAttr}', '${safeLogIdAttr}', ${index})"
+                    class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1 rounded text-[11px] cursor-pointer">Save</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function createRegistrationLog(event, regNumber, index) {
+      event.preventDefault();
+      if (!getUser() || !getPass() || !getToken()) {
+        alert("Please provide Admin credentials first.");
+        return;
+      }
+
+      const titleInput = document.getElementById(`logTitle-${index}`);
+      const typeInput = document.getElementById(`logEventType-${index}`);
+      const refInput = document.getElementById(`logRefId-${index}`);
+      const detailsInput = document.getElementById(`logDetails-${index}`);
+      const internalCheck = document.getElementById(`logInternal-${index}`);
+      const createdInput = document.getElementById(`logCreatedAt-${index}`);
+
+      const title = titleInput.value.trim();
+      if (!title) {
+        alert("Please enter a log title.");
+        return;
+      }
+
+      const payload = {
+        reg_number: regNumber,
+        title,
+        event_type: typeInput.value.trim() || "custom",
+        ref_id: refInput.value.trim() || null,
+        details: detailsInput.value.trim(),
+        actor: "admin",
+        internal_only: internalCheck.checked
+      };
+      if (createdInput.value) {
+        const parsed = new Date(createdInput.value);
+        if (!isNaN(parsed.getTime())) payload.created_at = parsed.toISOString();
+      }
+
+      const btn = event.currentTarget;
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Adding...`;
+
+      try {
+        const res = await fetch(`${WORKER_BASE_URL}/admin/logs`, {
+          method: "POST",
+          headers: adminHeaders(),
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.error || "Failed to add log.");
+
+        titleInput.value = "";
+        refInput.value = "";
+        detailsInput.value = "";
+        internalCheck.checked = false;
+        createdInput.value = "";
+
+        await loadRegistrationLogs(regNumber, index);
+      } catch (err) {
+        alert("Failed to add log: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    function openEditRegistrationLog(regNumber, logId, index) {
+      const editBox = document.getElementById(`log-edit-${logId}`);
+      if (editBox) editBox.classList.remove("hidden");
+    }
+
+    function cancelEditRegistrationLog(logId) {
+      const editBox = document.getElementById(`log-edit-${logId}`);
+      if (editBox) editBox.classList.add("hidden");
+    }
+
+    async function saveEditedRegistrationLog(regNumber, logId, index) {
+      const title = document.getElementById(`editLogTitle-${logId}`)?.value.trim();
+      const eventType = document.getElementById(`editLogEvent-${logId}`)?.value.trim() || "custom";
+      const details = document.getElementById(`editLogDetails-${logId}`)?.value ?? "";
+      const refIdRaw = document.getElementById(`editLogRef-${logId}`)?.value.trim() || "";
+      const internalOnly = Boolean(document.getElementById(`editLogInternal-${logId}`)?.checked);
+
+      if (!title) {
+        alert("Log title cannot be empty.");
+        return;
+      }
+
+      try {
+        const url = `${WORKER_BASE_URL}/admin/logs?reg_number=${encodeURIComponent(regNumber)}&log_id=${encodeURIComponent(logId)}`;
+        const res = await fetch(url, {
+          method: "PATCH",
+          headers: adminHeaders(),
+          body: JSON.stringify({
+            title,
+            event_type: eventType,
+            details,
+            ref_id: refIdRaw || null,
+            internal_only: internalOnly
+          })
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.error || "Failed to update log.");
+
+        await loadRegistrationLogs(regNumber, index);
+      } catch (err) {
+        alert("Update failed: " + err.message);
+      }
+    }
+
+    async function deleteRegistrationLog(regNumber, logId, index) {
+      if (!confirm(`Delete log entry ${logId}? This cannot be undone.`)) return;
+      try {
+        const url = `${WORKER_BASE_URL}/admin/logs?reg_number=${encodeURIComponent(regNumber)}&log_id=${encodeURIComponent(logId)}`;
+        const res = await fetch(url, {
+          method: "DELETE",
+          headers: adminHeaders()
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.error || "Failed to delete log.");
+
+        await loadRegistrationLogs(regNumber, index);
+      } catch (err) {
+        alert("Delete failed: " + err.message);
       }
     }
 
@@ -1589,8 +1880,10 @@
             </div>
           </form>`;
 
+        const logsHtml = buildLogsSectionHtml(row.reg_number, index);
+
         return `
-          <tr data-row="${index}" onclick="toggleRowDetails('details-${index}',this)"
+          <tr data-row="${index}" data-reg="${escAttr(row.reg_number)}" onclick="toggleRowDetails('details-${index}',this)"
             class="hover:bg-slate-50/80 transition-colors cursor-pointer border-b border-slate-100 group ${hasPendingUpdate ? "bg-amber-50/20" : ""}">
             <td class="py-3 px-4 text-center text-slate-400 group-hover:text-indigo-600">
               <i class="fa-solid fa-chevron-right text-xs transform transition-transform duration-200 indicator-arrow"></i>
@@ -1619,9 +1912,10 @@
             </td>
           </tr>
           <tr id="details-${index}" class="hidden bg-slate-50/50">
-            <td colspan="8" class="p-6 border-b border-slate-200">
+            <td colspan="8" class="p-6 border-b border-slate-200 space-y-6">
               ${updatePanel}
               ${formHtml}
+              ${logsHtml}
             </td>
           </tr>`;
       }).join("");
@@ -1643,14 +1937,23 @@
       </label>`;
     }
 
-    // ── Toggle row expand ───────────────────────────────────────────────────
+    // ── Toggle row expand (+ auto-load activity logs) ──────────────────────
     function toggleRowDetails(id, rowEl) {
       const detailRow = document.getElementById(id);
+      if (!detailRow) return;
       const arrow = rowEl?.querySelector(".indicator-arrow");
       const isHidden = detailRow.classList.contains("hidden");
       detailRow.classList.toggle("hidden", !isHidden);
       arrow?.classList.toggle("rotate-90", isHidden);
       arrow?.classList.toggle("text-indigo-600", isHidden);
+
+      if (!isHidden) {
+        const regNumber = rowEl?.getAttribute("data-reg");
+        const rowIdx = rowEl?.getAttribute("data-row");
+        if (regNumber && rowIdx !== null) {
+          loadRegistrationLogs(regNumber, Number(rowIdx));
+        }
+      }
     }
 
     // ── Save changes ────────────────────────────────────────────────────────
@@ -1902,15 +2205,12 @@
     const POLL_LIST_MS   = 4000;
     const POLL_ACTIVE_MS = 2500;
 
-    // NEW: Check if the URL wants us to auto-open a specific chat
     let pendingAutoOpenChat = new URLSearchParams(window.location.search).get('chat');
-    
-    // Desktop Notifications Permission
+
     if (window.Notification && Notification.permission !== "granted") {
       Notification.requestPermission();
     }
 
-    // ── Comms-only auth (separate from Registration's Username/Password/Token) ──
     function commsLoggedIn() { return !!sessionStorage.getItem("sessionToken"); }
     function authHeader() { return { "Authorization": "Bearer " + sessionStorage.getItem("sessionToken") }; }
 
@@ -2010,7 +2310,6 @@
       el.style.height = el.scrollHeight + "px";
     }
 
-    // Pure Web Audio API Sound Chime
     function playNotificationSound() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -2060,7 +2359,6 @@
       return d.toLocaleDateString([], { day: 'numeric', month: 'long', year: 'numeric' });
     }
 
-    // --- Unread tracking (per-browser, via localStorage) ---
     function getLastSeen(phone) {
       return parseInt(localStorage.getItem('elwoic_lastSeen_' + phone) || '0', 10);
     }
@@ -2080,7 +2378,6 @@
       return { lastMsg, unreadCount };
     }
 
-    // --- Polling State ---
     let activePhone = "";
     let pollListTimer = null;
     let pollActiveTimer = null;
@@ -2089,7 +2386,6 @@
     let latestChatsData = {};
     let activeChatMessages = {};
 
-    // Multi-select delete state
     let selectionMode = false;
     let selectedMsgIds = new Set();
     let contextMenuEl = null;
@@ -2180,20 +2476,18 @@
         if (json.success) {
           trackNewInbound(json.data);
           renderChatList(json.data);
-          
-          // NEW: Auto-open chat from URL if requested
+
           if (pendingAutoOpenChat) {
             const targetPhone = pendingAutoOpenChat;
-            pendingAutoOpenChat = null; // Clear it so it only opens once
+            pendingAutoOpenChat = null;
             switchTab('communications');
-            
-            // Add a tiny delay to ensure the DOM is fully painted
+
             setTimeout(() => {
               loadChat(targetPhone);
             }, 100);
           }
         }
-      } catch (e) { /* transient network hiccup — next poll will retry */ }
+      } catch (e) {}
     }
 
     async function fetchActiveChat(phone) {
@@ -2205,7 +2499,7 @@
           activeChatMessages = json.data || {};
           renderMessages(phone, activeChatMessages);
         }
-      } catch (e) { /* transient network hiccup — next poll will retry */ }
+      } catch (e) {}
     }
 
     function startCommsPolling() {
@@ -2246,6 +2540,8 @@
       if (rec.weather_sensitive_setup) flags.push('Solar / Sensitive Setup');
       if (rec.safe_area)               flags.push('Verified Safe Zone');
 
+      const safeRegJs = rec.reg_number.replace(/'/g, "");
+
       panel.innerHTML = `
         <div class="details-grid">
           <div><span class="d-label">Reg Number</span><span class="d-value mono">${escapeHtml(rec.reg_number)}</span></div>
@@ -2262,7 +2558,10 @@
           <div><span class="d-label">Alert Language</span><span class="d-value">${escapeHtml(rec.alert_language || '—')}</span></div>
         </div>
         ${flags.length ? `<div class="details-flags">${flags.map(f => `<span class="flag-pill">${escapeHtml(f)}</span>`).join('')}</div>` : ''}
-        <button class="jump-btn" onclick="jumpToRegistration('${rec.reg_number.replace(/'/g,"")}')"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open full profile in Registration</button>
+        <div class="details-actions">
+          <button class="jump-btn" onclick="jumpToRegistration('${safeRegJs}', false)"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open full profile in Registration</button>
+          <button class="jump-btn-secondary" onclick="jumpToRegistration('${safeRegJs}', true)"><i class="fa-solid fa-clock-rotate-left"></i> View / edit registration logs</button>
+        </div>
       `;
     }
 
@@ -2368,7 +2667,6 @@
       renderMessages(activePhone, activeChatMessages);
     }
 
-    // --- QUICK CLEAR CHAT FUNCTIONS ---
     async function quickClearChat(phone) {
       const msgs = (phone === activePhone) ? activeChatMessages : (latestChatsData[phone] || {});
       const ids = Object.keys(msgs).filter(id => !msgs[id].deleted);
@@ -2402,9 +2700,7 @@
       if (!activePhone) return;
       await quickClearChat(activePhone);
     }
-    // ----------------------------------
 
-    // --- SAVED TEMPLATES (client-side, localStorage) ---
     const TEMPLATE_STORAGE_KEY = 'elwoic_saved_templates';
 
     function getSavedTemplates() {
@@ -2498,7 +2794,6 @@
       renderTemplateManagerList();
       refreshSavedTemplateDropdown();
     }
-    // ----------------------------------
 
     function renderMessages(phone, messages) {
       const msgDiv = document.getElementById('messages');
@@ -2541,7 +2836,6 @@
           textSpan.innerText = msg.text;
           div.appendChild(textSpan);
 
-          // NEW: show WHY a message failed (error code + reason from Meta)
           if (isFailed && (msg.error_text || msg.error_code)) {
             const errSpan = document.createElement('span');
             errSpan.className = 'msg-error';
@@ -2605,9 +2899,8 @@
       pollActiveTimer = setInterval(() => fetchActiveChat(phone), POLL_ACTIVE_MS);
     }
 
-    // --- READY-MADE MESSAGES: built-in + your own (catalog is served by the worker) ---
-    let BUILTIN_CATALOG = [];   // everything the worker returned
-    let CUSTOM_MESSAGES = [];   // only the ones you created (with full definitions)
+    let BUILTIN_CATALOG = [];
+    let CUSTOM_MESSAGES = [];
 
     function escAttr(v) {
       return escapeHtml(v == null ? '' : v).replace(/"/g, '&quot;');
@@ -2633,7 +2926,7 @@
         if (current && BUILTIN_CATALOG.some(m => m.id === current)) sel.value = current;
         showBuiltinDescription();
         if (!document.getElementById('builderModal').classList.contains('hidden')) renderBuilderList();
-      } catch (e) { /* worker not updated yet or network hiccup */ }
+      } catch (e) {}
     }
 
     function showBuiltinDescription() {
@@ -2644,7 +2937,6 @@
         : "Free while the person's 24-hour window is open (they must have messaged you). Not Meta templates — no approval or payment method needed.";
     }
 
-    // ───────────────────────── MESSAGE BUILDER ─────────────────────────
     let builderEditingId = null;
     let builderOptions = [];
 
@@ -2916,7 +3208,6 @@
         payload.languageCode = document.getElementById("languageCode").value.trim();
         if (!payload.templateName) { alert("Template Name required."); return; }
 
-        // NEW: build body-variable components if the admin filled the Variables box
         const vars = (document.getElementById("templateVars")?.value || "")
           .split(",").map(s => s.trim()).filter(Boolean);
         if (vars.length) {
@@ -2945,7 +3236,6 @@
 
         if (response.status === 401) { forceCommsLogout("Session expired. Please sign in again."); return; }
 
-        // NEW: readable error (reason + Meta code) instead of a raw JSON dump
         if (!response.ok || data.success === false) {
           result.className = "error";
           result.style.display = "inline-block";
@@ -2974,7 +3264,8 @@
   </script>
 
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"e9220bd56c334ef2b9294f00b8f95788","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfExtPri":true},"location_startswith":null}}' crossorigin="anonymous"></script>
-<!-- ═══════════════════════════ SUPPORT DESK SCRIPT ═══════════════════════════ -->
+
+  <!-- ═══════════════════════════ SUPPORT DESK SCRIPT ═══════════════════════════ -->
   <script>
     let activeSupportRequests = {};
     let supportTimerInterval = null;
@@ -3006,7 +3297,6 @@
         const req = activeSupportRequests[phone];
         const regRec = REG_BY_PHONE[normalizePhone(phone)];
         const identity = regRec ? `<span class="font-mono text-indigo-700 font-bold bg-indigo-50 px-1.5 py-0.5 rounded">${regRec.reg_number}</span> <span class="font-semibold text-slate-800">${regRec.name}</span>` : `<span class="font-semibold text-slate-800">Unknown Caller</span>`;
-        const waLink = `https://wa.me/${phone.replace(/\D/g,"")}`;
 
         return `
           <div class="bg-white border border-slate-200 shadow-sm rounded-xl p-4 flex flex-col justify-between">
@@ -3025,8 +3315,8 @@
                 <i class="fa-solid fa-check mr-1"></i>Mark Handled
               </button>
               <button onclick="switchTab('communications'); loadChat('${phone}');" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-1.5 px-3 rounded transition text-center cursor-pointer">
-  <i class="fa-brands fa-whatsapp"></i> Chat
-</button>
+                <i class="fa-brands fa-whatsapp"></i> Chat
+              </button>
             </div>
           </div>`;
       }).join('');
@@ -3072,17 +3362,17 @@
       });
     }
 
-    // Hook into existing Comms Polling to keep the Support Desk live
     const originalStartCommsPolling = startCommsPolling;
     startCommsPolling = function() {
       originalStartCommsPolling();
       fetchSupportRequests();
       if(supportTimerInterval) clearInterval(supportTimerInterval);
       supportTimerInterval = setInterval(() => {
-        fetchSupportRequests(); // Poll Firebase every 10s
+        fetchSupportRequests();
       }, 10000);
-      setInterval(updateLiveTimers, 1000); // Update clock UI every 1s
+      setInterval(updateLiveTimers, 1000);
     };
   </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e9220bd56c334ef2b9294f00b8f95788","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
