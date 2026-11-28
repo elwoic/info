@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELWOIC – രജിസ്ട്രേഷൻ പോർട്ടൽ</title>
-  <meta name="description" content="ELWOIC Community Registration Portal – Elamkulam Panchayat" />
+  <title>ELWOIC – രജിസ്ട്രേഷൻ &amp; മെമ്പർ പോർട്ടൽ</title>
+  <meta name="description" content="ELWOIC Member Sign-In & Registration Portal – Elamkulam Panchayat" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3167954542128621"
      crossorigin="anonymous"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
       --navy: #0F294A;
       --indigo: #1D4ED8;
@@ -23,15 +23,17 @@
       --text: #0F172A;
       --muted: #475569;
       --line: #E2E8F0;
-      --emerald: #047857;
-      --emerald-soft: #ECFDF5;
-      --amber: #92400E;
+      --input-border: #CBD5E1;
+      --required: #DC2626;
+      --success: #047857;
+      --success-bg: #ECFDF5;
+      --amber: #B45309;
+      --amber-dark: #92400E;
       --amber-soft: #FFFBEB;
       --amber-line: #F59E0B;
       --font-ml: 'Noto Sans Malayalam', sans-serif;
       --font-en: 'Inter', sans-serif;
     }
-
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--font-ml);
@@ -44,47 +46,49 @@
     }
     body.lang-en { font-family: var(--font-en); }
 
-    /* Top bar */
+    /* Header */
     .site-header {
       background: var(--navy);
       color: #fff;
-      padding: 18px 16px;
+      padding: 16px;
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .header-inner {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .brand-group { display: flex; align-items: center; gap: 14px; }
     .logo-box {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 14px;
       background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      padding: 5px;
+      padding: 4px;
+      overflow: hidden;
     }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; }
-    .header-title { font-size: 16px; font-weight: 700; line-height: 1.35; color: #fff; }
+    .header-title { color: #fff; font-size: 15.5px; font-weight: 700; line-height: 1.3; }
     .header-sub {
-      font-size: 11.5px;
       color: #93C5FD;
+      font-size: 11.5px;
       margin-top: 2px;
       font-family: var(--font-en);
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
 
-    /* Language pill toggle in header */
+    /* Language Pill Toggle */
     .lang-toggle {
       display: inline-flex;
       background: rgba(255,255,255,0.1);
@@ -104,72 +108,186 @@
       transition: all 0.15s ease;
     }
     .lang-btn.active { background: #fff; color: var(--navy); }
+    .lang-btn:first-child { font-family: var(--font-ml); }
+    .lang-btn:last-child { font-family: var(--font-en); }
 
-    /* Main container */
-    .main-wrap { max-width: 780px; margin: 0 auto; padding: 28px 16px 60px; }
+    .btn-signout {
+      padding: 6px 14px;
+      background: rgba(239, 68, 68, 0.16);
+      color: #FECACA;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: none;
+    }
+    .btn-signout:hover { background: #DC2626; color: #fff; border-color: #DC2626; }
 
-    /* Hero card */
-    .hero-card {
+    .main-wrap { max-width: 820px; margin: 0 auto; padding: 28px 16px 64px; }
+
+    /* Cards & Panels */
+    .panel {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 24px;
       margin-bottom: 20px;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
     }
-    .hero-badge {
-      display: inline-block;
+    .panel-head {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-head-left { display: flex; align-items: center; gap: 12px; }
+    .panel-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       background: var(--indigo-soft);
       color: var(--indigo);
-      font-family: var(--font-en);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .hero-lead {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1.35;
-      margin-bottom: 8px;
-    }
-    .hero-sub { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
+    .panel-icon.amber { background: var(--amber-soft); color: var(--amber); }
+    .panel-icon.emerald { background: var(--success-bg); color: var(--success); }
+    .panel-icon svg { width: 17px; height: 17px; fill: currentColor; }
+    .panel-title { font-size: 14.5px; font-weight: 700; color: var(--navy); }
+    .panel-body { padding: 20px; }
 
-    .benefit-list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      background: var(--bg);
-      border: 1px solid var(--line);
+    /* Buttons */
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 22px;
+      background: var(--indigo);
+      color: #fff;
+      border: none;
       border-radius: 10px;
-      padding: 16px 18px;
-    }
-    .benefit-list li {
-      font-size: 13.5px;
-      color: var(--text);
-      padding-left: 22px;
-      position: relative;
-    }
-    .benefit-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--indigo);
+      font-size: 14.5px;
       font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.15s ease;
+      font-family: var(--font-ml);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.18);
+    }
+    body.lang-en .btn-primary { font-family: var(--font-en); }
+    .btn-primary:hover { background: var(--indigo-dark); }
+    .btn-primary:disabled, .btn-primary.loading { pointer-events: none; opacity: 0.65; }
+
+    .btn-amber {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 22px;
+      background: var(--amber);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s ease;
+      font-family: var(--font-ml);
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.18);
+    }
+    body.lang-en .btn-amber { font-family: var(--font-en); }
+    .btn-amber:hover { background: var(--amber-dark); }
+    .btn-amber:disabled, .btn-amber.loading { pointer-events: none; opacity: 0.65; }
+
+    .btn-secondary {
+      padding: 9px 15px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--navy);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: var(--font-ml);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    body.lang-en .btn-secondary { font-family: var(--font-en); }
+    .btn-secondary:hover { background: #F1F5F9; border-color: var(--indigo); color: var(--indigo); }
+    .btn-secondary:disabled { opacity: 0.55; pointer-events: none; }
+
+    /* Form Controls */
+    .field-group { margin-bottom: 16px; }
+    .field-group:last-child { margin-bottom: 0; }
+    .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+    .field-label .req { color: var(--required); margin-left: 3px; }
+    .field-hint { font-size: 12px; color: var(--muted); margin-bottom: 6px; line-height: 1.45; }
+    .field-input, .field-select {
+      display: block;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--input-border);
+      border-radius: 9px;
+      background: var(--card);
+      font-size: 14px;
+      color: var(--text);
+      font-family: var(--font-ml);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      -webkit-appearance: none;
+    }
+    body.lang-en .field-input, body.lang-en .field-select { font-family: var(--font-en); }
+    .field-input:focus, .field-select:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .field-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231D4ED8' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
     }
 
-    /* Guideline banner card */
-    .guideline-card {
-      background: var(--indigo-soft);
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 540px) { .two-col { grid-template-columns: 1fr; gap: 0; } }
+
+    .alert-error {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      border-left: 4px solid var(--required);
+      border-radius: 10px;
+      color: #991B1B;
+      padding: 11px 14px;
+      font-size: 13px;
+      margin-top: 12px;
+      display: none;
+      line-height: 1.5;
+    }
+    .alert-error.visible { display: block; }
+
+    /* New Registration Banner */
+    .new-reg-card {
+      background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
       border: 1px solid #BFDBFE;
-      border-left: 4px solid var(--indigo);
-      border-radius: 12px;
-      padding: 18px 20px;
+      border-radius: 14px;
+      padding: 20px;
       margin-bottom: 20px;
       display: flex;
       align-items: center;
@@ -177,168 +295,306 @@
       gap: 16px;
       flex-wrap: wrap;
     }
-    .guideline-text-wrap { flex: 1; min-width: 240px; }
-    .guideline-title { font-size: 14.5px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
-    .guideline-desc { font-size: 13px; color: var(--muted); }
-    .btn-guideline {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 16px;
-      background: #fff;
+    .new-reg-info { flex: 1; min-width: 240px; }
+    .new-reg-badge {
+      display: inline-block;
+      background: #DBEAFE;
       color: var(--indigo);
-      border: 1px solid #93C5FD;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-      font-family: var(--font-ml);
-    }
-    body.lang-en .btn-guideline { font-family: var(--font-en); }
-    .btn-guideline:hover { background: var(--indigo); color: #fff; border-color: var(--indigo); }
-
-    /* Notice alert */
-    .notice-box {
-      background: var(--amber-soft);
-      border: 1px solid #FDE68A;
-      border-left: 4px solid var(--amber-line);
-      border-radius: 10px;
-      padding: 14px 18px;
-      font-size: 13.5px;
-      color: var(--amber);
-      margin-bottom: 20px;
-    }
-
-    /* Section card */
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-    .section-heading {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
       font-family: var(--font-en);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .new-reg-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .new-reg-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .new-reg-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Verification Method Selector & Transparency Box */
+    .verify-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       margin-bottom: 14px;
     }
-
-    /* Quick links grid */
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+    @media (max-width: 500px) { .verify-tabs { grid-template-columns: 1fr; } }
+    .verify-tab-btn {
+      padding: 11px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      font-family: var(--font-ml);
     }
-    .link-card {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      padding: 15px 16px;
+    body.lang-en .verify-tab-btn { font-family: var(--font-en); }
+    .verify-tab-btn.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.18);
+    }
+    .verify-box {
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .link-card:hover {
-      background: #fff;
-      border-color: var(--indigo);
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.08);
-      transform: translateY(-1px);
-    }
-    .link-icon { font-size: 18px; margin-bottom: 6px; }
-    .link-title { font-size: 13.5px; font-weight: 700; color: var(--navy); line-height: 1.35; margin-bottom: 4px; }
-    .link-sub { font-size: 12px; color: var(--muted); line-height: 1.45; }
-    body.lang-en .link-title, body.lang-en .link-sub { font-family: var(--font-en); }
-
-    @media (max-width: 560px) {
-      .links-grid { grid-template-columns: 1fr; }
+      padding: 16px;
     }
 
-    /* Readiness list */
-    .checklist { list-style: none; display: grid; gap: 8px; }
-    .checklist li {
-      font-size: 13.5px;
-      color: var(--text);
-      padding: 8px 12px 8px 34px;
-      background: var(--bg);
+    /* Pre-Transparency Recipient Card for Reverse OTP */
+    .transparency-box {
+      background: #FFFFFF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--indigo);
       border-radius: 8px;
-      position: relative;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
     }
-    .checklist li::before {
-      content: "✓";
-      position: absolute;
-      left: 12px;
-      top: 8px;
-      color: var(--emerald);
+    .transparency-label {
+      font-size: 10.5px;
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-family: var(--font-en);
+      margin-bottom: 2px;
     }
-
-    /* CTA row */
-    .cta-row {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 12px;
-      margin-top: 8px;
-    }
-    @media (max-width: 560px) { .cta-row { grid-template-columns: 1fr; } }
-
-    .btn-secondary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 18px;
-      background: #fff;
-      color: var(--navy);
-      border: 1px solid #CBD5E1;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      font-family: var(--font-ml);
-    }
-    body.lang-en .btn-secondary { font-family: var(--font-en); }
-    .btn-secondary:hover { background: #F1F5F9; border-color: #94A3B8; }
-
-    .btn-primary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 15px 24px;
-      background: var(--indigo);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
+    .transparency-number {
+      font-family: var(--font-en);
       font-size: 15px;
       font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease;
-      font-family: var(--font-ml);
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+      color: var(--navy);
     }
-    body.lang-en .btn-primary { font-family: var(--font-en); }
-    .btn-primary:hover { background: var(--indigo-dark); }
+    .transparency-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .verify-code-pill {
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: #fff;
+      color: var(--indigo);
+      border: 1.5px dashed var(--indigo);
+      border-radius: 8px;
+      padding: 7px 16px;
+      margin: 8px 0;
+    }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #059669;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-top: 6px;
+      transition: background 0.15s;
+    }
+    .btn-wa:hover { background: #047857; }
+    .otp-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+    .otp-input {
+      width: 160px;
+      padding: 10px 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      background: #fff;
+      font-family: var(--font-en);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-align: center;
+      outline: none;
+    }
+    .otp-input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+    .verify-status-msg { font-size: 12.5px; margin-top: 10px; color: var(--muted); line-height: 1.5; }
+    .verify-status-msg.err { color: var(--required); font-weight: 600; }
+
+    /* ── DASHBOARD VIEW ── */
+    #dashboard-view { display: none; }
+
+    .id-hero-card {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 20px rgba(15, 41, 74, 0.15);
+    }
+    .id-hero-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #93C5FD;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-family: var(--font-en);
+    }
+    .id-hero-number {
+      font-size: 32px;
+      font-weight: 700;
+      font-family: var(--font-en);
+      letter-spacing: 0.05em;
+      margin-top: 2px;
+      user-select: all;
+    }
+    .id-hero-name { font-size: 14.5px; color: #E2E8F0; margin-top: 2px; }
+    .id-hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-hero-pill {
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      transition: all 0.15s;
+      font-family: var(--font-ml);
+    }
+    body.lang-en .btn-hero-pill { font-family: var(--font-en); }
+    .btn-hero-pill:hover { background: rgba(255,255,255,0.22); }
+    .btn-hero-pill.primary { background: #2563EB; border-color: #3B82F6; }
+    .btn-hero-pill.primary:hover { background: #1D4ED8; }
+
+    /* Dashboard Tabs */
+    .dash-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 6px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    .dash-tab {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+      font-family: var(--font-ml);
+    }
+    body.lang-en .dash-tab { font-family: var(--font-en); }
+    .dash-tab.active { background: var(--indigo); color: #fff; }
+
+    .dash-pane { display: none; }
+    .dash-pane.active { display: block; }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 14px;
+    }
+    @media (max-width: 540px) { .profile-grid { grid-template-columns: 1fr; } }
+    .profile-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 12px;
+    }
+    .profile-lbl { display: block; font-size: 11px; color: var(--muted); }
+    .profile-val { font-size: 13.5px; font-weight: 700; color: var(--text); word-break: break-word; }
+
+    /* Status & Logs */
+    .status-badge { display: inline-block; padding: 4px 12px; font-size: 11.5px; font-weight: 700; font-family: var(--font-en); border-radius: 999px; }
+    .status-pending  { background: var(--amber-soft); color: var(--amber-dark); border: 1px solid var(--amber-line); }
+    .status-approved { background: var(--success-bg); color: var(--success); border: 1px solid #A7F3D0; }
+    .status-rejected { background: #FEF2F2; color: var(--required); border: 1px solid #FCA5A5; }
+
+    .upd-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--bg);
+    }
+    .upd-card:last-child { margin-bottom: 0; }
+    .upd-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .upd-app-id { font-family: var(--font-en); font-weight: 700; font-size: 13.5px; color: var(--amber-dark); }
+    .upd-reason { font-size: 13px; color: var(--text); margin-bottom: 6px; }
+    .upd-note {
+      background: var(--indigo-soft);
+      border-left: 3px solid var(--indigo);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--navy);
+      margin-top: 8px;
+    }
+
+    .log-item {
+      border-left: 3px solid var(--indigo);
+      background: var(--bg);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+    .log-item:last-child { margin-bottom: 0; }
+    .log-title { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+    .log-details { font-size: 12.5px; color: var(--text); margin-top: 2px; }
+    .log-meta { font-size: 11px; color: var(--muted); font-family: var(--font-en); margin-top: 4px; }
 
     .footer-note {
       text-align: center;
       font-size: 12px;
       color: var(--muted);
-      margin-top: 36px;
-      padding-top: 18px;
+      margin-top: 32px;
+      padding-top: 16px;
       border-top: 1px solid var(--line);
       font-family: var(--font-en);
     }
+
+    /* Hidden Print Slip for PDF Generation */
+    #print-doc {
+      display: none;
+      width: 750px;
+      max-width: 750px;
+      background: #fff;
+      font-family: 'Noto Sans Malayalam', sans-serif;
+      font-size: 14px;
+      color: #000;
+      line-height: 1.4;
+      box-sizing: border-box;
+      padding: 10px 15px;
+    }
+    .row-table { width: 100%; border-collapse: collapse; margin-bottom: 2px; table-layout: fixed; }
+    .pd-cell { padding: 3px 0; vertical-align: top; font-size: 13.5px; }
+    .lbl-txt { color: #333; font-size: 13px; }
+    .val-txt { font-weight: 600; color: #000; word-break: break-word; }
+    .pd-section-header { font-weight: 700; font-size: 14px; color: #1A5F9C; padding: 8px 0 3px 0; border-bottom: 1px solid #1A5F9C; margin-bottom: 4px; margin-top: 4px; }
+    .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #000; }
   </style>
 </head>
 <body>
@@ -347,106 +603,381 @@
   <div class="header-inner">
     <div class="brand-group">
       <div class="logo-box">
-        <img src="/images/ELWOIC.png" alt="ELWOIC Logo" onerror="this.style.opacity='0'" />
+        <img src="/images/ELWOIC.png" alt="ELWOIC Logo" onerror="this.style.display='none'" />
       </div>
       <div>
         <div class="header-title" data-ml="ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം" data-en="Elamkulam Local Weather Observation and Information Centre">ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം</div>
-        <div class="header-sub">ELWOIC · Registration Portal · Elamkulam</div>
+        <div class="header-sub">ELWOIC · Member &amp; Registration Portal</div>
       </div>
     </div>
 
-    <div class="lang-toggle" role="group" aria-label="Language toggle">
-      <button type="button" class="lang-btn active" data-lang="ml" onclick="setLang('ml')">മലയാളം</button>
-      <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="Language toggle">
+        <button type="button" class="lang-btn active" data-lang="ml" onclick="setLang('ml')">മലയാളം</button>
+        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+      </div>
+      <button type="button" id="signout-btn" class="btn-signout" onclick="signOut()" data-ml="ലോഗ് ഔട്ട്" data-en="Sign Out">ലോഗ് ഔട്ട്</button>
     </div>
   </div>
 </header>
 
 <main class="main-wrap">
 
-  <!-- Hero Overview -->
-  <section class="hero-card">
-    <div class="hero-badge">ELWOIC Community Registry</div>
-    <h1 class="hero-lead" data-ml="ഒരു സ്ഥിര നമ്പർ. സുരക്ഷിതമായ കമ്മ്യൂണിറ്റി സേവനം." data-en="One Permanent Identifier. Local Weather & Alert Service.">ഒരു സ്ഥിര നമ്പർ. സുരക്ഷിതമായ കമ്മ്യൂണിറ്റി സേവനം.</h1>
-    <p class="hero-sub" data-ml="ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രത്തിൽ രജിസ്റ്റർ ചെയ്യുന്നതിലൂടെ നിങ്ങളുടെ വീടിനും സ്ഥാപനത്തിനും ഒരു സ്ഥിര രജിസ്ട്രേഷൻ നമ്പർ ലഭിക്കും. കാലാവസ്ഥാ മുന്നറിയിപ്പുകളും സേവനങ്ങളും വേഗത്തിൽ ലഭിക്കാൻ ഇത് സഹായിക്കും." data-en="Registering with ELWOIC gives your home or organization a permanent ID so local weather updates, alerts, and support requests reach you smoothly.">ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രത്തിൽ രജിസ്റ്റർ ചെയ്യുന്നതിലൂടെ നിങ്ങളുടെ വീടിനും സ്ഥാപനത്തിനും ഒരു സ്ഥിര രജിസ്ട്രേഷൻ നമ്പർ ലഭിക്കും. കാലാവസ്ഥാ മുന്നറിയിപ്പുകളും സേവനങ്ങളും വേഗത്തിൽ ലഭിക്കാൻ ഇത് സഹായിക്കും.</p>
+  <!-- ═══════════════════ VIEW 1: LOGIN & REGISTRATION HUB ═══════════════════ -->
+  <div id="login-view">
 
-    <ul class="benefit-list">
-      <li data-ml="ELWOIC ഹെൽപ്‌ഡെസ്കുമായി ബന്ധപ്പെടുമ്പോൾ നമ്പർ ഉപയോഗിച്ച് നിങ്ങളെ വേഗത്തിൽ തിരിച്ചറിയാം." data-en="Quick identification when you reach out to ELWOIC for help or records.">ELWOIC ഹെൽപ്‌ഡെസ്കുമായി ബന്ധപ്പെടുമ്പോൾ നമ്പർ ഉപയോഗിച്ച് നിങ്ങളെ വേഗത്തിൽ തിരിച്ചറിയാം.</li>
-      <li data-ml="പ്രതികൂല കാലാവസ്ഥയിലും അടിയന്തിര സാഹചര്യങ്ങളിലും വേഗത്തിലുള്ള വിവര കൈമാറ്റം." data-en="Timely weather advisories and emergency updates for your area.">പ്രതികൂല കാലാവസ്ഥയിലും അടിയന്തിര സാഹചര്യങ്ങളിലും വേഗത്തിലുള്ള വിവര കൈമാറ്റം.</li>
-      <li data-ml="വാട്സ്ആപ്പ് വഴിയും വെബ് പോർട്ടൽ വഴിയും എളുപ്പത്തിൽ സേവനങ്ങൾ ട്രാക്ക് ചെയ്യാം." data-en="Easy access to updates, registration slips, and update tracking.">വാട്സ്ആപ്പ് വഴിയും വെബ് പോർട്ടൽ വഴിയും എളുപ്പത്തിൽ സേവനങ്ങൾ ട്രാക്ക് ചെയ്യാം.</li>
-    </ul>
-  </section>
+    <!-- New Registration Card -->
+    <section class="new-reg-card">
+      <div class="new-reg-info">
+        <div class="new-reg-badge" data-ml="പുതിയ അംഗങ്ങൾക്കായി" data-en="For New Registrants">പുതിയ അംഗങ്ങൾക്കായി</div>
+        <h1 class="new-reg-title" data-ml="ELWOIC-ൽ ഇതുവരെ രജിസ്റ്റർ ചെയ്തിട്ടില്ലേ?" data-en="New to ELWOIC Community Registry?">ELWOIC-ൽ ഇതുവരെ രജിസ്റ്റർ ചെയ്തിട്ടില്ലേ?</h1>
+        <p class="new-reg-desc" data-ml="രജിസ്ട്രേഷൻ ആരംഭിക്കുന്നതിന് മുൻപ് വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും വായിച്ച ശേഷം പുതിയ രജിസ്ട്രേഷൻ ഫോം പൂരിപ്പിക്കുക." data-en="Please review the official info &amp; guidelines before completing your one-time registration.">രജിസ്ട്രേഷൻ ആരംഭിക്കുന്നതിന് മുൻപ് വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും വായിച്ച ശേഷം പുതിയ രജിസ്ട്രേഷൻ ഫോം പൂരിപ്പിക്കുക.</p>
+      </div>
+      <div class="new-reg-actions">
+        <a href="https://info.elwoic.in/registration/info&amp;guideline" class="btn-secondary" data-ml="വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും" data-en="Info &amp; Guidelines">വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും</a>
+        <a href="register.html" class="btn-primary" style="width:auto;" data-ml="പുതിയ രജിസ്ട്രേഷൻ →" data-en="New Registration →">പുതിയ രജിസ്ട്രേഷൻ →</a>
+      </div>
+    </section>
 
-  <!-- Step 1: Info & Guidelines link before starting registration -->
-  <section class="guideline-card">
-    <div class="guideline-text-wrap">
-      <div class="guideline-title" data-ml="രജിസ്ട്രേഷന് മുൻപ് വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും കാണുക" data-en="Read Info & Guidelines Before Registering">രജിസ്ട്രേഷന് മുൻപ് വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും കാണുക</div>
-      <div class="guideline-desc" data-ml="രജിസ്ട്രേഷൻ ആരംഭിക്കുന്നതിന് മുൻപ് നിബന്ധനകളും വിവര ഉപയോഗവും ഇവിടെ പരിശോധിക്കുക." data-en="Review guidelines and how your registration details are used before filling the form.">രജിസ്ട്രേഷൻ ആരംഭിക്കുന്നതിന് മുൻപ് നിബന്ധനകളും വിവര ഉപയോഗവും ഇവിടെ പരിശോധിക്കുക.</div>
+    <!-- Existing Member Sign-In Card -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-head-left">
+          <div class="panel-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+          </div>
+          <div>
+            <div class="panel-title" data-ml="നിലവിലുള്ള അംഗങ്ങൾ ലോഗിൻ ചെയ്യുക" data-en="Existing Member Sign-In">നിലവിലുള്ള അംഗങ്ങൾ ലോഗിൻ ചെയ്യുക</div>
+            <div style="font-size:12px;color:var(--muted);" data-ml="രജിസ്ട്രേഷൻ നമ്പർ കാണാനും, രേഖ ഡൗൺലോഡ് ചെയ്യാനും, വിവരങ്ങൾ പുതുക്കാനും ലോഗിൻ ചെയ്യുക." data-en="Sign in once to view your ID, download your PDF slip, check logs, or request updates.">രജിസ്ട്രേഷൻ നമ്പർ കാണാനും, രേഖ ഡൗൺലോഡ് ചെയ്യാനും, വിവരങ്ങൾ പുതുക്കാനും ലോഗിൻ ചെയ്യുക.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <div class="field-group">
+          <label class="field-label" for="login-identifier">
+            <span data-ml="WhatsApp നമ്പർ അല്ലെങ്കിൽ രജിസ്ട്രേഷൻ നമ്പർ" data-en="WhatsApp Number or Registration Number">WhatsApp നമ്പർ അല്ലെങ്കിൽ രജിസ്ട്രേഷൻ നമ്പർ</span>
+            <span class="req">*</span>
+          </label>
+          <div class="field-hint" data-ml="ഉദാ: 9876543210 അല്ലെങ്കിൽ EWAS170" data-en="e.g. 9876543210 or EWAS170">ഉദാ: 9876543210 അല്ലെങ്കിൽ EWAS170</div>
+          <input type="text" id="login-identifier" class="field-input" placeholder="9876543210 / EWAS170" style="font-family:var(--font-en);" />
+        </div>
+
+        <div class="field-label" style="margin-bottom:8px;" data-ml="സ്ഥിരീകരണ മാർഗ്ഗം തിരഞ്ഞെടുക്കുക" data-en="Choose Verification Method">സ്ഥിരീകരണ മാർഗ്ഗം തിരഞ്ഞെടുക്കുക</div>
+        <div class="verify-tabs">
+          <button type="button" class="verify-tab-btn active" id="ltab-wa" onclick="switchLoginTab('whatsapp')" data-ml="1 · WhatsApp വഴി (Reverse OTP)" data-en="1 · Reverse WhatsApp OTP">1 · WhatsApp വഴി (Reverse OTP)</button>
+          <button type="button" class="verify-tab-btn" id="ltab-email" onclick="switchLoginTab('email')" data-ml="2 · ഇ-മെയിൽ OTP വഴി" data-en="2 · Email OTP">2 · ഇ-മെയിൽ OTP വഴി</button>
+        </div>
+
+        <!-- Option 1: Reverse WhatsApp OTP with Full Pre-Transparency -->
+        <div id="lpane-wa" class="verify-box">
+          <div class="transparency-box">
+            <div class="transparency-label" data-ml="സന്ദേശം അയക്കേണ്ട ഔദ്യോഗിക നമ്പർ (Recipient)" data-en="Official Recipient WhatsApp Number">സന്ദേശം അയക്കേണ്ട ഔദ്യോഗിക നമ്പർ (Recipient)</div>
+            <div class="transparency-number">+91 4933 316 750 · ELWOIC Official WhatsApp Centre</div>
+            <div class="transparency-note" data-ml="സുരക്ഷാ അറിയിപ്പ്: നിങ്ങളുടെ രജിസ്റ്റർ ചെയ്ത WhatsApp നമ്പറിൽ നിന്ന് മുകളിൽ കാണുന്ന ELWOIC-ന്റെ ഔദ്യോഗിക നമ്പറിലേക്ക് മാത്രമാണ് സ്ഥിരീകരണ കോഡ് അയക്കുന്നത്. ഇതിന് യാതൊരു നിരക്കും ഈടാക്കുന്നതല്ല." data-en="Transparency Notice: You will send a one-time verification code directly from your registered WhatsApp to ELWOIC's official Cloud API number (+91 4933 316 750) shown above. Completely free.">സുരക്ഷാ അറിയിപ്പ്: നിങ്ങളുടെ രജിസ്റ്റർ ചെയ്ത WhatsApp നമ്പറിൽ നിന്ന് മുകളിൽ കാണുന്ന ELWOIC-ന്റെ ഔദ്യോഗിക നമ്പറിലേക്ക് മാത്രമാണ് സ്ഥിരീകരണ കോഡ് അയക്കുന്നത്. ഇതിന് യാതൊരു നിരക്കും ഈടാക്കുന്നതല്ല.</div>
+          </div>
+
+          <button type="button" class="btn-primary" id="btn-login-wa-start" onclick="startLoginWhatsappOtp()" data-ml="WhatsApp സ്ഥിരീകരണ കോഡ് നിർമ്മിക്കുക →" data-en="Generate WhatsApp Verification Code →">WhatsApp സ്ഥിരീകരണ കോഡ് നിർമ്മിക്കുക →</button>
+
+          <div id="login-wa-challenge" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);">
+            <div style="font-size:12px;color:var(--muted);" data-ml="താഴെ കാണുന്ന കോഡ് +91 4933 316 750 എന്ന നമ്പറിലേക്ക് അയക്കുക:" data-en="Send this code to +91 4933 316 750 on WhatsApp:">താഴെ കാണുന്ന കോഡ് +91 4933 316 750 എന്ന നമ്പറിലേക്ക് അയക്കുക:</div>
+            <div class="verify-code-pill" id="login-wa-code">ELW-000000</div>
+            <div>
+              <a id="login-wa-link" class="btn-wa" href="#" target="_blank" rel="noopener" data-ml="WhatsApp തുറന്ന് അയക്കുക ↗" data-en="Open WhatsApp &amp; Send ↗">WhatsApp തുറന്ന് അയക്കുക ↗</a>
+              <button type="button" class="btn-secondary" id="btn-login-wa-check" onclick="checkLoginWhatsappStatus(true)" data-ml="സ്ഥിരീകരണം പരിശോധിക്കുക" data-en="Check Verification">സ്ഥിരീകരണം പരിശോധിക്കുക</button>
+            </div>
+          </div>
+          <div class="verify-status-msg" id="login-wa-status"></div>
+        </div>
+
+        <!-- Option 2: Email OTP -->
+        <div id="lpane-email" class="verify-box" style="display:none;">
+          <p style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:10px;" data-ml="നിങ്ങളുടെ രജിസ്ട്രേഷനിൽ നൽകിയിട്ടുള്ള ഇ-മെയിൽ വിലാസത്തിലേക്ക് 6 അക്ക OTP അയച്ച് ലോഗിൻ ചെയ്യാം." data-en="We will send a 6-digit OTP to the email address registered on your profile.">നിങ്ങളുടെ രജിസ്ട്രേഷനിൽ നൽകിയിട്ടുള്ള ഇ-മെയിൽ വിലാസത്തിലേക്ക് 6 അക്ക OTP അയച്ച് ലോഗിൻ ചെയ്യാം.</p>
+          <button type="button" class="btn-primary" id="btn-login-email-send" onclick="sendLoginEmailOtp()" data-ml="രജിസ്റ്റർ ചെയ്ത ഇ-മെയിലിലേക്ക് OTP അയക്കുക →" data-en="Send OTP to Registered Email →">രജിസ്റ്റർ ചെയ്ത ഇ-മെയിലിലേക്ക് OTP അയക്കുക →</button>
+
+          <div id="login-email-entry" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);">
+            <div class="otp-row">
+              <input type="text" id="login-email-otp" class="otp-input" maxlength="6" inputmode="numeric" placeholder="000000" />
+              <button type="button" class="btn-primary" style="width:auto;" id="btn-login-email-verify" onclick="verifyLoginEmailOtp()" data-ml="ലോഗിൻ ചെയ്യുക →" data-en="Verify &amp; Sign In →">ലോഗിൻ ചെയ്യുക →</button>
+            </div>
+          </div>
+          <div class="verify-status-msg" id="login-email-status"></div>
+        </div>
+
+        <div class="alert-error" id="login-error"></div>
+      </div>
+    </section>
+
+    <!-- Useful Links Footer Card -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-head-left">
+          <div class="panel-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <div class="panel-title" data-ml="സഹായവും ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും" data-en="Help &amp; Direct Contact">സഹായവും ബന്ധപ്പെടാനുള്ള വിവരങ്ങളും</div>
+        </div>
+      </div>
+      <div class="panel-body" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://info.elwoic.in/registration/info&amp;guideline" class="btn-secondary" data-ml="രജിസ്ട്രേഷൻ മാർഗ്ഗനിർദ്ദേശങ്ങൾ" data-en="Registration Guidelines">രജിസ്ട്രേഷൻ മാർഗ്ഗനിർദ്ദേശങ്ങൾ</a>
+        <a href="https://elwoic.in/contact.html" target="_blank" rel="noopener" class="btn-secondary" data-ml="ELWOIC-നെ ബന്ധപ്പെടുക ↗" data-en="Contact ELWOIC ↗">ELWOIC-നെ ബന്ധപ്പെടുക ↗</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══════════════════ VIEW 2: LOGGED-IN MEMBER DASHBOARD ═══════════════════ -->
+  <div id="dashboard-view">
+
+    <!-- Permanent ID Banner -->
+    <div class="id-hero-card">
+      <div>
+        <div class="id-hero-label">YOUR PERMANENT ELWOIC REGISTRATION ID</div>
+        <div class="id-hero-number" id="dash-reg-number">—</div>
+        <div class="id-hero-name" id="dash-member-name">—</div>
+      </div>
+      <div class="id-hero-actions">
+        <button type="button" class="btn-hero-pill" id="dash-copy-btn" onclick="copyDashRegNumber()" data-ml="ID കോപ്പി ചെയ്യുക" data-en="Copy ID">ID കോപ്പി ചെയ്യുക</button>
+        <button type="button" class="btn-hero-pill primary" id="dash-pdf-btn" onclick="downloadMemberSlip()" data-ml="PDF രേഖ ഡൗൺലോഡ്" data-en="Download PDF Slip">PDF രേഖ ഡൗൺലോഡ്</button>
+      </div>
     </div>
-    <a class="btn-guideline" href="https://info.elwoic.in/registration/info&guideline" data-ml="വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും →" data-en="Info & Guidelines →">വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും →</a>
-  </section>
 
-  <!-- Duplicate notice -->
-  <div class="notice-box" data-ml="⚠ നിങ്ങൾ ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ടെങ്കിൽ വീണ്ടും രജിസ്റ്റർ ചെയ്യരുത്. താഴെയുള്ള ഓപ്ഷനുകൾ ഉപയോഗിച്ച് നിങ്ങളുടെ നമ്പർ കണ്ടെത്തുകയോ പുതുക്കുകയോ ചെയ്യാം." data-en="⚠ Already registered? Please do not register again. Use the options below to recover your number or request an update.">⚠ നിങ്ങൾ ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ടെങ്കിൽ വീണ്ടും രജിസ്റ്റർ ചെയ്യരുത്. താഴെയുള്ള ഓപ്ഷനുകൾ ഉപയോഗിച്ച് നിങ്ങളുടെ നമ്പർ കണ്ടെത്തുകയോ പുതുക്കുകയോ ചെയ്യാം.</div>
-
-  <!-- Quick Services -->
-  <section class="section-card">
-    <div class="section-heading" data-ml="ദ്രുത സേവനങ്ങൾ" data-en="Existing Registrants & Services">ദ്രുത സേവനങ്ങൾ</div>
-    <div class="links-grid">
-      <button type="button" class="link-card" onclick="window.location.href='find-registration-number.html'">
-        <span class="link-icon">🔍</span>
-        <span class="link-title" data-ml="രജിസ്ട്രേഷൻ നമ്പർ വീണ്ടെടുക്കുക" data-en="Recover Registration Number">രജിസ്ട്രേഷൻ നമ്പർ വീണ്ടെടുക്കുക</span>
-        <span class="link-sub" data-ml="ഫോൺ നമ്പർ നൽകി നിങ്ങളുടെ രജിസ്ട്രേഷൻ നമ്പർ കണ്ടെത്തുക." data-en="Look up your registration number using your WhatsApp number.">ഫോൺ നമ്പർ നൽകി നിങ്ങളുടെ രജിസ്ട്രേഷൻ നമ്പർ കണ്ടെത്തുക.</span>
-      </button>
-
-      <button type="button" class="link-card" onclick="window.location.href='update.html'">
-        <span class="link-icon">🔄</span>
-        <span class="link-title" data-ml="നിലവിലെ രജിസ്ട്രേഷൻ പുതുക്കുക" data-en="Update Registration Details">നിലവിലെ രജിസ്ട്രേഷൻ പുതുക്കുക</span>
-        <span class="link-sub" data-ml="വിലാസം, വാർഡ് അല്ലെങ്കിൽ മറ്റ് വിവരങ്ങൾ മാറ്റാൻ അഭ്യർത്ഥന നൽകുക." data-en="Submit a request to update ward, address, or profile details.">വിലാസം, വാർഡ് അല്ലെങ്കിൽ മറ്റ് വിവരങ്ങൾ മാറ്റാൻ അഭ്യർത്ഥന നൽകുക.</span>
-      </button>
-
-      <button type="button" class="link-card" onclick="window.location.href='print update request&find update status.html'">
-        <span class="link-icon">📄</span>
-        <span class="link-title" data-ml="പുതുക്കൽ അഭ്യർത്ഥന പരിശോധിക്കുക / പ്രിന്റ് ചെയ്യുക" data-en="Check Update Status & Print">പുതുക്കൽ അഭ്യർത്ഥന പരിശോധിക്കുക / പ്രിന്റ് ചെയ്യുക</span>
-        <span class="link-sub" data-ml="അഭ്യർത്ഥനയുടെ നില പരിശോധിക്കാനും PDF ഡൗൺലോഡ് ചെയ്യാനും." data-en="Track your update request status and download the request slip.">അഭ്യർത്ഥനയുടെ നില പരിശോധിക്കാനും PDF ഡൗൺലോഡ് ചെയ്യാനും.</span>
-      </button>
-
-      <button type="button" class="link-card" onclick="window.location.href='print-your-registration.html'">
-        <span class="link-icon">🖨️</span>
-        <span class="link-title" data-ml="രജിസ്ട്രേഷൻ ഫോം പ്രിന്റ് ചെയ്യുക" data-en="Reprint Registration Slip">രജിസ്ട്രേഷൻ ഫോം പ്രിന്റ് ചെയ്യുക</span>
-        <span class="link-sub" data-ml="രജിസ്ട്രേഷൻ സ്ഥിരീകരണ രേഖ വീണ്ടും ഡൗൺലോഡ് ചെയ്യുക." data-en="Download or reprint your official registration confirmation PDF.">രജിസ്ട്രേഷൻ സ്ഥിരീകരണ രേഖ വീണ്ടും ഡൗൺലോഡ് ചെയ്യുക.</span>
-      </button>
-
-      <button type="button" class="link-card" onclick="window.open('https://elwoic.in/contact.html', '_blank')">
-        <span class="link-icon">📞</span>
-        <span class="link-title" data-ml="ഞങ്ങളുമായി ബന്ധപ്പെടുക" data-en="Contact ELWOIC">ഞങ്ങളുമായി ബന്ധപ്പെടുക</span>
-        <span class="link-sub" data-ml="സഹായത്തിനും അന്വേഷണങ്ങൾക്കും ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ." data-en="Reach the ELWOIC team for assistance and inquiries.">സഹായത്തിനും അന്വേഷണങ്ങൾക്കും ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ.</span>
-      </button>
+    <!-- Dashboard Navigation Tabs -->
+    <div class="dash-tabs">
+      <button type="button" class="dash-tab active" data-pane="profile" onclick="switchDashPane('profile')" data-ml="എന്റെ വിവരങ്ങൾ" data-en="My Profile">എന്റെ വിവരങ്ങൾ</button>
+      <button type="button" class="dash-tab" data-pane="update" onclick="switchDashPane('update')" data-ml="വിവരങ്ങൾ പുതുക്കുക" data-en="Request Update">വിവരങ്ങൾ പുതുക്കുക</button>
+      <button type="button" class="dash-tab" data-pane="requests" onclick="switchDashPane('requests')" data-ml="പുതുക്കൽ അഭ്യർത്ഥനകൾ" data-en="Update Status">പുതുക്കൽ അഭ്യർത്ഥനകൾ</button>
+      <button type="button" class="dash-tab" data-pane="logs" onclick="switchDashPane('logs')" data-ml="പ്രവർത്തന രേഖ" data-en="Activity Logs">പ്രവർത്തന രേഖ</button>
     </div>
-  </section>
 
-  <!-- Readiness Checklist -->
-  <section class="section-card">
-    <div class="section-heading" data-ml="രജിസ്റ്റർ ചെയ്യുന്നതിന് മുൻപ് കയ്യിൽ കരുതേണ്ടവ" data-en="What You Need Before Starting">രജിസ്റ്റർ ചെയ്യുന്നതിന് മുൻപ് കയ്യിൽ കരുതേണ്ടവ</div>
-    <ul class="checklist">
-      <li data-ml="വീടിന്റെ / കടയുടെ / സ്ഥാപനത്തിന്റെ കൃത്യമായ പേര്" data-en="House, shop, or institution name">വീടിന്റെ / കടയുടെ / സ്ഥാപനത്തിന്റെ കൃത്യമായ പേര്</li>
-      <li data-ml="വാർഡ് നമ്പറും വാർഡ് പേരും" data-en="Ward number and ward name">വാർഡ് നമ്പറും വാർഡ് പേരും</li>
-      <li data-ml="ഏലംകുളത്തെ ദിശ (വടക്ക് / കിഴക്ക് / തെക്ക് / പടിഞ്ഞാറ്)" data-en="Direction in Elamkulam (North / East / South / West)">ഏലംകുളത്തെ ദിശ (വടക്ക് / കിഴക്ക് / തെക്ക് / പടിഞ്ഞാറ്)</li>
-      <li data-ml="സജീവമായ WhatsApp നമ്പർ (അല്ലെങ്കിൽ ഇ-മെയിൽ വിലാസം)" data-en="Active WhatsApp number (or email address for OTP verification)">സജീവമായ WhatsApp നമ്പർ (അല്ലെങ്കിൽ ഇ-മെയിൽ വിലാസം)</li>
-    </ul>
-  </section>
+    <!-- PANE 1: PROFILE -->
+    <div id="pane-profile" class="dash-pane active">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            </div>
+            <div class="panel-title" data-ml="രജിസ്റ്റർ ചെയ്ത വിവരങ്ങൾ" data-en="Registered Profile Details">രജിസ്റ്റർ ചെയ്ത വിവരങ്ങൾ</div>
+          </div>
+          <button type="button" class="btn-secondary" onclick="refreshDashboardData()" data-ml="പുതുക്കുക" data-en="Refresh">പുതുക്കുക</button>
+        </div>
+        <div class="panel-body">
+          <div class="profile-grid" id="dash-profile-grid"></div>
+        </div>
+      </div>
+    </div>
 
-  <!-- Action Buttons -->
-  <div class="cta-row">
-    <a class="btn-secondary" href="https://info.elwoic.in/registration/info&guideline" data-ml="മാർഗ്ഗനിർദ്ദേശങ്ങൾ കാണുക" data-en="View Info & Guidelines">മാർഗ്ഗനിർദ്ദേശങ്ങൾ കാണുക</a>
-    <button type="button" class="btn-primary" onclick="window.location.href='register.html'" data-ml="രജിസ്ട്രേഷൻ ഫോം ആരംഭിക്കുക →" data-en="Start Registration Form →">രജിസ്ട്രേഷൻ ഫോം ആരംഭിക്കുക →</button>
+    <!-- PANE 2: SUBMIT UPDATE REQUEST -->
+    <div id="pane-update" class="dash-pane">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-icon amber">
+              <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/></svg>
+            </div>
+            <div class="panel-title" data-ml="രജിസ്ട്രേഷൻ വിവരങ്ങൾ പുതുക്കാൻ അഭ്യർത്ഥിക്കുക" data-en="Request Profile Update">രജിസ്ട്രേഷൻ വിവരങ്ങൾ പുതുക്കാൻ അഭ്യർത്ഥിക്കുക</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:16px;" data-ml="മാറ്റം വരുത്തേണ്ട ഫീൽഡുകൾ മാത്രം തിരുത്തി കാരണം രേഖപ്പെടുത്തി സമർപ്പിക്കുക." data-en="Edit only the fields you wish to change, enter a reason, and submit for review.">മാറ്റം വരുത്തേണ്ട ഫീൽഡുകൾ മാത്രം തിരുത്തി കാരണം രേഖപ്പെടുത്തി സമർപ്പിക്കുക.</p>
+          <form id="dash-update-form" onsubmit="submitMemberUpdate(event)">
+            <div class="two-col">
+              <div class="field-group">
+                <label class="field-label" data-ml="പൂർണ്ണ പേര്" data-en="Full Name">പൂർണ്ണ പേര്</label>
+                <input type="text" id="du-name" class="field-input" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" data-ml="ഇ-മെയിൽ" data-en="Email">ഇ-മെയിൽ</label>
+                <input type="email" id="du-email" class="field-input" />
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field-group">
+                <label class="field-label" data-ml="ഇതര ഫോൺ നമ്പർ" data-en="Alt Contact">ഇതര ഫോൺ നമ്പർ</label>
+                <input type="tel" id="du-alt" class="field-input" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" data-ml="വീടിന്റെ / സ്ഥാപനത്തിന്റെ പേര്" data-en="House / Property Name">വീടിന്റെ / സ്ഥാപനത്തിന്റെ പേര്</label>
+                <input type="text" id="du-house" class="field-input" />
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field-group">
+                <label class="field-label" data-ml="വാർഡ് നമ്പർ" data-en="Ward Number">വാർഡ് നമ്പർ</label>
+                <input type="text" id="du-ward-no" class="field-input" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" data-ml="വാർഡ് പേര്" data-en="Ward Name">വാർഡ് പേര്</label>
+                <input type="text" id="du-ward-name" class="field-input" />
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field-group">
+                <label class="field-label" data-ml="പോസ്റ്റ് ഓഫീസ്" data-en="Post Office">പോസ്റ്റ് ഓഫീസ്</label>
+                <input type="text" id="du-po" class="field-input" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" data-ml="PIN കോഡ്" data-en="PIN Code">PIN കോഡ്</label>
+                <input type="text" id="du-pin" class="field-input" maxlength="6" />
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field-group">
+                <label class="field-label" data-ml="അടയാളം (Landmark)" data-en="Landmark">അടയാളം (Landmark)</label>
+                <input type="text" id="du-landmark" class="field-input" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" data-ml="തൊഴിൽ" data-en="Occupation">തൊഴിൽ</label>
+                <input type="text" id="du-occupation" class="field-input" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label"><span data-ml="മാറ്റത്തിന്റെ കാരണം" data-en="Reason for Update">മാറ്റത്തിന്റെ കാരണം</span><span class="req">*</span></label>
+              <textarea id="du-reason" rows="3" class="field-input" style="resize:vertical;"></textarea>
+            </div>
+            <div class="alert-error" id="du-error"></div>
+            <button type="submit" id="du-submit-btn" class="btn-amber" data-ml="പുതുക്കൽ അഭ്യർത്ഥന സമർപ്പിക്കുക →" data-en="Submit Update Request →">പുതുക്കൽ അഭ്യർത്ഥന സമർപ്പിക്കുക →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE 3: UPDATE REQUESTS & REPLIES -->
+    <div id="pane-requests" class="dash-pane">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-icon amber">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+            </div>
+            <div class="panel-title" data-ml="എന്റെ പുതുക്കൽ അഭ്യർത്ഥനകൾ" data-en="My Update Requests">എന്റെ പുതുക്കൽ അഭ്യർത്ഥനകൾ</div>
+          </div>
+          <button type="button" class="btn-secondary" onclick="loadMemberRequests()" data-ml="പുതുക്കുക" data-en="Refresh">പുതുക്കുക</button>
+        </div>
+        <div class="panel-body" id="dash-requests-list">
+          <div style="font-size:13px;color:var(--muted);">Loading...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANE 4: ACTIVITY LOGS -->
+    <div id="pane-logs" class="dash-pane">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-icon emerald">
+              <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+            </div>
+            <div class="panel-title" data-ml="രജിസ്ട്രേഷൻ പ്രവർത്തന രേഖ" data-en="Registration Activity Timeline">രജിസ്ട്രേഷൻ പ്രവർത്തന രേഖ</div>
+          </div>
+          <button type="button" class="btn-secondary" onclick="refreshDashboardData()" data-ml="പുതുക്കുക" data-en="Refresh">പുതുക്കുക</button>
+        </div>
+        <div class="panel-body" id="dash-logs-list">
+          <div style="font-size:13px;color:var(--muted);">Loading...</div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <p class="footer-note">ELWOIC · Elamkulam Panchayat · Malappuram, Kerala</p>
 </main>
 
+<!-- Offscreen A4 PDF Template -->
+<div style="position:absolute; left:-9999px; top:0; background:#fff;">
+  <div id="print-doc">
+    <table style="width: 100%; table-layout: fixed; border-bottom: 3px solid #1A5F9C; padding-bottom: 6px; margin-bottom: 6px;">
+      <tr>
+        <td style="width: 75px; vertical-align: middle;"><img class="pd-logo" src="/images/ELWOIC.png" alt="Logo" style="width: 70px; height: 70px; object-fit: contain;" /></td>
+        <td style="text-align: center; vertical-align: middle; padding: 0 10px;">
+          <div style="font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #1A5F9C; line-height: 1.2;">Elamkulam Local Weather Observation And Information Centre</div>
+          <div style="font-size: 13px; font-weight: 600; color: #1A5F9C; margin-top: 4px;">ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം</div>
+        </td>
+        <td style="width: 75px; vertical-align: middle; text-align: right;"><img class="pd-seal" src="/images/Elamkulam Weather Logo Design.1.png" alt="Seal" style="width: 70px; height: 70px; object-fit: contain;" /></td>
+      </tr>
+    </table>
+    <table style="width: 100%; table-layout: fixed; border-bottom: 1px solid #ddd; padding-bottom: 4px; margin-bottom: 6px; font-size: 11px; color: #333;">
+      <tr>
+        <td style="width: 42%; vertical-align: top; line-height: 1.4;">
+          <p>ഫോൺ: 04933 316 750</p>
+          <p>ഔദ്യോഗിക ഇമെയിൽ: info@elwoic.in</p>
+          <p>ഓഫീസ് ഇമെയിൽ: elwoicelamkulam@gmail.com</p>
+          <p>വെബ് സൈറ്റ്: www.elwoic.in</p>
+        </td>
+        <td style="width: 58%; text-align: right; vertical-align: top; line-height: 1.4; font-family: 'Inter', sans-serif;">
+          <p>Elamkulam Local Weather Observation And Information Centre</p>
+          <p>Palathole, Elamkulam, Malappuram – 679340, Kerala, India</p>
+        </td>
+      </tr>
+    </table>
+    <table style="width: 100%; table-layout: fixed; border: 1px solid #1A5F9C; margin-bottom: 4px; background-color: #F4F8FC;">
+      <tr>
+        <td style="padding: 5px 10px; font-weight: 700; color: #1A5F9C; font-family: 'Inter', sans-serif; font-size: 12.5px; width: 50%;">Registration Acknowledgment</td>
+        <td style="padding: 5px 10px; font-weight: 700; color: #1A5F9C; font-size: 12px; text-align: right; width: 50%;">രജിസ്ട്രേഷൻ സ്ഥിതീകരണം</td>
+      </tr>
+    </table>
+    <div class="pd-section-header">രജിസ്ട്രേഷൻ വിവരങ്ങൾ</div>
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">രജിസ്ട്രേഷൻ നമ്പർ</td><td class="pd-cell" style="width: 3%;">:</td><td class="pd-cell val-txt reg-num-txt" id="pd-reg-number" style="width: 25%;">—</td>
+        <td class="pd-cell lbl-txt" style="width: 22%; padding-left: 15px;">രജിസ്ട്രേഷൻ തീയതി</td><td class="pd-cell" style="width: 3%;">:</td><td class="pd-cell val-txt" id="pd-reg-date" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
+      </tr>
+    </table>
+    <table class="row-table">
+      <tr><td class="pd-cell lbl-txt" style="width: 22%;">പൂർണനാമം</td><td class="pd-cell" style="width: 3%;">:</td><td class="pd-cell val-txt" id="pd-name" style="width: 75%;">—</td></tr>
+    </table>
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">വാട്സ്ആപ്പ് നമ്പർ</td><td class="pd-cell" style="width: 3%;">:</td><td class="pd-cell val-txt" id="pd-whatsapp" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
+        <td class="pd-cell lbl-txt" style="width: 14%; padding-left: 15px;">ഇമെയിൽ</td><td class="pd-cell" style="width: 3%;">:</td><td class="pd-cell val-txt" id="pd-email" style="width: 33%; font-family:'Inter',sans-serif;">—</td>
+      </tr>
+    </table>
+    <div class="pd-section-header">വാസ്തു വിവരങ്ങൾ</div>
+    <table class="row-table">
+      <tr><td class="pd-cell lbl-txt" style="width: 22%;">വീട്/സ്ഥാപനത്തിന്റെ പേര്</td><td class="pd-cell" style="width: 3%;">:</td><td class="pd-cell val-txt" id="pd-house" style="width: 75%;">—</td></tr>
+    </table>
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">വാർഡ് പേര്, നമ്പർ</td><td class="pd-cell" style="width: 3%;">:</td><td class="pd-cell val-txt" id="pd-ward" style="width: 25%;">—</td>
+        <td class="pd-cell lbl-txt" style="width: 25%; padding-left: 15px;">ഏലംകുളത്ത് ഏത് ഭാഗത്ത്</td><td class="pd-cell" style="width: 3%;">:</td><td class="pd-cell val-txt" id="pd-region" style="width: 22%;">—</td>
+      </tr>
+    </table>
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">കെട്ടിടത്തിന്റെ തരം</td><td class="pd-cell" style="width: 3%;">:</td><td class="pd-cell val-txt" id="pd-building" style="width: 25%;">—</td>
+        <td class="pd-cell lbl-txt" style="width: 25%; padding-left: 15px;">രജിസ്ട്രേഷൻ വിഭാഗം</td><td class="pd-cell" style="width: 3%;">:</td><td class="pd-cell val-txt" id="pd-registrant" style="width: 22%;">—</td>
+      </tr>
+    </table>
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">തൊഴിൽ</td><td class="pd-cell" style="width: 3%;">:</td><td class="pd-cell val-txt" id="pd-occupation" style="width: 25%;">—</td>
+        <td class="pd-cell lbl-txt" style="width: 25%; padding-left: 15px;">പോസ്റ്റ് ഓഫീസ്</td><td class="pd-cell" style="width: 3%;">:</td><td class="pd-cell val-txt" id="pd-po" style="width: 22%;">—</td>
+      </tr>
+    </table>
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">PIN കോഡ്</td><td class="pd-cell" style="width: 3%;">:</td><td class="pd-cell val-txt" id="pd-pin" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
+        <td class="pd-cell" style="width: 50%;"></td>
+      </tr>
+    </table>
+    <div style="margin-top: 8px; border-top: 1px solid #ddd; padding-top: 6px; font-size: 11.5px;">
+      Date of issue / നൽകിയ ദിവസം: <strong id="pd-issue-date" style="font-family:'Inter',sans-serif;">—</strong>
+    </div>
+    <div style="border-top: 1px solid #ccc; margin-top: 10px; padding-top: 6px; text-align: center; font-family: 'Inter', sans-serif; font-size: 10px; color: #555;">
+      ELWOIC · Independent, Non-profit Weather Monitoring Initiative · info@elwoic.in · 04933 316 750 · www.elwoic.in
+    </div>
+  </div>
+</div>
+
 <script>
+  const WORKER_URL = 'https://elwoic-registration.bold-waterfall-0d01.workers.dev';
+  const TOKEN_KEY  = 'elwoic_member_token';
+
   let currentLang = 'ml';
+  let currentRecord = null;
+  let currentLogs = [];
+  let loginWaChallengeId = null;
+  let loginEmailChallengeId = null;
+  let loginWaPollTimer = null;
 
   function setLang(lang) {
     currentLang = lang;
@@ -456,8 +987,531 @@
     document.querySelectorAll('[data-ml][data-en]').forEach(el => {
       el.textContent = el.getAttribute('data-' + lang);
     });
+    if (currentRecord) {
+      renderProfileGrid(currentRecord);
+      renderLogsList(currentLogs);
+    }
   }
+
+  function esc(v) {
+    return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function getMemberToken() {
+    return localStorage.getItem(TOKEN_KEY) || '';
+  }
+
+  function setMemberToken(tok) {
+    if (tok) localStorage.setItem(TOKEN_KEY, tok);
+    else localStorage.removeItem(TOKEN_KEY);
+  }
+
+  function memberAuthHeaders() {
+    return {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + getMemberToken()
+    };
+  }
+
+  function parseIdentifier(raw) {
+    const clean = String(raw || '').trim();
+    if (!clean) return {};
+    if (/^EWA/i.test(clean.replace(/[\s_\-]/g, ''))) {
+      return { reg_number: clean };
+    }
+    return { whatsapp: clean };
+  }
+
+  function switchLoginTab(tab) {
+    const isWa = tab === 'whatsapp';
+    document.getElementById('ltab-wa').classList.toggle('active', isWa);
+    document.getElementById('ltab-email').classList.toggle('active', !isWa);
+    document.getElementById('lpane-wa').style.display = isWa ? 'block' : 'none';
+    document.getElementById('lpane-email').style.display = isWa ? 'none' : 'block';
+    showLoginError('');
+  }
+
+  function showLoginError(msg) {
+    const box = document.getElementById('login-error');
+    box.textContent = msg || '';
+    box.classList.toggle('visible', Boolean(msg));
+  }
+
+  function setStatusMsg(id, msg, isErr = false) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('err', Boolean(isErr));
+  }
+
+  function stopLoginWaPolling() {
+    if (loginWaPollTimer) {
+      clearInterval(loginWaPollTimer);
+      loginWaPollTimer = null;
+    }
+  }
+
+  // ── 1. Reverse WhatsApp OTP Login ─────────────────────────────────────────
+  async function startLoginWhatsappOtp() {
+    showLoginError('');
+    const idObj = parseIdentifier(document.getElementById('login-identifier').value);
+    if (!idObj.whatsapp && !idObj.reg_number) {
+      showLoginError(currentLang === 'ml' ? 'ആദ്യം മുകളിൽ WhatsApp നമ്പർ അല്ലെങ്കിൽ രജിസ്ട്രേഷൻ നമ്പർ നൽകുക.' : 'Please enter your WhatsApp number or Registration Number above first.');
+      document.getElementById('login-identifier').focus();
+      return;
+    }
+
+    const btn = document.getElementById('btn-login-wa-start');
+    btn.disabled = true;
+    setStatusMsg('login-wa-status', currentLang === 'ml' ? 'കോഡ് തയ്യാറാക്കുന്നു...' : 'Generating verification code...');
+
+    try {
+      const res = await fetch(`${WORKER_URL}/auth/otp/whatsapp/create`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...idObj, purpose: 'login' })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Failed to start verification.');
+
+      loginWaChallengeId = data.challenge_id;
+      document.getElementById('login-wa-code').textContent = data.verify_code;
+      document.getElementById('login-wa-link').href = data.whatsapp_url;
+      document.getElementById('login-wa-challenge').style.display = 'block';
+
+      setStatusMsg(
+        'login-wa-status',
+        currentLang === 'ml'
+          ? 'മുകളിലെ പച്ച ബട്ടൺ അമർത്തി +91 4933 316 750 എന്ന നമ്പറിലേക്ക് സന്ദേശം അയച്ച ശേഷം ഈ പേജിലേക്ക് മടങ്ങുക. ലോഗിൻ സ്വയമേവ പൂർത്തിയാകും...'
+          : 'Tap the green button above to send the code to +91 4933 316 750 in WhatsApp, then return here. Signing you in automatically...'
+      );
+
+      stopLoginWaPolling();
+      loginWaPollTimer = setInterval(() => checkLoginWhatsappStatus(false), 3000);
+    } catch (err) {
+      setStatusMsg('login-wa-status', err.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function checkLoginWhatsappStatus(manual) {
+    if (!loginWaChallengeId) return;
+    if (manual) {
+      setStatusMsg('login-wa-status', currentLang === 'ml' ? 'പരിശോധിക്കുന്നു...' : 'Checking verification...');
+    }
+    try {
+      const res = await fetch(`${WORKER_URL}/auth/otp/whatsapp/status?challenge_id=${encodeURIComponent(loginWaChallengeId)}`);
+      const data = await res.json();
+      if (!res.ok || !data.success) return;
+
+      if (data.verified && data.proof) {
+        stopLoginWaPolling();
+        await completeLoginWithProof(data.proof);
+      } else if (data.expired) {
+        stopLoginWaPolling();
+        setStatusMsg('login-wa-status', currentLang === 'ml' ? 'സമയം കഴിഞ്ഞു. പുതിയ കോഡ് നിർമ്മിക്കുക.' : 'Code expired. Please generate a new one.', true);
+      } else if (manual) {
+        setStatusMsg(
+          'login-wa-status',
+          currentLang === 'ml'
+            ? 'ഇതുവരെ സന്ദേശം ലഭിച്ചിട്ടില്ല. +91 4933 316 750 എന്ന നമ്പറിലേക്ക് സന്ദേശം അയച്ചുവെന്ന് ഉറപ്പാക്കുക.'
+            : 'Message not received yet. Ensure you sent the message to +91 4933 316 750.',
+          true
+        );
+      }
+    } catch (_) {}
+  }
+
+  // ── 2. Email OTP Login ────────────────────────────────────────────────────
+  async function sendLoginEmailOtp() {
+    showLoginError('');
+    const idObj = parseIdentifier(document.getElementById('login-identifier').value);
+    if (!idObj.whatsapp && !idObj.reg_number) {
+      showLoginError(currentLang === 'ml' ? 'ആദ്യം മുകളിൽ WhatsApp നമ്പർ അല്ലെങ്കിൽ രജിസ്ട്രേഷൻ നമ്പർ നൽകുക.' : 'Please enter your WhatsApp number or Registration Number above first.');
+      document.getElementById('login-identifier').focus();
+      return;
+    }
+
+    const btn = document.getElementById('btn-login-email-send');
+    btn.disabled = true;
+    setStatusMsg('login-email-status', currentLang === 'ml' ? 'OTP അയക്കുന്നു...' : 'Sending OTP...');
+
+    try {
+      const res = await fetch(`${WORKER_URL}/auth/otp/email/send`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...idObj, purpose: 'login' })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Failed to send Email OTP.');
+
+      loginEmailChallengeId = data.challenge_id;
+      document.getElementById('login-email-entry').style.display = 'block';
+      document.getElementById('login-email-otp').value = '';
+      document.getElementById('login-email-otp').focus();
+
+      setStatusMsg(
+        'login-email-status',
+        currentLang === 'ml'
+          ? `${data.masked_email} എന്ന വിലാസത്തിലേക്ക് 6 അക്ക OTP അയച്ചിട്ടുണ്ട്.`
+          : `A 6-digit OTP has been sent to ${data.masked_email}.`
+      );
+    } catch (err) {
+      setStatusMsg('login-email-status', err.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function verifyLoginEmailOtp() {
+    const otp = document.getElementById('login-email-otp').value.trim();
+    if (!loginEmailChallengeId || !/^\d{6}$/.test(otp)) {
+      setStatusMsg('login-email-status', currentLang === 'ml' ? '6 അക്ക OTP നൽകുക.' : 'Enter the 6-digit OTP.', true);
+      return;
+    }
+
+    const btn = document.getElementById('btn-login-email-verify');
+    btn.disabled = true;
+    setStatusMsg('login-email-status', currentLang === 'ml' ? 'പരിശോധിക്കുന്നു...' : 'Verifying...');
+
+    try {
+      const res = await fetch(`${WORKER_URL}/auth/otp/email/verify`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ challenge_id: loginEmailChallengeId, otp })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success || !data.proof) throw new Error(data.error || 'Invalid OTP.');
+
+      await completeLoginWithProof(data.proof);
+    } catch (err) {
+      setStatusMsg('login-email-status', err.message, true);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function completeLoginWithProof(proof) {
+    const idObj = parseIdentifier(document.getElementById('login-identifier').value);
+    try {
+      const res = await fetch(`${WORKER_URL}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...idObj, verification_proof: proof })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success || !data.token) {
+        throw new Error(data.error || 'Sign-in failed.');
+      }
+      setMemberToken(data.token);
+      enterDashboard(data.record, data.logs || []);
+    } catch (err) {
+      showLoginError(err.message);
+    }
+  }
+
+  // ── Dashboard Hydration & Navigation ──────────────────────────────────────
+  async function bootSession() {
+    const tok = getMemberToken();
+    if (!tok) return;
+    try {
+      const res = await fetch(`${WORKER_URL}/auth/me`, {
+        headers: { 'Authorization': 'Bearer ' + tok }
+      });
+      if (!res.ok) {
+        setMemberToken('');
+        return;
+      }
+      const data = await res.json();
+      if (data.success && data.record) {
+        enterDashboard(data.record, data.logs || []);
+      } else {
+        setMemberToken('');
+      }
+    } catch (_) {}
+  }
+
+  function enterDashboard(record, logs) {
+    currentRecord = record;
+    currentLogs = logs || [];
+
+    document.getElementById('login-view').style.display = 'none';
+    document.getElementById('dashboard-view').style.display = 'block';
+    document.getElementById('signout-btn').style.display = 'inline-block';
+
+    document.getElementById('dash-reg-number').textContent = record.reg_number || '—';
+    document.getElementById('dash-member-name').textContent = `${record.name || ''} · +91 ${record.whatsapp || ''}`;
+
+    renderProfileGrid(record);
+    prefillUpdateForm(record);
+    renderLogsList(currentLogs);
+    loadMemberRequests();
+  }
+
+  function signOut() {
+    stopLoginWaPolling();
+    setMemberToken('');
+    currentRecord = null;
+    currentLogs = [];
+    document.getElementById('dashboard-view').style.display = 'none';
+    document.getElementById('login-view').style.display = 'block';
+    document.getElementById('signout-btn').style.display = 'none';
+  }
+
+  function switchDashPane(pane) {
+    document.querySelectorAll('.dash-tab').forEach(b => b.classList.toggle('active', b.dataset.pane === pane));
+    document.querySelectorAll('.dash-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + pane));
+  }
+
+  async function refreshDashboardData() {
+    await bootSession();
+  }
+
+  function renderProfileGrid(r) {
+    const regionMap = { N: 'North (വടക്ക്)', S: 'South (തെക്ക്)', E: 'East (കിഴക്ക്)', W: 'West (പടിഞ്ഞാറ്)', C: 'Centre (മധ്യഭാഗം)' };
+    const items = [
+      [currentLang === 'ml' ? 'പൂർണ്ണ പേര്' : 'Full Name', r.name],
+      ['WhatsApp', r.whatsapp],
+      [currentLang === 'ml' ? 'ഇ-മെയിൽ' : 'Email', r.email || '—'],
+      [currentLang === 'ml' ? 'ഇതര ഫോൺ' : 'Alt Contact', r.alt_contact || '—'],
+      [currentLang === 'ml' ? 'വീട് / സ്ഥാപനം' : 'House / Property', r.house_name],
+      [currentLang === 'ml' ? 'വാർഡ്' : 'Ward', `${r.ward_name || '—'} (${r.ward_number || '—'})`],
+      [currentLang === 'ml' ? 'പോസ്റ്റ് ഓഫീസ് & PIN' : 'Post Office & PIN', `${r.post_office || '—'} - ${r.pincode || '—'}`],
+      [currentLang === 'ml' ? 'ഭാഗം' : 'Region', regionMap[r.region] || r.region || '—'],
+      [currentLang === 'ml' ? 'വിഭാഗം' : 'Category', r.registrant_type || '—'],
+      [currentLang === 'ml' ? 'കെട്ടിടത്തിന്റെ തരം' : 'Building Type', r.building_type || '—'],
+      [currentLang === 'ml' ? 'തൊഴിൽ' : 'Occupation', r.occupation || '—'],
+      [currentLang === 'ml' ? 'അംഗീകരിച്ച പുതുക്കലുകൾ' : 'Approved Updates', String(r.update_count || 0)]
+    ];
+
+    document.getElementById('dash-profile-grid').innerHTML = items.map(([lbl, val]) => `
+      <div class="profile-item">
+        <span class="profile-lbl">${esc(lbl)}</span>
+        <span class="profile-val">${esc(val)}</span>
+      </div>
+    `).join('');
+  }
+
+  function prefillUpdateForm(r) {
+    document.getElementById('du-name').value = r.name || '';
+    document.getElementById('du-email').value = r.email || '';
+    document.getElementById('du-alt').value = r.alt_contact || '';
+    document.getElementById('du-house').value = r.house_name || '';
+    document.getElementById('du-ward-no').value = r.ward_number || '';
+    document.getElementById('du-ward-name').value = r.ward_name || '';
+    document.getElementById('du-po').value = r.post_office || '';
+    document.getElementById('du-pin').value = r.pincode || '';
+    document.getElementById('du-landmark').value = r.landmark || '';
+    document.getElementById('du-occupation').value = r.occupation || '';
+    document.getElementById('du-reason').value = '';
+  }
+
+  async function submitMemberUpdate(e) {
+    e.preventDefault();
+    const errBox = document.getElementById('du-error');
+    errBox.classList.remove('visible');
+
+    const reason = document.getElementById('du-reason').value.trim();
+    if (!reason) {
+      errBox.textContent = currentLang === 'ml' ? 'മാറ്റത്തിന്റെ കാരണം നൽകുക.' : 'Please enter the reason for this update.';
+      errBox.classList.add('visible');
+      return;
+    }
+
+    const fieldMap = [
+      ['du-name', 'name'],
+      ['du-email', 'email'],
+      ['du-alt', 'alt_contact'],
+      ['du-house', 'house_name'],
+      ['du-ward-no', 'ward_number'],
+      ['du-ward-name', 'ward_name'],
+      ['du-po', 'post_office'],
+      ['du-pin', 'pincode'],
+      ['du-landmark', 'landmark'],
+      ['du-occupation', 'occupation']
+    ];
+
+    const changes = {};
+    for (const [elId, key] of fieldMap) {
+      const nextVal = document.getElementById(elId).value.trim();
+      const origVal = String(currentRecord[key] || '').trim();
+      if (nextVal !== origVal) {
+        changes[key] = { from: origVal || '—', to: nextVal || '—' };
+      }
+    }
+
+    if (Object.keys(changes).length === 0) {
+      errBox.textContent = currentLang === 'ml' ? 'കുറഞ്ഞത് ഒരു ഫീൽഡെങ്കിലും മാറ്റുക.' : 'Please modify at least one field.';
+      errBox.classList.add('visible');
+      return;
+    }
+
+    const compact = currentRecord.reg_number.replace(/[_\-]/g, '');
+    const suffix = Math.random().toString(36).substring(2, 4).toUpperCase();
+    const appNumber = `${compact}U${suffix}`;
+
+    const btn = document.getElementById('du-submit-btn');
+    btn.classList.add('loading');
+
+    try {
+      const res = await fetch(`${WORKER_URL}/update`, {
+        method: 'POST',
+        headers: memberAuthHeaders(),
+        body: JSON.stringify({ app_number: appNumber, reason, changes })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Update submission failed.');
+
+      alert(currentLang === 'ml'
+        ? `പുതുക്കൽ അഭ്യർത്ഥന സമർപ്പിച്ചു! അഭ്യർത്ഥന നമ്പർ: ${appNumber}`
+        : `Update request submitted! Application Number: ${appNumber}`);
+
+      document.getElementById('du-reason').value = '';
+      await loadMemberRequests();
+      await refreshDashboardData();
+      switchDashPane('requests');
+    } catch (err) {
+      errBox.textContent = err.message;
+      errBox.classList.add('visible');
+    } finally {
+      btn.classList.remove('loading');
+    }
+  }
+
+  async function loadMemberRequests() {
+    const box = document.getElementById('dash-requests-list');
+    try {
+      const res = await fetch(`${WORKER_URL}/get-update-request`, {
+        headers: { 'Authorization': 'Bearer ' + getMemberToken() }
+      });
+      const data = await res.json();
+      const list = Array.isArray(data.requests) ? data.requests : (data.record ? [data.record] : []);
+      if (!list.length) {
+        box.innerHTML = `<div style="font-size:13px;color:var(--muted);">${currentLang === 'ml' ? 'പുതുക്കൽ അഭ്യർത്ഥനകളൊന്നും ഇല്ല.' : 'No update requests submitted yet.'}</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(req => {
+        const st = req.status || 'pending';
+        const stCls = st === 'approved' ? 'status-approved' : (st === 'rejected' ? 'status-rejected' : 'status-pending');
+        const stLabel = st === 'approved'
+          ? (currentLang === 'ml' ? 'അംഗീകരിച്ചു' : 'Approved')
+          : (st === 'rejected' ? (currentLang === 'ml' ? 'നിരസിച്ചു' : 'Rejected') : (currentLang === 'ml' ? 'പരിശോധനയിലാണ്' : 'Pending Review'));
+        const dt = req.requested_at ? new Date(req.requested_at).toLocaleString('en-IN') : '';
+
+        const replyUi = (req.status_note && req.reply_enabled === true) ? `
+          <div style="margin-top:10px;">
+            <textarea id="mreply-${esc(req.app_number)}" rows="2" class="field-input" placeholder="${currentLang === 'ml' ? 'മറുപടി ടൈപ്പ് ചെയ്യുക...' : 'Write your reply...'}"></textarea>
+            <button type="button" class="btn-secondary" style="margin-top:6px;" onclick="sendMemberReply('${esc(req.app_number)}')">${currentLang === 'ml' ? 'മറുപടി അയക്കുക' : 'Send Reply'}</button>
+          </div>` : '';
+
+        return `
+          <div class="upd-card">
+            <div class="upd-card-top">
+              <span class="upd-app-id">${esc(req.app_number)}</span>
+              <span class="status-badge ${stCls}">${stLabel}</span>
+            </div>
+            <div class="upd-reason"><strong>${currentLang === 'ml' ? 'കാരണം:' : 'Reason:'}</strong> ${esc(req.reason || '—')}</div>
+            <div style="font-size:11px;color:var(--muted);font-family:var(--font-en);">${esc(dt)}</div>
+            ${req.status_note ? `<div class="upd-note"><strong>ELWOIC Note:</strong> ${esc(req.status_note)}</div>` : ''}
+            ${req.user_reply ? `<div class="upd-note" style="background:#fff;border-color:#CBD5E1;"><strong>${currentLang === 'ml' ? 'നിങ്ങളുടെ മറുപടി:' : 'Your Reply:'}</strong> ${esc(req.user_reply)}</div>` : ''}
+            ${replyUi}
+          </div>`;
+      }).join('');
+    } catch (_) {
+      box.innerHTML = `<div style="font-size:13px;color:var(--muted);">${currentLang === 'ml' ? 'പുതുക്കൽ അഭ്യർത്ഥനകളൊന്നും ലഭ്യമല്ല.' : 'No update requests found.'}</div>`;
+    }
+  }
+
+  async function sendMemberReply(appNumber) {
+    const ta = document.getElementById('mreply-' + appNumber);
+    const reply = ta ? ta.value.trim() : '';
+    if (!reply) return;
+
+    try {
+      const res = await fetch(`${WORKER_URL}/update-request-reply`, {
+        method: 'POST',
+        headers: memberAuthHeaders(),
+        body: JSON.stringify({ app_number: appNumber, reply })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Failed to send reply.');
+      await loadMemberRequests();
+      await refreshDashboardData();
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
+  function renderLogsList(logs) {
+    const box = document.getElementById('dash-logs-list');
+    if (!logs || !logs.length) {
+      box.innerHTML = `<div style="font-size:13px;color:var(--muted);">${currentLang === 'ml' ? 'പ്രവർത്തന രേഖകളൊന്നും ഇല്ല.' : 'No activity logs recorded yet.'}</div>`;
+      return;
+    }
+    box.innerHTML = logs.map(item => {
+      const dt = item.created_at ? new Date(item.created_at).toLocaleString('en-IN') : '—';
+      return `
+        <div class="log-item">
+          <div class="log-title">${esc(item.title || item.event_type || 'Activity')}</div>
+          ${item.details ? `<div class="log-details">${esc(item.details)}</div>` : ''}
+          <div class="log-meta">${esc(dt)}${item.ref_id ? ' · Ref: ' + esc(item.ref_id) : ''}</div>
+        </div>`;
+    }).join('');
+  }
+
+  function copyDashRegNumber() {
+    if (!currentRecord || !currentRecord.reg_number) return;
+    navigator.clipboard.writeText(currentRecord.reg_number).then(() => {
+      const btn = document.getElementById('dash-copy-btn');
+      const orig = btn.textContent;
+      btn.textContent = currentLang === 'ml' ? 'കോപ്പി ചെയ്തു ✓' : 'Copied ✓';
+      setTimeout(() => { btn.textContent = orig; }, 2000);
+    });
+  }
+
+  async function downloadMemberSlip() {
+    if (!currentRecord || typeof html2pdf === 'undefined') return;
+    const r = currentRecord;
+    const createdAt = r.created_at ? new Date(r.created_at) : new Date();
+    const dateStr = createdAt.toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+    const regionLabels = { N: 'വടക്ക് (North)', S: 'തെക്ക് (South)', E: 'കിഴക്ക് (East)', W: 'പടിഞ്ഞാറ് (West)', C: 'മധ്യഭാഗം (Centre)' };
+
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v || '—'; };
+    set('pd-reg-number', r.reg_number);
+    set('pd-reg-date', dateStr);
+    set('pd-issue-date', dateStr);
+    set('pd-name', r.name);
+    set('pd-whatsapp', r.whatsapp);
+    set('pd-email', r.email || '—');
+    set('pd-house', r.house_name);
+    set('pd-ward', `${r.ward_name || '—'} (${r.ward_number || '—'})`);
+    set('pd-region', regionLabels[r.region] || r.region);
+    set('pd-building', r.building_type);
+    set('pd-registrant', r.registrant_type);
+    set('pd-occupation', r.occupation);
+    set('pd-po', r.post_office);
+    set('pd-pin', r.pincode);
+
+    const el = document.getElementById('print-doc');
+    el.style.display = 'block';
+    await new Promise(res => setTimeout(res, 250));
+    try {
+      await html2pdf().set({
+        margin: 12,
+        filename: `ELWOIC_Registration_${r.reg_number}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(el).save();
+    } finally {
+      el.style.display = 'none';
+    }
+  }
+
+  setLang('ml');
+  bootSession();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e9220bd56c334ef2b9294f00b8f95788","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
