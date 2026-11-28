@@ -13,14 +13,14 @@
       position: sticky; top: 0; z-index: 50;
     }
     .nav-tab-btn {
-      padding: 0.5rem 1.1rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
       color: #94a3b8; transition: all .15s ease; cursor: pointer; border: none; background: transparent;
       display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
     }
     .nav-tab-btn:hover { color: #e2e8f0; }
     .nav-tab-btn.nav-active { background: #4f46e5; color: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
 
-    /* ── Communications console (scoped under #commsRoot so it never bleeds into the Registration tab) ── */
+    /* ── Communications console (scoped under #commsRoot) ── */
     #commsRoot {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background: #d1d7db; padding: 20px; display: flex; justify-content: center;
@@ -52,12 +52,10 @@
     #commsRoot .chat-subphone { color: #93a0a8; }
     #commsRoot .chat-time { font-size: 11px; color: #667781; flex-shrink: 0; }
 
-    /* --- QUICK CLEAR BUTTON CSS --- */
     #commsRoot .chat-item-actions { display: flex; align-items: center; gap: 6px; }
     #commsRoot .quick-clear-btn { display: none; color: #ef4444; background: none; border: none; cursor: pointer; font-size: 13px; padding: 4px 6px; border-radius: 4px; transition: 0.15s; }
     #commsRoot .quick-clear-btn:hover { background: #fee2e2; }
     #commsRoot .chat-item:hover .quick-clear-btn { display: block; }
-    /* ---------------------------------- */
 
     #commsRoot .chat-bottom-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 3px; }
     #commsRoot .chat-preview { font-size: 13px; color: #667781; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
@@ -97,7 +95,6 @@
     #commsRoot .msg.outbound { background: #d9fdd3; align-self: flex-end; border-top-right-radius: 0; }
     #commsRoot .msg.selected { outline: 2px solid #00a884; outline-offset: 2px; }
 
-    /* NEW: failed-message reason shown inside the bubble */
     #commsRoot .msg.failed-msg { background: #fff1f0; border: 1px solid #fad2cf; }
     #commsRoot .msg-error { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: #c5221f; white-space: normal; }
 
@@ -125,15 +122,12 @@
     .msg-context-menu button.danger { color: #d93025; }
 
     #commsRoot .details-btn.details-btn-active { background: #4f46e5; color: #fff; border-color: #4f46e5; }
-
     #commsRoot .date-separator { align-self: center; background: #e1f3fb; color: #54656f; font-size: 12.5px; font-weight: 500; padding: 5px 14px; border-radius: 8px; margin: 6px 0 10px; box-shadow: 0 1px 0.5px rgba(0,0,0,0.1); }
-
     #commsRoot .meta-info { font-size: 11px; color: #667781; float: right; margin-left: 15px; margin-top: 5px; display: flex; align-items: center; gap: 4px; }
     #commsRoot .status-icon { font-size: 13px; color: #8696a0; font-weight: bold; }
     #commsRoot .status-icon.read { color: #53bdeb; }
     #commsRoot .status-icon.failed { color: #ea4335; }
 
-    /* Composer + comms sign-in bar */
     #commsRoot #composer { background: #f0f2f5; padding: 15px 20px; border-top: 1px solid #ddd; }
     #commsRoot .controls { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
     #commsRoot select, #commsRoot input { padding: 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; outline: none; background: #fff;}
@@ -156,7 +150,6 @@
     #commsRoot .clear-btn { background: #fff; border: 1px solid #fda4af; color: #e11d48; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 8px; cursor: pointer; transition: 0.15s; flex-shrink: 0; }
     #commsRoot .clear-btn:hover { background: #fff1f2; }
 
-    /* --- Saved-template picker / manager --- */
     #commsRoot #savedTemplateSelect { max-width: 220px; }
     #commsRoot #languageCode { max-width: 110px; }
     #commsRoot #templateVars { flex: 1; min-width: 200px; }
@@ -169,27 +162,33 @@
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
 
   <!-- ═══════════════════════════ SHARED TOP SHELL ═══════════════════════════ -->
-  <header id="topShell" class="bg-slate-900 text-white px-4 md:px-6 py-3 flex items-center justify-between gap-4 shadow-lg">
+  <header id="topShell" class="bg-slate-900 text-white px-4 md:px-6 py-3 flex items-center justify-between gap-3 shadow-lg overflow-x-auto">
     <div class="flex items-center gap-2 font-bold tracking-wide text-sm md:text-base shrink-0">
       <i class="fa-solid fa-cloud-bolt text-indigo-400"></i>
       <span class="hidden sm:inline">ELWOIC Control Center</span>
       <span class="sm:hidden">ELWOIC</span>
     </div>
-    <div class="flex bg-slate-800 rounded-full p-1 gap-1">
+    <div class="flex bg-slate-800 rounded-full p-1 gap-1 shrink-0">
       <button id="navBtn-communications" onclick="switchTab('communications')" class="nav-tab-btn nav-active">
-        <i class="fa-brands fa-whatsapp"></i><span class="hidden md:inline">Communications</span><span class="md:hidden">Chats</span>
+        <i class="fa-brands fa-whatsapp"></i><span>Chats</span>
       </button>
       <button id="navBtn-registration" onclick="switchTab('registration')" class="nav-tab-btn">
-        <i class="fa-solid fa-shield-halved"></i><span class="hidden md:inline">Registration</span><span class="md:hidden">Reg</span>
+        <i class="fa-solid fa-shield-halved"></i><span>Registry</span>
       </button>
-      <!-- EWA TAB BUTTON -->
+      <button id="navBtn-updates" onclick="switchTab('updates')" class="nav-tab-btn relative">
+        <i class="fa-solid fa-code-pull-request"></i><span>Update Requests</span>
+        <span id="navUpdatesBadge" class="hidden bg-amber-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+      </button>
+      <button id="navBtn-memberSupport" onclick="switchTab('memberSupport')" class="nav-tab-btn relative">
+        <i class="fa-solid fa-life-ring"></i><span>Member Support</span>
+        <span id="navMemberSupportBadge" class="hidden bg-sky-400 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+      </button>
       <button id="navBtn-ewa" onclick="switchTab('ewa')" class="nav-tab-btn">
-        <i class="fa-solid fa-box-archive"></i><span class="hidden md:inline">EWA Archives</span><span class="md:hidden">EWA</span>
+        <i class="fa-solid fa-box-archive"></i><span>EWA</span>
       </button>
-      <!-- SUPPORT DESK / OFFICER REQUESTS -->
       <button id="navBtn-support" onclick="switchTab('support')" class="nav-tab-btn relative">
-        <i class="fa-solid fa-headset"></i><span class="hidden md:inline">Support Desk</span>
-        <span id="supportBadge" class="hidden absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-sm">0</span>
+        <i class="fa-solid fa-headset"></i><span>WA Officer</span>
+        <span id="supportBadge" class="hidden bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
       </button>
     </div>
   </header>
@@ -254,7 +253,8 @@
             <span class="text-xs text-slate-400">/ 100</span>
           </div>
         </div>
-        <div class="bg-amber-50 p-4 rounded-xl shadow-sm border border-amber-200 flex flex-col justify-between col-span-2 md:col-span-1">
+        <div onclick="switchTab('updates')"
+             class="bg-amber-50 p-4 rounded-xl shadow-sm border border-amber-200 flex flex-col justify-between col-span-2 md:col-span-1 cursor-pointer hover:bg-amber-100 transition-colors">
           <span class="text-xs font-bold uppercase tracking-wider text-amber-700 flex items-center">
             <span class="relative flex h-2 w-2 mr-1.5">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
@@ -264,7 +264,7 @@
           </span>
           <div class="flex items-baseline space-x-2 mt-2">
             <span id="count-Updates" class="text-2xl font-bold text-amber-800">0</span>
-            <span class="text-xs text-amber-600">Pending</span>
+            <span class="text-xs text-amber-600">Open Window →</span>
           </div>
         </div>
         <div onclick="openNewRegistrantsPanel()"
@@ -510,7 +510,7 @@
       </section>
     </main>
 
-    <!-- ═══════════════════ NEW REGISTRANTS PANEL (client-side acknowledgement) ═══════════════════ -->
+    <!-- NEW REGISTRANTS MODAL -->
     <div id="newRegModal" class="hidden fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
       <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col">
         <div class="p-5 border-b border-slate-200 flex justify-between items-center">
@@ -532,12 +532,116 @@
     </div>
   </div>
 
-<!-- ═══════════════════════════ SUPPORT DESK TAB ═══════════════════════════ -->
+  <!-- ═══════════════════════════ DEDICATED UPDATE REQUESTS WINDOW ═══════════════════════════ -->
+  <div id="tab-updates" class="hidden">
+    <div class="bg-amber-900 text-white shadow-md px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center space-x-3">
+        <i class="fa-solid fa-code-pull-request text-2xl text-amber-300"></i>
+        <div>
+          <span class="text-xl font-bold tracking-wide block">Update Requests &amp; History</span>
+          <span class="text-xs text-amber-200">Review pending changes, leave notes, enable replies, or inspect past approved/rejected requests</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="loadDashboardData()" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-4 py-2 rounded-lg shadow cursor-pointer flex items-center gap-1.5">
+          <i class="fa-solid fa-rotate"></i> Refresh Requests
+        </button>
+      </div>
+    </div>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8 space-y-6">
+      <!-- Summary counters -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div onclick="setUpdateWindowFilter('pending')" class="bg-amber-50 border border-amber-200 rounded-xl p-4 cursor-pointer hover:bg-amber-100 transition">
+          <div class="text-xs font-bold uppercase text-amber-700">Pending Review</div>
+          <div id="updStatPending" class="text-2xl font-extrabold text-amber-900 mt-1">0</div>
+        </div>
+        <div onclick="setUpdateWindowFilter('approved')" class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 cursor-pointer hover:bg-emerald-100 transition">
+          <div class="text-xs font-bold uppercase text-emerald-700">Approved &amp; Applied</div>
+          <div id="updStatApproved" class="text-2xl font-extrabold text-emerald-900 mt-1">0</div>
+        </div>
+        <div onclick="setUpdateWindowFilter('rejected')" class="bg-rose-50 border border-rose-200 rounded-xl p-4 cursor-pointer hover:bg-rose-100 transition">
+          <div class="text-xs font-bold uppercase text-rose-700">Rejected / Closed</div>
+          <div id="updStatRejected" class="text-2xl font-extrabold text-rose-900 mt-1">0</div>
+        </div>
+        <div onclick="setUpdateWindowFilter('all')" class="bg-white border border-slate-200 rounded-xl p-4 cursor-pointer hover:bg-slate-50 transition">
+          <div class="text-xs font-bold uppercase text-slate-500">Total Requests</div>
+          <div id="updStatTotal" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Filter & search bar -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-ufilter="pending" onclick="setUpdateWindowFilter('pending')" class="upd-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-600 text-white cursor-pointer">Pending</button>
+          <button type="button" data-ufilter="past" onclick="setUpdateWindowFilter('past')" class="upd-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Past History</button>
+          <button type="button" data-ufilter="approved" onclick="setUpdateWindowFilter('approved')" class="upd-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Approved</button>
+          <button type="button" data-ufilter="rejected" onclick="setUpdateWindowFilter('rejected')" class="upd-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Rejected / Closed</button>
+          <button type="button" data-ufilter="all" onclick="setUpdateWindowFilter('all')" class="upd-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">All</button>
+        </div>
+        <div class="relative w-full md:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input type="text" id="updWindowSearch" oninput="renderUpdateRequestsWindow()" placeholder="Search App ID, Reg ID, Name, Reason..."
+            class="w-full bg-slate-50 border border-slate-300 text-xs rounded-lg pl-8 pr-3 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+      </div>
+
+      <!-- Cards container -->
+      <div id="updateRequestsWindowList" class="space-y-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-400 text-sm">
+          <i class="fa-solid fa-key text-2xl mb-2 block"></i>
+          Sign in via the <strong>Registry</strong> tab first to load update requests.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════ DEDICATED MEMBER SUPPORT WINDOW ═══════════════════════════ -->
+  <div id="tab-memberSupport" class="hidden">
+    <div class="bg-sky-900 text-white shadow-md px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center space-x-3">
+        <i class="fa-solid fa-life-ring text-2xl text-sky-300"></i>
+        <div>
+          <span class="text-xl font-bold tracking-wide block">Member Support Window</span>
+          <span class="text-xs text-sky-200">Help messages submitted by logged-in members — replies sync straight to their Activity Logs</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="fetchMemberSupportTickets()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold px-4 py-2 rounded-lg shadow cursor-pointer flex items-center gap-1.5">
+          <i class="fa-solid fa-rotate"></i> Refresh Tickets
+        </button>
+      </div>
+    </div>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8 space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col md:flex-row items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-sfilter="open" onclick="setMemberSupportFilter('open')" class="sup-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-600 text-white cursor-pointer">Open Cases</button>
+          <button type="button" data-sfilter="closed" onclick="setMemberSupportFilter('closed')" class="sup-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Closed Cases</button>
+          <button type="button" data-sfilter="all" onclick="setMemberSupportFilter('all')" class="sup-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">All</button>
+        </div>
+        <div class="relative w-full md:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input type="text" id="memberSupportSearch" oninput="renderMemberSupportWindow()" placeholder="Search Reg ID, Subject, Message..."
+            class="w-full bg-slate-50 border border-slate-300 text-xs rounded-lg pl-8 pr-3 py-2 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+        </div>
+      </div>
+
+      <div id="memberSupportWindowList" class="space-y-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-400 text-sm">
+          <i class="fa-solid fa-key text-2xl mb-2 block"></i>
+          Sign in via the <strong>Registry</strong> tab first to load member support tickets.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════ WA OFFICER SUPPORT DESK TAB ═══════════════════════════ -->
   <div id="tab-support" class="hidden">
     <div class="bg-indigo-900 text-white shadow-md px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
       <div class="flex items-center space-x-3">
         <i class="fa-solid fa-headset text-2xl text-indigo-300"></i>
-        <span class="text-xl font-bold tracking-wide">ELWOIC Officer Requests (24h SLA)</span>
+        <span class="text-xl font-bold tracking-wide">ELWOIC WhatsApp Officer Requests (24h SLA)</span>
       </div>
       <div class="text-xs text-indigo-200">
         <i class="fa-solid fa-lock mr-1"></i> Authenticated via Communications Session
@@ -554,7 +658,7 @@
         </div>
         <div class="p-4 bg-slate-50 min-h-[400px]">
           <div id="supportListContainer" class="grid gap-4 md:grid-cols-2">
-            <div class="col-span-2 text-center py-10 text-slate-400">Sign in to Communications to view active requests.</div>
+            <div class="col-span-2 text-center py-10 text-slate-400">Sign in to Chats to view active requests.</div>
           </div>
         </div>
       </div>
@@ -670,7 +774,7 @@
       </div>
     </div>
 
-    <!-- ═══════════════════ TEMPLATE MANAGER MODAL ═══════════════════ -->
+    <!-- TEMPLATE MANAGER MODAL -->
     <div id="templateManagerModal" class="hidden fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
       <div class="bg-white rounded-xl shadow-2xl w-full max-w-md max-h-[80vh] flex flex-col" style="font-family:'Segoe UI',Tahoma,sans-serif;">
         <div class="p-4 border-b border-slate-200 flex justify-between items-center">
@@ -689,7 +793,7 @@
     </div>
   </div>
 
-  <!-- ═══════════════════ MESSAGE BUILDER MODAL ═══════════════════ -->
+  <!-- MESSAGE BUILDER MODAL -->
   <div id="builderModal" class="hidden fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4">
     <div class="bg-white rounded-xl shadow-2xl w-full max-w-6xl max-h-[92vh] flex flex-col" style="font-family:'Segoe UI',Tahoma,sans-serif;">
       <div class="p-4 border-b border-slate-200 flex justify-between items-center">
@@ -701,7 +805,6 @@
       </div>
 
       <div class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-12">
-        <!-- saved messages -->
         <div class="md:col-span-3 border-r border-slate-200 overflow-y-auto p-3 min-h-0">
           <button onclick="newBuilderForm()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2 rounded-lg mb-3 flex items-center justify-center gap-1.5">
             <i class="fa-solid fa-plus"></i>New message
@@ -709,7 +812,6 @@
           <div id="builderList" class="space-y-2"></div>
         </div>
 
-        <!-- form -->
         <div class="md:col-span-5 overflow-y-auto p-4 space-y-3 min-h-0 text-xs text-slate-600">
           <div id="builderModeLabel" class="text-[11px] font-bold uppercase tracking-wide text-indigo-700">New message</div>
 
@@ -790,7 +892,6 @@
           </div>
         </div>
 
-        <!-- preview -->
         <div class="md:col-span-4 overflow-y-auto p-4 bg-slate-50 min-h-0">
           <div class="text-[11px] font-bold uppercase tracking-wide text-slate-400 mb-2">Preview</div>
           <div id="builderPreview"></div>
@@ -817,8 +918,6 @@
     </div>
 
     <main class="max-w-7xl mx-auto p-4 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-
-      <!-- ADD/EDIT FORM -->
       <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:col-span-1 h-fit sticky top-24">
         <h3 class="text-indigo-900 font-bold uppercase tracking-wider text-sm flex items-center mb-4 border-b pb-2">
           <i class="fa-solid fa-pen-to-square mr-2 text-indigo-500"></i> Publish Alert Record
@@ -846,11 +945,8 @@
         </div>
       </section>
 
-      <!-- RECORDS LIST -->
       <section class="bg-white rounded-xl shadow-sm border border-slate-200 md:col-span-2 overflow-hidden flex flex-col">
         <div class="p-4 border-b border-slate-200 bg-slate-50/50 flex flex-col md:flex-row justify-between items-center gap-3">
-
-          <!-- Date Filter Controls -->
           <div class="flex items-center gap-2 w-full md:w-auto">
             <div class="flex flex-col">
               <span class="text-[10px] font-bold text-slate-400 uppercase">From</span>
@@ -864,45 +960,43 @@
               <i class="fa-solid fa-filter mr-1"></i>Fetch
             </button>
           </div>
-
-          <!-- Search Bar -->
           <div class="relative w-full md:w-64">
             <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
             <input type="text" id="ewaSearch" oninput="filterEwaList()" placeholder="Search ID or content..." class="w-full bg-white border border-slate-300 text-xs rounded-lg pl-8 pr-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-indigo-500">
           </div>
         </div>
-
         <div class="flex-1 p-4 overflow-y-auto bg-slate-50 min-h-[500px]">
-          <div id="ewaListContainer" class="space-y-3">
-            <!-- Records inject here -->
-          </div>
+          <div id="ewaListContainer" class="space-y-3"></div>
         </div>
       </section>
-
     </main>
   </div>
 
   <!-- ═══════════════════════════ SHARED SHELL SCRIPT ═══════════════════════════ -->
   <script>
     function switchTab(tab) {
-      const isReg = tab === 'registration';
-      const isComms = tab === 'communications';
-      const isEwa = tab === 'ewa';
-      const isSupport = tab === 'support';
+      const tabs = ['registration', 'updates', 'memberSupport', 'communications', 'ewa', 'support'];
+      tabs.forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        const btn = document.getElementById('navBtn-' + t);
+        if (el) el.classList.toggle('hidden', t !== tab);
+        if (btn) btn.classList.toggle('nav-active', t === tab);
+      });
 
-      document.getElementById('tab-registration').classList.toggle('hidden', !isReg);
-      document.getElementById('tab-communications').classList.toggle('hidden', !isComms);
-      document.getElementById('tab-ewa').classList.toggle('hidden', !isEwa);
-      document.getElementById('tab-support').classList.toggle('hidden', !isSupport);
-
-      document.getElementById('navBtn-registration').classList.toggle('nav-active', isReg);
-      document.getElementById('navBtn-communications').classList.toggle('nav-active', isComms);
-      document.getElementById('navBtn-ewa').classList.toggle('nav-active', isEwa);
-      document.getElementById('navBtn-support').classList.toggle('nav-active', isSupport);
+      if (tab === 'ewa') {
+        initEwaDates();
+        if (typeof commsLoggedIn === 'function' && commsLoggedIn()) fetchEwaRecords();
+      }
+      if (tab === 'updates' && typeof renderUpdateRequestsWindow === 'function') {
+        renderUpdateRequestsWindow();
+      }
+      if (tab === 'memberSupport' && typeof fetchMemberSupportTickets === 'function') {
+        fetchMemberSupportTickets();
+      }
     }
 
-    // --- Phone Normalization & Indexes ---
     let REG_BY_PHONE = {};
+    let REG_BY_ID = {};
 
     function normalizePhone(p) {
       let cleaned = String(p || '').replace(/\D/g, '');
@@ -913,17 +1007,17 @@
 
     function buildPhoneIndex() {
       REG_BY_PHONE = {};
+      REG_BY_ID = {};
       MASTER_DATASET.forEach(row => {
         const key = normalizePhone(row.whatsapp);
         if (key) REG_BY_PHONE[key] = row;
+        if (row.reg_number) REG_BY_ID[row.reg_number] = row;
       });
 
       if (typeof latestChatsData !== 'undefined') renderChatList(latestChatsData);
       if (typeof activePhone !== 'undefined' && activePhone) renderDetailsPanel(activePhone);
     }
 
-    // Jumps from a matched contact in the Communications details panel to
-    // that person's record in the Registration tab (and optionally opens/loads logs).
     function jumpToRegistration(regNumber, openLogs = false) {
       switchTab('registration');
 
@@ -957,7 +1051,7 @@
     document.addEventListener('DOMContentLoaded', () => { switchTab('communications'); });
 
     // ==========================================
-    // EWA ARCHIVES LOGIC (Uses Comms Auth Token)
+    // EWA ARCHIVES LOGIC
     // ==========================================
     let EWA_DATA = {};
 
@@ -971,15 +1065,6 @@
         document.getElementById('ewaDateFrom').valueAsDate = fromDate;
       }
     }
-
-    const originalSwitchTab = switchTab;
-    switchTab = function(tab) {
-      originalSwitchTab(tab);
-      if (tab === 'ewa') {
-        initEwaDates();
-        if (typeof commsLoggedIn === 'function' && commsLoggedIn()) fetchEwaRecords();
-      }
-    };
 
     function autoDetectEwaId() {
       const idInput = document.getElementById('ewaInputId');
@@ -1006,7 +1091,7 @@
     async function fetchEwaRecords() {
       const container = document.getElementById('ewaListContainer');
       if (!sessionStorage.getItem("sessionToken")) {
-        container.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm"><i class="fa-solid fa-triangle-exclamation text-xl mb-2 block text-amber-500"></i>Please sign in via the Communications tab first.</div>`;
+        container.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm"><i class="fa-solid fa-triangle-exclamation text-xl mb-2 block text-amber-500"></i>Please sign in via the Chats tab first.</div>`;
         return;
       }
 
@@ -1022,7 +1107,7 @@
         const res = await fetch(`${COMMS_WORKER_BASE}/ewa?from=${fromTs}&to=${toTs}`, {
           headers: { "Authorization": "Bearer " + sessionStorage.getItem("sessionToken") }
         });
-        if (res.status === 401) throw new Error("Session expired. Please log in to Communications again.");
+        if (res.status === 401) throw new Error("Session expired. Please log in to Chats again.");
         const json = await res.json();
 
         if (json.success && json.data) {
@@ -1037,9 +1122,7 @@
       }
     }
 
-    function filterEwaList() {
-      renderEwaList();
-    }
+    function filterEwaList() { renderEwaList(); }
 
     function renderEwaList() {
       const container = document.getElementById('ewaListContainer');
@@ -1092,7 +1175,7 @@
 
     async function saveEwaRecord() {
       if (!sessionStorage.getItem("sessionToken")) {
-        alert("Please sign in to the Communications tab first."); return;
+        alert("Please sign in to the Chats tab first."); return;
       }
 
       const idInput = document.getElementById('ewaInputId');
@@ -1156,18 +1239,24 @@
     }
   </script>
 
-  <!-- ═══════════════════════════ REGISTRATION SCRIPT ═══════════════════════════ -->
+  <!-- ═══════════════════════════ REGISTRATION + UPDATE REQUESTS + MEMBER SUPPORT SCRIPT ═══════════════════════════ -->
   <script>
     const WORKER_BASE_URL = "https://elwoic-registration.bold-waterfall-0d01.workers.dev";
     let MASTER_DATASET = [];
-    let UPDATE_REQUESTS = {};
-    const REG_LOGS_CACHE = {}; // regNumber -> array of log objects
+    let UPDATE_REQUESTS = {};      // pending map by reg_number (for table badge)
+    let ALL_UPDATE_REQUESTS = [];  // complete array of all update requests (pending + past)
+    let UPD_WINDOW_FILTER = 'pending';
 
-    // ── Auth helpers ────────────────────────────────────────────────────────
+    let MEMBER_SUPPORT_TICKETS = [];
+    let MEMBER_SUPPORT_FILTER = 'open';
+
+    const REG_LOGS_CACHE = {};
+
     function getToken()  { return document.getElementById("adminToken").value.trim(); }
     function getUser()   { return document.getElementById("adminUser").value.trim(); }
     function getPass()   { return document.getElementById("adminPass").value.trim(); }
     function getBasic()  { return btoa(`${getUser()}:${getPass()}`); }
+    function hasAdminCreds() { return Boolean(getUser() && getPass() && getToken()); }
 
     function adminHeaders(extra = {}) {
       return {
@@ -1188,7 +1277,7 @@
         .replace(/'/g, '&#39;');
     }
 
-    // ── New-registrant acknowledgement tracking (client-side, localStorage) ──
+    // ── New-registrant acknowledgement tracking ─────────────────────────────
     const ACK_STORAGE_KEY = 'elwoic_acknowledged_regs';
 
     function getAcknowledgedSet() {
@@ -1278,7 +1367,7 @@
     // ── Submit Manual Admin Override Registration ──────────────────────────
     async function submitManualRegistration(event) {
       event.preventDefault();
-      if (!getUser() || !getPass() || !getToken()) {
+      if (!hasAdminCreds()) {
         alert("Please authorize by logging in first at the top menu layout.");
         return;
       }
@@ -1334,7 +1423,7 @@
 
     // ── Load all data ───────────────────────────────────────────────────────
     async function loadDashboardData() {
-      if (!getUser() || !getPass() || !getToken()) {
+      if (!hasAdminCreds()) {
         alert("Please provide Username, Password, and System Token.");
         return;
       }
@@ -1352,7 +1441,9 @@
         if (!regRes.ok || !regResult.success) throw new Error(regResult.error || "Authentication failed.");
 
         UPDATE_REQUESTS = {};
-        let updateCount = 0;
+        ALL_UPDATE_REQUESTS = [];
+        let pendingCount = 0;
+
         try {
           const updRes = await fetch(`${WORKER_BASE_URL}/admin/updates`, {
             method: "GET",
@@ -1361,17 +1452,27 @@
           if (updRes.ok) {
             const updResult = await updRes.json();
             if (updResult.success && updResult.data) {
-              Object.values(updResult.data).forEach(req => {
-                if (req?.reg_number && req.status === "pending") {
+              ALL_UPDATE_REQUESTS = Object.entries(updResult.data)
+                .filter(([, req]) => req && typeof req === "object")
+                .map(([key, req]) => ({ app_number: req.app_number || key, ...req }))
+                .sort((a, b) => new Date(b.requested_at || 0) - new Date(a.requested_at || 0));
+
+              ALL_UPDATE_REQUESTS.forEach(req => {
+                if (req.reg_number && (req.status || "pending") === "pending") {
                   UPDATE_REQUESTS[req.reg_number] = req;
-                  updateCount++;
+                  pendingCount++;
                 }
               });
             }
           }
         } catch (e) { console.warn("Could not load update requests:", e); }
 
-        document.getElementById("count-Updates").innerText = updateCount;
+        document.getElementById("count-Updates").innerText = pendingCount;
+        const navUpdBadge = document.getElementById("navUpdatesBadge");
+        if (navUpdBadge) {
+          navUpdBadge.textContent = pendingCount;
+          navUpdBadge.classList.toggle("hidden", pendingCount === 0);
+        }
 
         MASTER_DATASET = [];
         ["Household","Business","Farm","Institution","Other"].forEach(f => {
@@ -1398,11 +1499,465 @@
         renderTable(MASTER_DATASET);
         buildPhoneIndex();
         refreshNewRegistrantsCount();
+        renderUpdateRequestsWindow();
+        fetchMemberSupportTickets();
 
       } catch (err) {
         alert("Error: " + err.message);
         tableBody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-rose-500 font-medium">
           <i class="fa-solid fa-circle-exclamation mr-2"></i>${err.message}</td></tr>`;
+      }
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // DEDICATED UPDATE REQUESTS WINDOW (Pending + Past History)
+    // ════════════════════════════════════════════════════════════════════════
+    function setUpdateWindowFilter(filter) {
+      UPD_WINDOW_FILTER = filter;
+      document.querySelectorAll('.upd-filter-pill').forEach(btn => {
+        const active = btn.getAttribute('data-ufilter') === filter;
+        btn.className = active
+          ? 'upd-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-600 text-white cursor-pointer'
+          : 'upd-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      });
+      renderUpdateRequestsWindow();
+    }
+
+    function renderUpdateRequestsWindow() {
+      const container = document.getElementById('updateRequestsWindowList');
+      if (!container) return;
+
+      if (!hasAdminCreds() && ALL_UPDATE_REQUESTS.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-400 text-sm">
+          <i class="fa-solid fa-key text-2xl mb-2 block"></i>
+          Sign in via the <strong>Registry</strong> tab first to load update requests.
+        </div>`;
+        return;
+      }
+
+      const pendingList  = ALL_UPDATE_REQUESTS.filter(r => (r.status || 'pending') === 'pending');
+      const approvedList = ALL_UPDATE_REQUESTS.filter(r => r.status === 'approved');
+      const rejectedList = ALL_UPDATE_REQUESTS.filter(r => r.status === 'rejected' || r.status === 'closed');
+
+      document.getElementById('updStatPending').textContent  = pendingList.length;
+      document.getElementById('updStatApproved').textContent = approvedList.length;
+      document.getElementById('updStatRejected').textContent = rejectedList.length;
+      document.getElementById('updStatTotal').textContent    = ALL_UPDATE_REQUESTS.length;
+
+      const q = (document.getElementById('updWindowSearch')?.value || '').toLowerCase().trim();
+
+      const filtered = ALL_UPDATE_REQUESTS.filter(req => {
+        const st = String(req.status || 'pending').toLowerCase();
+        if (UPD_WINDOW_FILTER === 'pending' && st !== 'pending') return false;
+        if (UPD_WINDOW_FILTER === 'past' && st === 'pending') return false;
+        if (UPD_WINDOW_FILTER === 'approved' && st !== 'approved') return false;
+        if (UPD_WINDOW_FILTER === 'rejected' && st !== 'rejected' && st !== 'closed') return false;
+
+        if (!q) return true;
+        const regRec = REG_BY_ID[req.reg_number] || {};
+        return (req.app_number || '').toLowerCase().includes(q) ||
+               (req.reg_number || '').toLowerCase().includes(q) ||
+               (req.reason || '').toLowerCase().includes(q) ||
+               (regRec.name || '').toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-400 text-sm">
+          No update requests found in this view.
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((req, idx) => {
+        const st = String(req.status || 'pending').toLowerCase();
+        const isPending = st === 'pending';
+        const regRec = REG_BY_ID[req.reg_number] || {};
+        const folder = regRec._folder || 'Other';
+
+        const badgeHtml = st === 'approved'
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">APPROVED</span>`
+          : (st === 'rejected' || st === 'closed')
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300">${st.toUpperCase()}</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 animate-pulse">PENDING</span>`;
+
+        const changesRows = (req.changes && typeof req.changes === 'object')
+          ? Object.entries(req.changes).map(([field, val]) => `
+              <tr class="border-b border-slate-100 text-xs">
+                <td class="py-1.5 font-bold text-slate-700 uppercase">${escHtml(field.replace(/_/g, ' '))}</td>
+                <td class="py-1.5 text-rose-600 line-through">${escHtml(val.from ?? '—')}</td>
+                <td class="py-1.5 text-emerald-700 font-semibold">→ ${escHtml(val.to)}</td>
+              </tr>`).join('')
+          : `<tr><td colspan="3" class="py-2 text-xs text-slate-400 italic">No field diffs recorded.</td></tr>`;
+
+        const safeApp = escAttr(req.app_number);
+        const safeReg = escAttr(req.reg_number || '');
+        const safeFolder = escAttr(folder);
+        const replyEnabled = req.reply_enabled === true;
+
+        return `
+          <div class="bg-white border ${isPending ? 'border-amber-300' : 'border-slate-200'} rounded-xl shadow-sm p-5 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-mono font-bold text-xs bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded">${escHtml(req.app_number)}</span>
+                  <button type="button" onclick="jumpToRegistration('${safeReg}', true)"
+                    class="font-mono font-bold text-xs bg-indigo-100 hover:bg-indigo-200 text-indigo-900 px-2.5 py-0.5 rounded cursor-pointer">
+                    ${escHtml(req.reg_number || '—')} ↗
+                  </button>
+                  <span class="font-bold text-sm text-slate-800">${escHtml(regRec.name || 'Registrant')}</span>
+                  ${badgeHtml}
+                </div>
+                <div class="text-xs text-slate-500">
+                  Requested: <span class="font-mono">${req.requested_at ? new Date(req.requested_at).toLocaleString('en-IN') : '—'}</span>
+                  ${req.resolved_at ? ` · Resolved: <span class="font-mono">${new Date(req.resolved_at).toLocaleString('en-IN')}</span>` : ''}
+                  ${req.whatsapp ? ` · WhatsApp: <span class="font-mono">${escHtml(req.whatsapp)}</span>` : ''}
+                </div>
+              </div>
+              <button type="button" onclick="deleteUpdateRequestByApp('${safeApp}')"
+                class="text-rose-500 hover:text-rose-700 hover:bg-rose-50 p-1.5 rounded text-xs cursor-pointer" title="Delete request record">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </div>
+
+            <div class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-3">
+              <span class="font-bold text-slate-900">Reason:</span> ${escHtml(req.reason || 'No reason provided')}
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-lg p-2.5">
+              <table class="w-full text-left">
+                <thead>
+                  <tr class="text-[10px] uppercase text-slate-400 border-b border-slate-100 font-bold">
+                    <th class="pb-1">Field</th><th class="pb-1">From</th><th class="pb-1">Requested To</th>
+                  </tr>
+                </thead>
+                <tbody>${changesRows}</tbody>
+              </table>
+            </div>
+
+            <!-- Status note & reply controls -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1.5">
+                <label class="block text-[11px] font-bold text-slate-700 uppercase">Admin Status Note (Visible to Member)</label>
+                <div class="flex gap-2">
+                  <input type="text" id="winNote-${idx}" value="${escAttr(req.status_note || '')}"
+                    placeholder="Add status message for user..."
+                    class="flex-1 bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs">
+                  <button type="button" onclick="saveWindowStatusNote('${safeApp}', ${idx})"
+                    class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-1.5 rounded cursor-pointer">Save</button>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-slate-700 uppercase">Member Reply Thread</span>
+                  ${isPending ? `
+                    <button type="button" onclick="toggleWindowReplyAccess('${safeApp}', ${!replyEnabled})"
+                      class="text-xs font-bold px-2.5 py-1 rounded cursor-pointer ${replyEnabled ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}">
+                      ${replyEnabled ? 'Replies Enabled ✓' : 'Enable Reply'}
+                    </button>` : `<span class="text-[11px] text-slate-400 italic">Closed (${st})</span>`}
+                </div>
+                ${req.user_reply ? `
+                  <div class="bg-emerald-50 border border-emerald-200 rounded p-2 text-xs text-emerald-900">
+                    <strong>Member Reply:</strong> ${escHtml(req.user_reply)}
+                  </div>` : `<div class="text-[11px] text-slate-400 italic">No reply from member.</div>`}
+              </div>
+            </div>
+
+            ${isPending ? `
+              <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button type="button" onclick="rejectUpdateRequest(event, '${safeApp}')"
+                  class="bg-white hover:bg-rose-50 text-rose-600 border border-rose-300 font-bold text-xs px-3.5 py-2 rounded-lg cursor-pointer">
+                  <i class="fa-solid fa-circle-xmark mr-1"></i> Reject
+                </button>
+                <button type="button" onclick="approveAndMergeUpdateFromWindow('${safeApp}', '${safeReg}', '${safeFolder}')"
+                  class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-4 py-2 rounded-lg shadow cursor-pointer">
+                  <i class="fa-solid fa-circle-check mr-1"></i> Approve &amp; Apply Changes
+                </button>
+              </div>` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    async function saveWindowStatusNote(appNumber, idx) {
+      const val = document.getElementById(`winNote-${idx}`)?.value.trim() ?? '';
+      try {
+        const res = await fetch(`${WORKER_BASE_URL}/admin/updates?app_number=${encodeURIComponent(appNumber)}`, {
+          method: 'PATCH',
+          headers: adminHeaders(),
+          body: JSON.stringify({ status_note: val })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Failed to save note.');
+        await loadDashboardData();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function toggleWindowReplyAccess(appNumber, newValue) {
+      try {
+        const res = await fetch(`${WORKER_BASE_URL}/admin/updates?app_number=${encodeURIComponent(appNumber)}`, {
+          method: 'PATCH',
+          headers: adminHeaders(),
+          body: JSON.stringify({ reply_enabled: newValue })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Failed to update reply setting.');
+        await loadDashboardData();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function approveAndMergeUpdateFromWindow(appNumber, regNumber, folder) {
+      const req = ALL_UPDATE_REQUESTS.find(r => r.app_number === appNumber);
+      if (!req || !confirm(`Approve and apply changes to ${regNumber}?`)) return;
+
+      const extractedUpdates = {};
+      Object.entries(req.changes || {}).forEach(([key, val]) => {
+        if (key === 'gps' && val.to) {
+          const parts = val.to.split(',').map(s => parseFloat(s.trim()));
+          if (parts.length === 2) {
+            extractedUpdates.latitude = parts[0];
+            extractedUpdates.longitude = parts[1];
+          }
+        } else if (['near_riverbank','severe_waterlogging','landslide_prone','high_altitude','weather_sensitive_setup','safe_area'].includes(key)) {
+          extractedUpdates[key] = (val.to === 'Yes' || val.to === true);
+        } else {
+          extractedUpdates[key] = val.to;
+        }
+      });
+
+      try {
+        const patchRes = await fetch(`${WORKER_BASE_URL}/admin/update?reg_number=${encodeURIComponent(regNumber)}&folder=${encodeURIComponent(folder)}`, {
+          method: 'PATCH',
+          headers: adminHeaders(),
+          body: JSON.stringify(extractedUpdates)
+        });
+        const patchResult = await patchRes.json();
+        if (!patchRes.ok || !patchResult.success) throw new Error(patchResult.error || 'Patch failed.');
+
+        await fetch(`${WORKER_BASE_URL}/admin/updates?app_number=${encodeURIComponent(appNumber)}`, {
+          method: 'PATCH',
+          headers: adminHeaders(),
+          body: JSON.stringify({
+            status: 'approved',
+            reply_enabled: false,
+            resolved_at: new Date().toISOString()
+          })
+        });
+
+        alert(`Changes applied to ${regNumber}. Request marked as approved.`);
+        await loadDashboardData();
+      } catch (err) {
+        alert('Approve failed: ' + err.message);
+      }
+    }
+
+    async function deleteUpdateRequestByApp(appNumber) {
+      if (!confirm(`Delete update request ${appNumber}?`)) return;
+      try {
+        const res = await fetch(`${WORKER_BASE_URL}/admin/updates?app_number=${encodeURIComponent(appNumber)}`, {
+          method: 'DELETE',
+          headers: adminHeaders()
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Delete failed.');
+        await loadDashboardData();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    // DEDICATED MEMBER SUPPORT WINDOW (Portal Support Tickets)
+    // ════════════════════════════════════════════════════════════════════════
+    function setMemberSupportFilter(filter) {
+      MEMBER_SUPPORT_FILTER = filter;
+      document.querySelectorAll('.sup-filter-pill').forEach(btn => {
+        const active = btn.getAttribute('data-sfilter') === filter;
+        btn.className = active
+          ? 'sup-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-600 text-white cursor-pointer'
+          : 'sup-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      });
+      renderMemberSupportWindow();
+    }
+
+    async function fetchMemberSupportTickets() {
+      const container = document.getElementById('memberSupportWindowList');
+      if (!hasAdminCreds()) return;
+
+      try {
+        const res = await fetch(`${WORKER_BASE_URL}/admin/support`, {
+          method: 'GET',
+          headers: adminHeaders()
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.error || 'Failed to load support tickets.');
+
+        MEMBER_SUPPORT_TICKETS = [];
+        const tree = json.data || {};
+        for (const [regNum, ticketsMap] of Object.entries(tree)) {
+          if (!ticketsMap || typeof ticketsMap !== 'object') continue;
+          for (const [tId, t] of Object.entries(ticketsMap)) {
+            if (!t || typeof t !== 'object') continue;
+            MEMBER_SUPPORT_TICKETS.push({
+              ticket_id: t.ticket_id || tId,
+              reg_number: t.reg_number || regNum,
+              ...t
+            });
+          }
+        }
+        MEMBER_SUPPORT_TICKETS.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+
+        const openCount = MEMBER_SUPPORT_TICKETS.filter(t => (t.status || 'open') === 'open').length;
+        const badge = document.getElementById('navMemberSupportBadge');
+        if (badge) {
+          badge.textContent = openCount;
+          badge.classList.toggle('hidden', openCount === 0);
+        }
+
+        renderMemberSupportWindow();
+      } catch (err) {
+        if (container) {
+          container.innerHTML = `<div class="bg-rose-50 border border-rose-200 text-rose-700 rounded-xl p-6 text-xs">${escHtml(err.message)}</div>`;
+        }
+      }
+    }
+
+    function renderMemberSupportWindow() {
+      const container = document.getElementById('memberSupportWindowList');
+      if (!container) return;
+
+      if (!hasAdminCreds() && MEMBER_SUPPORT_TICKETS.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-400 text-sm">
+          <i class="fa-solid fa-key text-2xl mb-2 block"></i>
+          Sign in via the <strong>Registry</strong> tab first to load member support tickets.
+        </div>`;
+        return;
+      }
+
+      const q = (document.getElementById('memberSupportSearch')?.value || '').toLowerCase().trim();
+      const filtered = MEMBER_SUPPORT_TICKETS.filter(t => {
+        const st = (t.status || 'open').toLowerCase();
+        if (MEMBER_SUPPORT_FILTER === 'open' && st !== 'open') return false;
+        if (MEMBER_SUPPORT_FILTER === 'closed' && st !== 'closed') return false;
+        if (!q) return true;
+        const regRec = REG_BY_ID[t.reg_number] || {};
+        return (t.reg_number || '').toLowerCase().includes(q) ||
+               (t.subject || '').toLowerCase().includes(q) ||
+               (t.message || '').toLowerCase().includes(q) ||
+               (regRec.name || '').toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-400 text-sm">
+          No member support tickets in this view.
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((t, idx) => {
+        const st = (t.status || 'open').toLowerCase();
+        const isOpen = st === 'open';
+        const regRec = REG_BY_ID[t.reg_number] || {};
+        const safeReg = escAttr(t.reg_number);
+        const safeTicket = escAttr(t.ticket_id);
+
+        return `
+          <div class="bg-white border ${isOpen ? 'border-sky-300' : 'border-slate-200'} rounded-xl shadow-sm p-5 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button type="button" onclick="jumpToRegistration('${safeReg}', true)"
+                    class="font-mono font-bold text-xs bg-indigo-100 hover:bg-indigo-200 text-indigo-900 px-2.5 py-0.5 rounded cursor-pointer">
+                    ${escHtml(t.reg_number)} ↗
+                  </button>
+                  <span class="font-bold text-sm text-slate-800">${escHtml(regRec.name || 'Member')}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isOpen ? 'bg-sky-100 text-sky-800' : 'bg-slate-200 text-slate-700'}">
+                    ${isOpen ? 'OPEN' : 'CLOSED'}
+                  </span>
+                </div>
+                <div class="text-xs text-slate-500 mt-1">
+                  Subject: <strong class="text-slate-700">${escHtml(t.subject || 'Member Support')}</strong>
+                  · <span class="font-mono">${t.created_at ? new Date(t.created_at).toLocaleString('en-IN') : '—'}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${isOpen
+                  ? `<button type="button" onclick="updateSupportTicketStatus('${safeReg}', '${safeTicket}', 'closed')"
+                       class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded cursor-pointer">
+                       <i class="fa-solid fa-check mr-1"></i>Close Case
+                     </button>`
+                  : `<button type="button" onclick="updateSupportTicketStatus('${safeReg}', '${safeTicket}', 'open')"
+                       class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3 py-1.5 rounded cursor-pointer">
+                       Reopen
+                     </button>`}
+              </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-slate-800 whitespace-pre-wrap">${escHtml(t.message || '')}</div>
+
+            ${t.admin_reply ? `
+              <div class="bg-sky-50 border border-sky-200 rounded-lg p-3 text-xs text-sky-950 whitespace-pre-wrap">
+                <strong>Admin Reply:</strong> ${escHtml(t.admin_reply)}
+              </div>` : ''}
+
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+              <input type="text" id="supReplyInput-${idx}" placeholder="Write reply (saves to member's Activity Logs)..."
+                class="flex-1 bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-sky-500">
+              <button type="button" onclick="sendSupportTicketReply('${safeReg}', '${safeTicket}', ${idx}, false)"
+                class="bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer">
+                Send Reply
+              </button>
+              ${isOpen ? `
+                <button type="button" onclick="sendSupportTicketReply('${safeReg}', '${safeTicket}', ${idx}, true)"
+                  class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs px-4 py-2 rounded-lg cursor-pointer">
+                  Reply &amp; Close
+                </button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function sendSupportTicketReply(regNumber, ticketId, idx, alsoClose) {
+      const input = document.getElementById(`supReplyInput-${idx}`);
+      const reply = input?.value.trim() || '';
+      if (!reply) { alert('Please enter a reply message.'); return; }
+
+      try {
+        const body = { admin_reply: reply };
+        if (alsoClose) body.status = 'closed';
+
+        const url = `${WORKER_BASE_URL}/admin/support?reg_number=${encodeURIComponent(regNumber)}&ticket_id=${encodeURIComponent(ticketId)}`;
+        const res = await fetch(url, {
+          method: 'PATCH',
+          headers: adminHeaders(),
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Failed to send reply.');
+
+        await fetchMemberSupportTickets();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function updateSupportTicketStatus(regNumber, ticketId, status) {
+      try {
+        const url = `${WORKER_BASE_URL}/admin/support?reg_number=${encodeURIComponent(regNumber)}&ticket_id=${encodeURIComponent(ticketId)}`;
+        const res = await fetch(url, {
+          method: 'PATCH',
+          headers: adminHeaders(),
+          body: JSON.stringify({ status })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Failed to update status.');
+
+        await fetchMemberSupportTickets();
+      } catch (err) {
+        alert(err.message);
       }
     }
 
@@ -1423,7 +1978,6 @@
             </button>
           </div>
 
-          <!-- Add custom / manual log -->
           <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2.5 text-xs">
             <div class="font-bold text-slate-700 flex items-center gap-1.5">
               <i class="fa-solid fa-plus-circle text-indigo-600"></i>Add Custom Log Entry
@@ -1431,12 +1985,12 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
               <input type="text" id="logTitle-${index}" placeholder="Title * (e.g. Site check completed)"
                 class="md:col-span-2 bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
-              <input type="text" id="logEventType-${index}" value="custom" placeholder="Event type (e.g. custom, verified)"
+              <input type="text" id="logEventType-${index}" value="custom" placeholder="Event type"
                 class="bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
-              <input type="text" id="logRefId-${index}" placeholder="Ref ID (optional, e.g. EWAW172UAB)"
+              <input type="text" id="logRefId-${index}" placeholder="Ref ID (optional)"
                 class="bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500">
             </div>
-            <textarea id="logDetails-${index}" rows="2" placeholder="Details / notes (what happened, status, remarks)..."
+            <textarea id="logDetails-${index}" rows="2" placeholder="Details / notes..."
               class="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <div class="flex flex-wrap items-center gap-3">
@@ -1445,7 +1999,7 @@
                   <span>Internal Only (hide from public portal)</span>
                 </label>
                 <div class="flex items-center gap-1 text-[11px] text-slate-500">
-                  <span>Date/Time (optional):</span>
+                  <span>Date/Time:</span>
                   <input type="datetime-local" id="logCreatedAt-${index}"
                     class="bg-white border border-slate-300 rounded px-2 py-0.5 text-[11px]">
                 </div>
@@ -1457,7 +2011,6 @@
             </div>
           </div>
 
-          <!-- Timeline list -->
           <div id="reg-logs-list-${index}" class="space-y-2 text-xs text-slate-600">
             <div class="text-slate-400 italic py-2">Expand row or click Refresh Logs to load timeline.</div>
           </div>
@@ -1468,7 +2021,7 @@
       const listEl = document.getElementById(`reg-logs-list-${index}`);
       if (!listEl) return;
 
-      if (!getUser() || !getPass() || !getToken()) {
+      if (!hasAdminCreds()) {
         listEl.innerHTML = `<div class="text-amber-700 bg-amber-50 border border-amber-200 rounded p-2.5">Log in with Admin credentials above to view and manage registration logs.</div>`;
         return;
       }
@@ -1535,7 +2088,6 @@
               </div>
             </div>
 
-            <!-- Inline editor (hidden until Edit clicked) -->
             <div id="log-edit-${safeLogIdAttr}" class="hidden pt-2 border-t border-slate-200 space-y-2 bg-white p-2.5 rounded-lg">
               <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
                 <input type="text" id="editLogTitle-${safeLogIdAttr}" value="${escAttr(log.title || "")}" placeholder="Title"
@@ -1568,7 +2120,7 @@
 
     async function createRegistrationLog(event, regNumber, index) {
       event.preventDefault();
-      if (!getUser() || !getPass() || !getToken()) {
+      if (!hasAdminCreds()) {
         alert("Please provide Admin credentials first.");
         return;
       }
@@ -1581,10 +2133,7 @@
       const createdInput = document.getElementById(`logCreatedAt-${index}`);
 
       const title = titleInput.value.trim();
-      if (!title) {
-        alert("Please enter a log title.");
-        return;
-      }
+      if (!title) { alert("Please enter a log title."); return; }
 
       const payload = {
         reg_number: regNumber,
@@ -1646,10 +2195,7 @@
       const refIdRaw = document.getElementById(`editLogRef-${logId}`)?.value.trim() || "";
       const internalOnly = Boolean(document.getElementById(`editLogInternal-${logId}`)?.checked);
 
-      if (!title) {
-        alert("Log title cannot be empty.");
-        return;
-      }
+      if (!title) { alert("Log title cannot be empty."); return; }
 
       try {
         const url = `${WORKER_BASE_URL}/admin/logs?reg_number=${encodeURIComponent(regNumber)}&log_id=${encodeURIComponent(logId)}`;
@@ -1690,7 +2236,7 @@
       }
     }
 
-    // ── Render table ────────────────────────────────────────────────────────
+    // ── Render main registration table ──────────────────────────────────────
     function renderTable(dataset) {
       const tableBody = document.getElementById("registrationTableBody");
       if (dataset.length === 0) {
@@ -1714,113 +2260,16 @@
         const isNewReg = !ackedSet.has(row.reg_number);
 
         const updateBadge = hasPendingUpdate ? `
-          <span class="ml-1 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 animate-pulse">
+          <button type="button" onclick="event.stopPropagation(); switchTab('updates');"
+            class="ml-1 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 animate-pulse cursor-pointer">
             <i class="fa-solid fa-triangle-exclamation mr-1 text-[10px]"></i>UPDATE
-          </span>` : "";
-
-        const replyBadge = (hasPendingUpdate && UPDATE_REQUESTS[row.reg_number].user_reply) ? `
-          <span class="ml-1 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-            <i class="fa-solid fa-comment-dots mr-1 text-[10px]"></i>REPLY
-          </span>` : "";
+          </button>` : "";
 
         const newBadge = isNewReg ? `
           <span onclick="event.stopPropagation(); acknowledgeRegistrant('${row.reg_number}')" title="Click to acknowledge"
             class="ml-1 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-300 cursor-pointer hover:bg-sky-200">
             <i class="fa-solid fa-star mr-1 text-[10px]"></i>NEW
           </span>` : "";
-
-        let updatePanel = "";
-        if (hasPendingUpdate) {
-          const req = UPDATE_REQUESTS[row.reg_number];
-          let changesRows = "";
-          if (req.changes && typeof req.changes === "object") {
-            changesRows = Object.entries(req.changes).map(([field, val]) => `
-              <tr class="border-b border-amber-100 text-xs">
-                <td class="py-1.5 font-bold text-slate-700 uppercase tracking-tight">${escHtml(field.replace(/_/g," "))}</td>
-                <td class="py-1.5 text-rose-600 line-through">${escHtml(val.from ?? "—")}</td>
-                <td class="py-1.5 text-emerald-700 font-semibold bg-emerald-50/50 px-1">→ ${escHtml(val.to)}</td>
-              </tr>`).join("");
-          }
-
-          const statusNoteSafe = escHtml(req.status_note || "");
-          const replyEnabled = req.reply_enabled === true;
-
-          updatePanel = `
-            <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 rounded-xl p-4 mb-5 shadow-sm space-y-3">
-              <div class="flex justify-between items-center border-b border-amber-200 pb-2">
-                <div class="flex items-center space-x-2">
-                  <i class="fa-solid fa-envelope-open-text text-amber-600"></i>
-                  <h4 class="text-amber-900 font-bold text-sm">Pending Update Request</h4>
-                </div>
-                <span class="text-[10px] text-amber-700 font-mono bg-amber-200 px-2 py-0.5 rounded">App: ${req.app_number}</span>
-              </div>
-              ${req.status_note ? `
-              <div class="text-xs text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-lg px-3 py-2 flex items-start gap-2">
-                <i class="fa-solid fa-comment-dots mt-0.5"></i>
-                <span><span class="font-bold">Current Status:</span> ${escHtml(req.status_note)}</span>
-              </div>` : ""}
-              <p class="text-xs text-slate-700"><span class="font-bold">Reason:</span> "${escHtml(req.reason || "No reason provided")}"</p>
-              <div class="text-xs text-slate-500 font-mono">Requested: ${req.requested_at ? new Date(req.requested_at).toLocaleString("en-IN") : "—"}</div>
-              <div class="overflow-x-auto bg-white rounded-lg border border-amber-200 p-2">
-                <table class="w-full text-left">
-                  <thead>
-                    <tr class="text-[10px] uppercase text-slate-400 border-b border-slate-100 font-bold">
-                      <th class="pb-1">Field</th><th class="pb-1">Current</th><th class="pb-1">Requested</th>
-                    </tr>
-                  </thead>
-                  <tbody>${changesRows}</tbody>
-                </table>
-              </div>
-              <div class="bg-white border border-amber-200 rounded-lg p-3 space-y-1.5" onclick="event.stopPropagation()">
-                <label class="block text-[11px] font-bold text-amber-800 uppercase tracking-wide">
-                  <i class="fa-solid fa-pen-to-square mr-1"></i>Manual Status Note
-                  <span class="font-normal normal-case text-slate-400">(admin-only note, doesn't affect approve/reject)</span>
-                </label>
-                <div class="flex gap-2">
-                  <input type="text" id="statusNote-${index}" value="${statusNoteSafe}"
-                    placeholder="e.g. Contacted via WhatsApp, site visit scheduled..."
-                    class="flex-1 bg-slate-50 border border-slate-300 rounded px-2 py-1.5 text-xs focus:bg-white focus:ring-1 focus:ring-amber-500">
-                  <button onclick="saveStatusNote(event,'${req.app_number}',${index})"
-                    class="bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold px-3 py-1.5 rounded cursor-pointer flex items-center gap-1.5 shrink-0">
-                    <i class="fa-solid fa-floppy-disk"></i>Save
-                  </button>
-                </div>
-              </div>
-              <div class="bg-white border border-indigo-200 rounded-lg p-3 space-y-2" onclick="event.stopPropagation()">
-                <div class="flex items-center justify-between gap-3">
-                  <label class="text-[11px] font-bold text-indigo-800 uppercase tracking-wide flex items-center gap-1.5">
-                    <i class="fa-solid fa-comments"></i>Allow User Reply
-                  </label>
-                  <button type="button" id="replyToggle-${index}"
-                    onclick="toggleReplyAccess(event,'${req.app_number}',${index},${!replyEnabled})"
-                    class="relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer shrink-0 ${replyEnabled ? "bg-emerald-500" : "bg-slate-300"}">
-                    <span class="inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${replyEnabled ? "translate-x-5" : "translate-x-1"}"></span>
-                  </button>
-                </div>
-                <p class="text-[10px] text-slate-400">
-                  ${replyEnabled
-                    ? "Enabled — the requester can currently send a reply from the status page."
-                    : "Disabled (default) — the requester cannot send a reply until you enable this."}
-                </p>
-                ${req.user_reply ? `
-                <div class="bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 text-xs text-emerald-900">
-                  <div class="font-bold flex items-center gap-1 mb-1"><i class="fa-solid fa-reply"></i>Requester's Reply</div>
-                  <div class="whitespace-pre-wrap">${escHtml(req.user_reply)}</div>
-                  <div class="text-[10px] text-emerald-600 mt-1">${req.user_reply_at ? new Date(req.user_reply_at).toLocaleString("en-IN") : ""}</div>
-                </div>` : `<div class="text-[10px] text-slate-400 italic">No reply from the requester yet.</div>`}
-              </div>
-              <div class="flex justify-end space-x-3 text-xs pt-1">
-                <button onclick="rejectUpdateRequest(event,'${req.app_number}')"
-                  class="bg-white hover:bg-rose-50 text-rose-600 border border-rose-300 font-medium px-3 py-1.5 rounded cursor-pointer flex items-center">
-                  <i class="fa-solid fa-circle-xmark mr-1"></i> Reject
-                </button>
-                <button onclick="approveAndMergeUpdate(event,'${req.app_number}','${row.reg_number}','${row._folder}',${index})"
-                  class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-1.5 rounded cursor-pointer shadow flex items-center">
-                  <i class="fa-solid fa-circle-check mr-1.5"></i> Approve & Apply
-                </button>
-              </div>
-            </div>`;
-        }
 
         const formHtml = `
           <form id="form-${index}" onsubmit="saveEntryChanges(event,'${row.reg_number}','${row._folder}',${index})" class="space-y-6">
@@ -1889,7 +2338,7 @@
               <i class="fa-solid fa-chevron-right text-xs transform transition-transform duration-200 indicator-arrow"></i>
             </td>
             <td class="py-3 px-4 font-mono text-xs text-indigo-900 font-bold">
-              <div class="flex items-center flex-wrap gap-1">${row.reg_number}${updateBadge}${replyBadge}${newBadge}</div>
+              <div class="flex items-center flex-wrap gap-1">${row.reg_number}${updateBadge}${newBadge}</div>
             </td>
             <td class="py-3 px-4 font-medium text-slate-900">${row.name}</td>
             <td class="py-3 px-4">
@@ -1913,7 +2362,6 @@
           </tr>
           <tr id="details-${index}" class="hidden bg-slate-50/50">
             <td colspan="8" class="p-6 border-b border-slate-200 space-y-6">
-              ${updatePanel}
               ${formHtml}
               ${logsHtml}
             </td>
@@ -1921,7 +2369,6 @@
       }).join("");
     }
 
-    // ── Field builder helpers ───────────────────────────────────────────────
     function editField(label, name, value, type = "text") {
       return `<div>
         <label class="block font-semibold text-slate-400 mb-1">${label}:</label>
@@ -1937,7 +2384,6 @@
       </label>`;
     }
 
-    // ── Toggle row expand (+ auto-load activity logs) ──────────────────────
     function toggleRowDetails(id, rowEl) {
       const detailRow = document.getElementById(id);
       if (!detailRow) return;
@@ -1956,7 +2402,6 @@
       }
     }
 
-    // ── Save changes ────────────────────────────────────────────────────────
     async function saveEntryChanges(event, regNumber, folder, index) {
       event.preventDefault();
       const form = document.getElementById(`form-${index}`);
@@ -2009,124 +2454,17 @@
       }
     }
 
-    // ── Save manual status note ──────────────────────────────────────────────
-    async function saveStatusNote(event, appNumber, index) {
-      event.preventDefault();
-      event.stopPropagation();
-
-      const input = document.getElementById(`statusNote-${index}`);
-      const value = input.value.trim();
-      const btn = event.currentTarget;
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>`;
-
-      try {
-        const res = await fetch(`${WORKER_BASE_URL}/admin/updates?app_number=${appNumber}`, {
-          method:  "PATCH",
-          headers: adminHeaders(),
-          body:    JSON.stringify({ status_note: value })
-        });
-        const result = await res.json();
-        if (!res.ok || !result.success) throw new Error(result.error || "Failed to save status note.");
-
-        for (const key in UPDATE_REQUESTS) {
-          if (UPDATE_REQUESTS[key].app_number === appNumber) UPDATE_REQUESTS[key].status_note = value;
-        }
-
-        btn.innerHTML = `<i class="fa-solid fa-check"></i>`;
-        setTimeout(() => { loadDashboardData(); }, 500);
-      } catch (err) {
-        alert("Failed to save status note: " + err.message);
-        btn.disabled = false;
-        btn.innerHTML = origHtml;
-      }
-    }
-
-    // ── Toggle whether the requester can send a reply ───────────────────────
-    async function toggleReplyAccess(event, appNumber, index, newValue) {
-      event.preventDefault();
-      event.stopPropagation();
-
-      const toggleBtn = document.getElementById(`replyToggle-${index}`);
-      toggleBtn.style.pointerEvents = "none";
-      toggleBtn.style.opacity = "0.6";
-
-      try {
-        const res = await fetch(`${WORKER_BASE_URL}/admin/updates?app_number=${appNumber}`, {
-          method:  "PATCH",
-          headers: adminHeaders(),
-          body:    JSON.stringify({ reply_enabled: newValue })
-        });
-        const result = await res.json();
-        if (!res.ok || !result.success) throw new Error(result.error || "Failed to update reply access.");
-
-        for (const key in UPDATE_REQUESTS) {
-          if (UPDATE_REQUESTS[key].app_number === appNumber) UPDATE_REQUESTS[key].reply_enabled = newValue;
-        }
-        loadDashboardData();
-      } catch (err) {
-        alert("Failed to update reply access: " + err.message);
-        toggleBtn.style.pointerEvents = "";
-        toggleBtn.style.opacity = "";
-      }
-    }
-
-    // ── Approve & merge update request ──────────────────────────────────────
-    async function approveAndMergeUpdate(event, appNumber, regNumber, folder, index) {
-      event.preventDefault();
-      const req = UPDATE_REQUESTS[regNumber];
-      if (!req || !confirm(`Approve and apply changes to ${regNumber}?`)) return;
-
-      const extractedUpdates = {};
-      Object.entries(req.changes).forEach(([key, val]) => {
-        if (key === "gps" && val.to) {
-          const parts = val.to.split(",").map(s => parseFloat(s.trim()));
-          if (parts.length === 2) {
-            extractedUpdates.latitude  = parts[0];
-            extractedUpdates.longitude = parts[1];
-          }
-        } else {
-          extractedUpdates[key] = val.to;
-        }
-      });
-
-      try {
-        const patchRes = await fetch(`${WORKER_BASE_URL}/admin/update?reg_number=${regNumber}&folder=${folder}`, {
-          method:  "PATCH",
-          headers: adminHeaders(),
-          body:    JSON.stringify(extractedUpdates)
-        });
-        const patchResult = await patchRes.json();
-        if (!patchRes.ok || !patchResult.success) throw new Error(patchResult.error || "Patch failed.");
-
-        await fetch(`${WORKER_BASE_URL}/admin/updates?app_number=${appNumber}`, {
-          method:  "PATCH",
-          headers: adminHeaders(),
-          body:    JSON.stringify({
-            status:      "approved",
-            resolved_at: new Date().toISOString()
-          })
-        });
-
-        alert(`Changes applied to ${regNumber}. Request marked as approved.`);
-        loadDashboardData();
-      } catch (err) {
-        alert("Approve failed: " + err.message);
-      }
-    }
-
-    // ── Reject update request ───────────────────────────────────────────────
     async function rejectUpdateRequest(event, appNumber) {
       event.preventDefault();
       if (!confirm("Reject this update request?")) return;
       try {
-        const res = await fetch(`${WORKER_BASE_URL}/admin/updates?app_number=${appNumber}`, {
+        const res = await fetch(`${WORKER_BASE_URL}/admin/updates?app_number=${encodeURIComponent(appNumber)}`, {
           method:  "PATCH",
           headers: adminHeaders(),
           body:    JSON.stringify({
-            status:      "rejected",
-            resolved_at: new Date().toISOString()
+            status:        "rejected",
+            reply_enabled: false,
+            resolved_at:   new Date().toISOString()
           })
         });
         const result = await res.json();
@@ -2138,7 +2476,6 @@
       }
     }
 
-    // ── Delete registration ─────────────────────────────────────────────────
     async function deleteEntry(regNumber, folder) {
       if (!confirm(`Permanently delete ${regNumber}? This cannot be undone.`)) return;
       try {
@@ -2155,7 +2492,6 @@
       }
     }
 
-    // ── Filter ──────────────────────────────────────────────────────────────
     function filterTable() {
       const query   = document.getElementById("searchBar").value.toLowerCase().trim();
       const folder  = document.getElementById("filterFolder").value;
@@ -2176,7 +2512,6 @@
       }));
     }
 
-    // ── Export CSV ──────────────────────────────────────────────────────────
     function exportToCSV() {
       if (MASTER_DATASET.length === 0) { alert("No data loaded."); return; }
       const headers = ["Reg Number","Category","Name","WhatsApp","House","Ward No","Ward Name","Post Office","Pincode","Region","Building","Occupation","Registrant Type","Created At"];
@@ -2527,7 +2862,7 @@
       if (!rec) {
         panel.innerHTML = `<div class="details-empty">
             <i class="fa-regular fa-circle-question"></i> No ELWOIC registration on file for +${escapeHtml(phone)}.
-            <div class="details-hint">Log in to the Registration tab to load registry data and enable matching.</div>
+            <div class="details-hint">Log in to the Registry tab to load registry data and enable matching.</div>
           </div>`;
         return;
       }
@@ -2559,7 +2894,7 @@
         </div>
         ${flags.length ? `<div class="details-flags">${flags.map(f => `<span class="flag-pill">${escapeHtml(f)}</span>`).join('')}</div>` : ''}
         <div class="details-actions">
-          <button class="jump-btn" onclick="jumpToRegistration('${safeRegJs}', false)"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open full profile in Registration</button>
+          <button class="jump-btn" onclick="jumpToRegistration('${safeRegJs}', false)"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open full profile in Registry</button>
           <button class="jump-btn-secondary" onclick="jumpToRegistration('${safeRegJs}', true)"><i class="fa-solid fa-clock-rotate-left"></i> View / edit registration logs</button>
         </div>
       `;
@@ -2671,11 +3006,7 @@
       const msgs = (phone === activePhone) ? activeChatMessages : (latestChatsData[phone] || {});
       const ids = Object.keys(msgs).filter(id => !msgs[id].deleted);
 
-      if (ids.length === 0) {
-        alert("Chat is already empty.");
-        return;
-      }
-
+      if (ids.length === 0) { alert("Chat is already empty."); return; }
       if (!confirm(`Are you sure you want to permanently delete all ${ids.length} messages with +${phone}? This cannot be undone.`)) return;
 
       const isCurrent = (phone === activePhone);
@@ -2866,11 +3197,8 @@
           msgDiv.appendChild(div);
         });
 
-        if (isScrolledToBottom) {
-          msgDiv.scrollTop = msgDiv.scrollHeight;
-        } else {
-          msgDiv.scrollTop = previousScrollTop;
-        }
+        if (isScrolledToBottom) msgDiv.scrollTop = msgDiv.scrollHeight;
+        else msgDiv.scrollTop = previousScrollTop;
       }
 
       markSeen(phone);
@@ -3263,9 +3591,7 @@
     if (commsLoggedIn()) startCommsPolling();
   </script>
 
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"e9220bd56c334ef2b9294f00b8f95788","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfExtPri":true},"location_startswith":null}}' crossorigin="anonymous"></script>
-
-  <!-- ═══════════════════════════ SUPPORT DESK SCRIPT ═══════════════════════════ -->
+  <!-- ═══════════════════════════ WA OFFICER SUPPORT DESK SCRIPT ═══════════════════════════ -->
   <script>
     let activeSupportRequests = {};
     let supportTimerInterval = null;
@@ -3373,6 +3699,5 @@
       setInterval(updateLiveTimers, 1000);
     };
   </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e9220bd56c334ef2b9294f00b8f95788","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
