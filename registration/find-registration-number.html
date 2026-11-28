@@ -4,340 +4,657 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ELWOIC – രജിസ്ട്രേഷൻ നമ്പർ കണ്ടെത്തുക</title>
+  <meta name="description" content="ELWOIC Registration Number Recovery – Elamkulam Panchayat" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Inter', 'Noto Sans Malayalam', sans-serif; }
-    .ml-font { font-family: 'Noto Sans Malayalam', sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0F294A;
+      --indigo: #1D4ED8;
+      --indigo-dark: #1E40AF;
+      --indigo-soft: #EFF6FF;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --input-border: #CBD5E1;
+      --required: #DC2626;
+      --success: #047857;
+      --success-bg: #ECFDF5;
+      --amber: #B45309;
+      --amber-dark: #92400E;
+      --font-ml: 'Noto Sans Malayalam', sans-serif;
+      --font-en: 'Inter', sans-serif;
+    }
+    body {
+      font-family: var(--font-ml);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.lang-en { font-family: var(--font-en); }
+
+    /* Header */
+    .site-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 14px; }
+    .logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 4px;
+      overflow: hidden;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .header-title { color: #fff; font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+    .header-sub {
+      color: #93C5FD;
+      font-size: 11.5px;
+      margin-top: 2px;
+      font-family: var(--font-en);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Language Pill Toggle */
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.1);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .lang-btn {
+      padding: 5px 14px;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.78);
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active { background: #fff; color: var(--navy); }
+    .lang-btn:first-child { font-family: var(--font-ml); }
+    .lang-btn:last-child { font-family: var(--font-en); }
+
+    /* Main Container */
+    .main-wrap { max-width: 680px; margin: 0 auto; padding: 28px 16px 60px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .panel-head {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .panel-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .panel-icon svg { width: 17px; height: 17px; fill: currentColor; }
+    .panel-title { font-size: 14.5px; font-weight: 700; color: var(--navy); }
+    .panel-subtitle { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .panel-body { padding: 20px; }
+
+    .field-group { margin-bottom: 16px; }
+    .field-label { display: block; font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+    .field-label .req { color: var(--required); margin-left: 3px; }
+    .field-label .opt { font-size: 11.5px; color: var(--muted); font-weight: 400; margin-left: 5px; }
+    .field-hint { font-size: 12px; color: var(--muted); margin-bottom: 6px; line-height: 1.45; }
+    .field-input {
+      display: block;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--input-border);
+      border-radius: 9px;
+      background: var(--card);
+      font-size: 14px;
+      color: var(--text);
+      font-family: var(--font-ml);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    body.lang-en .field-input { font-family: var(--font-en); }
+    .field-input:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .field-error { font-size: 12px; color: var(--required); margin-top: 5px; display: none; font-weight: 500; }
+    .field-error.visible { display: block; }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 15px 24px;
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: 0.01em;
+      transition: background 0.15s ease;
+      font-family: var(--font-ml);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+    }
+    body.lang-en .btn-primary { font-family: var(--font-en); }
+    .btn-primary:hover { background: var(--indigo-dark); }
+    .btn-primary:disabled { pointer-events: none; opacity: 0.72; }
+
+    .submit-error {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      border-left: 4px solid var(--required);
+      border-radius: 10px;
+      color: #991B1B;
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+      line-height: 1.5;
+    }
+    .submit-error.visible { display: block; }
+
+    /* Result Card */
+    .result-card {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .result-card.visible { display: block; }
+
+    .reg-banner {
+      background: var(--navy);
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .reg-banner-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #93C5FD;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+      font-family: var(--font-en);
+    }
+    .reg-banner-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.06em;
+      font-family: var(--font-en);
+      line-height: 1.15;
+      user-select: all;
+    }
+    .btn-copy {
+      margin-top: 14px;
+      display: inline-block;
+      padding: 7px 20px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      font-family: var(--font-ml);
+      transition: background 0.15s;
+    }
+    body.lang-en .btn-copy { font-family: var(--font-en); }
+    .btn-copy:hover { background: rgba(255,255,255,0.22); }
+    .btn-copy.copied { background: var(--success); border-color: var(--success); }
+
+    .result-details { padding: 20px; }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 480px) { .detail-grid { grid-template-columns: 1fr; } }
+    .detail-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 12px;
+    }
+    .detail-lbl { display: block; font-size: 11px; color: var(--muted); }
+    .detail-val { font-size: 13.5px; font-weight: 700; color: var(--text); }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 480px) { .action-grid { grid-template-columns: 1fr; } }
+
+    .btn-action-indigo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 14px;
+      background: var(--indigo);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      transition: background 0.15s;
+    }
+    .btn-action-indigo:hover { background: var(--indigo-dark); }
+
+    .btn-action-amber {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 14px;
+      background: var(--amber);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      transition: background 0.15s;
+    }
+    .btn-action-amber:hover { background: var(--amber-dark); }
+
+    .btn-reset {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+      font-family: var(--font-ml);
+    }
+    body.lang-en .btn-reset { font-family: var(--font-en); }
+    .btn-reset:hover { background: #E2E8F0; color: var(--text); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-en);
+    }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col items-center justify-center p-4">
+<body>
 
-  <!-- Language toggle -->
-  <div class="absolute top-4 right-4 flex space-x-1 bg-white p-1 rounded-lg border border-slate-200 shadow-sm">
-    <button onclick="setLang('ml')" id="lang-btn-ml"
-      class="px-3 py-1 text-xs font-bold rounded-md transition-colors cursor-pointer bg-indigo-600 text-white">മലയാളം</button>
-    <button onclick="setLang('en')" id="lang-btn-en"
-      class="px-3 py-1 text-xs font-bold rounded-md transition-colors cursor-pointer text-slate-600 hover:bg-slate-100">English</button>
-  </div>
-
-  <!-- ELWOIC branding -->
-  <div class="mb-6 text-center">
-    <img src="ELWOIC.png" alt="ELWOIC" class="w-14 h-14 mx-auto mb-2 object-contain" onerror="this.style.display='none'" />
-    <p class="text-xs text-slate-400 font-medium tracking-wide">ELWOIC · Elamkulam Panchayat</p>
-  </div>
-
-  <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden">
-
-    <!-- Header -->
-    <div class="bg-indigo-700 px-6 py-5 text-center">
-      <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 border border-white/20 text-white mb-3">
-        <i class="fa-solid fa-id-card-clip text-lg"></i>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-group">
+      <div class="logo-box">
+        <img src="/images/ELWOIC.png" alt="ELWOIC Logo" onerror="this.style.display='none'" />
       </div>
-      <h2 id="page-title" class="text-lg font-bold text-white tracking-tight ml-font">
-        രജിസ്ട്രേഷൻ നമ്പർ കണ്ടെത്തുക
-      </h2>
-      <p id="page-subtitle" class="text-xs text-indigo-200 mt-1 ml-font">
-        നിങ്ങളുടെ ഫോൺ നമ്പറും പേരും ഉപയോഗിച്ച് ഐഡി കണ്ടെത്താം.
-      </p>
+      <div>
+        <div class="header-title"
+             data-ml="ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം"
+             data-en="Elamkulam Local Weather Observation and Information Centre">
+          ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം
+        </div>
+        <div class="header-sub">ELWOIC · Registration Recovery</div>
+      </div>
     </div>
 
-    <!-- Form -->
-    <div class="p-6 space-y-4">
-      <form id="recovery-form" onsubmit="findRegistrationNumber(event)" class="space-y-4" novalidate>
+    <div class="lang-toggle" role="group" aria-label="Language toggle">
+      <button type="button" class="lang-btn active" data-lang="ml" onclick="setLang('ml')">മലയാളം</button>
+      <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    </div>
+  </div>
+</header>
 
-        <!-- WhatsApp field -->
-        <div class="space-y-1">
-          <label id="lbl-whatsapp" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-            WhatsApp നമ്പർ
+<main class="main-wrap">
+
+  <!-- Search Form Panel -->
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-icon">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      </div>
+      <div>
+        <div class="panel-title" id="page-title">രജിസ്ട്രേഷൻ നമ്പർ കണ്ടെത്തുക</div>
+        <div class="panel-subtitle" id="page-subtitle">നിങ്ങളുടെ WhatsApp നമ്പർ ഉപയോഗിച്ച് രജിസ്ട്രേഷൻ ഐഡി കണ്ടെത്താം.</div>
+      </div>
+    </div>
+
+    <div class="panel-body">
+      <form id="recovery-form" onsubmit="findRegistrationNumber(event)" novalidate>
+
+        <!-- WhatsApp Field -->
+        <div class="field-group">
+          <label class="field-label" for="r-whatsapp">
+            <span id="lbl-whatsapp">WhatsApp നമ്പർ</span><span class="req">*</span>
           </label>
-          <div class="relative">
-            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-emerald-500">
-              <i class="fa-brands fa-whatsapp text-base"></i>
-            </span>
-            <input type="tel" id="r-whatsapp" inputmode="numeric" maxlength="15"
-              placeholder="9876543210"
-              class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2.5 text-sm
-                     focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500
-                     font-medium tracking-wide outline-none transition-all" />
-          </div>
-          <div id="err-whatsapp" class="hidden text-xs text-rose-600 font-medium pl-1"></div>
+          <div class="field-hint" id="hint-whatsapp">രജിസ്ട്രേഷൻ സമയത്ത് നൽകിയ 10 അക്ക WhatsApp നമ്പർ</div>
+          <input type="tel" id="r-whatsapp" inputmode="numeric" maxlength="15"
+                 placeholder="9876543210"
+                 style="font-family:'Inter',sans-serif;letter-spacing:0.05em;"
+                 class="field-input" />
+          <div id="err-whatsapp" class="field-error"></div>
         </div>
 
-        <!-- Name field -->
-        <div class="space-y-1">
-          <label id="lbl-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
-            പൂർണ്ണമായ പേര്
+        <!-- Optional Name Field -->
+        <div class="field-group">
+          <label class="field-label" for="r-name">
+            <span id="lbl-name">പൂർണ്ണമായ പേര്</span>
+            <span class="opt" id="opt-name">(ഐഛ്ഛികം)</span>
           </label>
-          <div class="relative">
-            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
-              <i class="fa-regular fa-user text-sm"></i>
-            </span>
-            <input type="text" id="r-name"
-              placeholder="രജിസ്റ്റർ ചെയ്ത പേര് നൽകുക"
-              class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-4 py-2.5 text-sm
-                     focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500
-                     font-medium outline-none transition-all ml-font" />
-          </div>
-          <div id="err-name" class="hidden text-xs text-rose-600 font-medium pl-1"></div>
+          <input type="text" id="r-name"
+                 placeholder="രജിസ്റ്റർ ചെയ്ത പേര് നൽകുക"
+                 class="field-input" />
         </div>
 
-        <!-- Error box -->
-        <div id="status-error" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium
-             p-3.5 rounded-xl flex items-start space-x-2">
-          <i class="fa-solid fa-circle-exclamation mt-0.5 text-rose-500 shrink-0"></i>
-          <span id="error-text" class="ml-font"></span>
+        <!-- Error Box -->
+        <div id="status-error" class="submit-error">
+          <span id="error-text"></span>
         </div>
 
-        <!-- Submit button -->
-        <button type="submit" id="submit-btn"
-          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm py-3 rounded-xl
-                 transition-all shadow-md shadow-indigo-600/10 cursor-pointer flex items-center justify-center space-x-2">
-          <i id="btn-icon" class="fa-solid fa-magnifying-glass text-xs"></i>
-          <span id="btn-text" class="ml-font">അന്വേഷിക്കുക</span>
+        <!-- Submit Button -->
+        <button type="submit" id="submit-btn" class="btn-primary">
+          <span id="btn-text">അന്വേഷിക്കുക →</span>
         </button>
 
       </form>
-
-      <!-- Success result -->
-      <div id="status-success" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl overflow-hidden">
-
-        <!-- Reg number block -->
-        <div class="bg-indigo-700 px-5 py-4 text-center">
-          <p id="success-heading" class="text-[10px] font-bold uppercase tracking-widest text-indigo-200 mb-2">
-            നിങ്ങളുടെ രജിസ്ട്രേഷൻ നമ്പർ ലഭിച്ചു
-          </p>
-          <div id="display-reg-number"
-            class="text-2xl font-black font-mono text-white tracking-widest py-1 select-all">
-            —
-          </div>
-          <button onclick="copyRegNumber()" id="copy-btn"
-            class="mt-3 px-4 py-1.5 bg-white/10 hover:bg-white/20 border border-white/25
-                   text-white text-xs font-bold rounded-lg transition-all cursor-pointer">
-            <i class="fa-regular fa-copy mr-1"></i>
-            <span id="copy-btn-text" class="ml-font">കോപ്പി ചെയ്യുക</span>
-          </button>
-        </div>
-
-        <!-- Details -->
-        <div class="px-5 py-4 space-y-2.5 text-sm">
-          <div class="flex items-start gap-3 py-2 border-b border-emerald-100">
-            <span class="text-slate-400 w-20 shrink-0 text-xs font-bold uppercase tracking-wide mt-0.5" id="lbl-res-name">പേര്</span>
-            <span id="display-name" class="font-semibold text-slate-900 ml-font">—</span>
-          </div>
-          <div class="flex items-start gap-3 py-2 border-b border-emerald-100">
-            <span class="text-slate-400 w-20 shrink-0 text-xs font-bold uppercase tracking-wide mt-0.5" id="lbl-res-house">വീട്ടുപേര്</span>
-            <span id="display-house" class="font-semibold text-slate-900">—</span>
-          </div>
-          <div class="flex items-start gap-3 py-2">
-            <span class="text-slate-400 w-20 shrink-0 text-xs font-bold uppercase tracking-wide mt-0.5" id="lbl-res-ward">വാർഡ്</span>
-            <span id="display-ward" class="font-semibold text-slate-900">—</span>
-          </div>
-        </div>
-
-        <!-- Action links -->
-        <div class="px-5 pb-4 flex gap-2">
-          <a href="update.html"
-            class="flex-1 text-center bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold
-                   py-2.5 rounded-xl transition-all cursor-pointer">
-            <i class="fa-solid fa-pen-to-square mr-1"></i>
-            <span id="lbl-update-link" class="ml-font">വിവരങ്ങൾ പുതുക്കുക</span>
-          </a>
-          <button onclick="resetForm()"
-            class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold
-                   py-2.5 rounded-xl transition-all cursor-pointer">
-            <i class="fa-solid fa-arrow-left mr-1"></i>
-            <span id="lbl-back" class="ml-font">തിരികെ പോകുക</span>
-          </button>
-        </div>
-
-      </div>
     </div>
   </div>
 
-  <p class="mt-6 text-xs text-slate-400 text-center">
-    ELWOIC · Elamkulam Panchayat · Malappuram, Kerala
-  </p>
+  <!-- Success Result Card -->
+  <div id="status-success" class="result-card">
+    <div class="reg-banner">
+      <div class="reg-banner-label" id="success-heading">YOUR ELWOIC REGISTRATION NUMBER</div>
+      <div class="reg-banner-value" id="display-reg-number">—</div>
+      <button type="button" onclick="copyRegNumber()" id="copy-btn" class="btn-copy">
+        <span id="copy-btn-text">കോപ്പി ചെയ്യുക</span>
+      </button>
+    </div>
 
-  <script>
-    const WORKER_URL = 'https://elwoic-registration.bold-waterfall-0d01.workers.dev';
-    let currentLang = 'ml';
+    <div class="result-details">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <span class="detail-lbl" id="lbl-res-name">പേര്</span>
+          <span class="detail-val" id="display-name">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-lbl" id="lbl-res-house">വീട്ടുപേര് / സ്ഥാപനം</span>
+          <span class="detail-val" id="display-house">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-lbl" id="lbl-res-ward">വാർഡ്</span>
+          <span class="detail-val" id="display-ward">—</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-lbl" id="lbl-res-type">വിഭാഗം</span>
+          <span class="detail-val" id="display-type">—</span>
+        </div>
+      </div>
 
-    const T = {
-      ml: {
-        title:           'രജിസ്ട്രേഷൻ നമ്പർ കണ്ടെത്തുക',
-        subtitle:        'നിങ്ങളുടെ ഫോൺ നമ്പറും പേരും ഉപയോഗിച്ച് ഐഡി കണ്ടെത്താം.',
-        lblWhatsapp:     'WhatsApp നമ്പർ',
-        lblName:         'പൂർണ്ണമായ പേര്',
-        namePlaceholder: 'രജിസ്റ്റർ ചെയ്ത പേര് നൽകുക',
-        btnSearch:       'അന്വേഷിക്കുക',
-        btnSearching:    'പരിശോധിക്കുന്നു...',
-        errWaRequired:   'WhatsApp നമ്പർ നൽകുക.',
-        errNameRequired: 'പേര് നൽകുക.',
-        errNotFound:     'ഈ WhatsApp നമ്പർ ഉപയോഗിച്ച് ഒരു രജിസ്ട്രേഷനും കണ്ടെത്തിയില്ല.',
-        errNameMismatch: 'നൽകിയ പേര് ഈ നമ്പറിലുള്ള റെക്കോർഡുമായി പൊരുത്തപ്പെടുന്നില്ല.',
-        errNetwork:      'നെറ്റ്‌വർക്ക് പ്രശ്നം. വീണ്ടും ശ്രമിക്കൂ.',
-        successHeading:  'നിങ്ങളുടെ രജിസ്ട്രേഷൻ നമ്പർ ലഭിച്ചു',
-        lblResName:      'പേര്',
-        lblResHouse:     'വീട്ടുപേര്',
-        lblResWard:      'വാർഡ്',
-        btnCopy:         'കോപ്പി ചെയ്യുക',
-        btnCopied:       'കോപ്പി ചെയ്തു ✓',
-        lblUpdateLink:   'വിവരങ്ങൾ പുതുക്കുക',
-        lblBack:         'തിരികെ പോകുക',
-      },
-      en: {
-        title:           'Find Registration Number',
-        subtitle:        'Recover your ELWOIC ID using your WhatsApp number and name.',
-        lblWhatsapp:     'WhatsApp Number',
-        lblName:         'Full Name',
-        namePlaceholder: 'Enter your registered full name',
-        btnSearch:       'Find My ID',
-        btnSearching:    'Searching...',
-        errWaRequired:   'Please enter your WhatsApp number.',
-        errNameRequired: 'Please enter your full name.',
-        errNotFound:     'No registration found with this WhatsApp number.',
-        errNameMismatch: 'The name provided does not match our records for this number.',
-        errNetwork:      'Network error. Please try again.',
-        successHeading:  'Registration ID Found',
-        lblResName:      'Name',
-        lblResHouse:     'House',
-        lblResWard:      'Ward',
-        btnCopy:         'Copy ID',
-        btnCopied:       'Copied ✓',
-        lblUpdateLink:   'Update Details',
-        lblBack:         'Go Back',
+      <div class="action-grid">
+        <a id="print-slip-link" href="print-your-registration.html" class="btn-action-indigo">
+          <span id="lbl-print-link">രേഖ പ്രിന്റ് ചെയ്യുക →</span>
+        </a>
+        <a href="update.html" class="btn-action-amber">
+          <span id="lbl-update-link">വിവരങ്ങൾ പുതുക്കുക →</span>
+        </a>
+      </div>
+
+      <button type="button" onclick="resetForm()" class="btn-reset">
+        <span id="lbl-back">മറ്റൊരു നമ്പർ പരിശോധിക്കുക</span>
+      </button>
+    </div>
+  </div>
+
+  <p class="footer-note">ELWOIC · Elamkulam Panchayat · Malappuram, Kerala</p>
+</main>
+
+<script>
+  const WORKER_URL = 'https://elwoic-registration.bold-waterfall-0d01.workers.dev';
+  let currentLang = 'ml';
+
+  const T = {
+    ml: {
+      title:           'രജിസ്ട്രേഷൻ നമ്പർ കണ്ടെത്തുക',
+      subtitle:        'നിങ്ങളുടെ WhatsApp നമ്പർ ഉപയോഗിച്ച് രജിസ്ട്രേഷൻ ഐഡി കണ്ടെത്താം.',
+      lblWhatsapp:     'WhatsApp നമ്പർ',
+      hintWhatsapp:    'രജിസ്ട്രേഷൻ സമയത്ത് നൽകിയ 10 അക്ക WhatsApp നമ്പർ',
+      lblName:         'പൂർണ്ണമായ പേര്',
+      optName:         '(ഐഛ്ഛികം)',
+      namePlaceholder: 'രജിസ്റ്റർ ചെയ്ത പേര് നൽകുക',
+      btnSearch:       'അന്വേഷിക്കുക →',
+      btnSearching:    'പരിശോധിക്കുന്നു...',
+      errWaRequired:   'ശരിയായ WhatsApp നമ്പർ നൽകുക.',
+      errNotFound:     'ഈ WhatsApp നമ്പർ ഉപയോഗിച്ച് ഒരു രജിസ്ട്രേഷനും കണ്ടെത്തിയില്ല.',
+      errNetwork:      'നെറ്റ്‌വർക്ക് പ്രശ്നം. വീണ്ടും ശ്രമിക്കൂ.',
+      successHeading:  'നിങ്ങളുടെ രജിസ്ട്രേഷൻ നമ്പർ ലഭിച്ചു',
+      lblResName:      'പേര്',
+      lblResHouse:     'വീട്ടുപേര് / സ്ഥാപനം',
+      lblResWard:      'വാർഡ്',
+      lblResType:      'വിഭാഗം',
+      btnCopy:         'കോപ്പി ചെയ്യുക',
+      btnCopied:       'കോപ്പി ചെയ്തു ✓',
+      lblPrintLink:    'രേഖ പ്രിന്റ് ചെയ്യുക →',
+      lblUpdateLink:   'വിവരങ്ങൾ പുതുക്കുക →',
+      lblBack:         'മറ്റൊരു നമ്പർ പരിശോധിക്കുക',
+    },
+    en: {
+      title:           'Find Registration Number',
+      subtitle:        'Recover your ELWOIC ID using your registered WhatsApp number.',
+      lblWhatsapp:     'WhatsApp Number',
+      hintWhatsapp:    'The 10-digit WhatsApp number used during registration',
+      lblName:         'Full Name',
+      optName:         '(optional)',
+      namePlaceholder: 'Enter your registered full name',
+      btnSearch:       'Find My ID →',
+      btnSearching:    'Searching...',
+      errWaRequired:   'Please enter a valid WhatsApp number.',
+      errNotFound:     'No registration found with this WhatsApp number.',
+      errNetwork:      'Network error. Please try again.',
+      successHeading:  'YOUR ELWOIC REGISTRATION NUMBER',
+      lblResName:      'Name',
+      lblResHouse:     'House / Property',
+      lblResWard:      'Ward',
+      lblResType:      'Category',
+      btnCopy:         'Copy Number',
+      btnCopied:       'Copied ✓',
+      lblPrintLink:    'Download Slip PDF →',
+      lblUpdateLink:   'Update Details →',
+      lblBack:         'Search Another Number',
+    }
+  };
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.body.classList.toggle('lang-en', lang === 'en');
+    const t = T[lang];
+
+    document.querySelectorAll('.lang-btn').forEach(b =>
+      b.classList.toggle('active', b.dataset.lang === lang)
+    );
+    document.querySelectorAll('[data-ml][data-en]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+
+    document.getElementById('page-title').textContent      = t.title;
+    document.getElementById('page-subtitle').textContent   = t.subtitle;
+    document.getElementById('lbl-whatsapp').textContent    = t.lblWhatsapp;
+    document.getElementById('hint-whatsapp').textContent   = t.hintWhatsapp;
+    document.getElementById('lbl-name').textContent        = t.lblName;
+    document.getElementById('opt-name').textContent        = t.optName;
+    document.getElementById('r-name').placeholder          = t.namePlaceholder;
+    document.getElementById('success-heading').textContent = t.successHeading;
+    document.getElementById('lbl-res-name').textContent    = t.lblResName;
+    document.getElementById('lbl-res-house').textContent   = t.lblResHouse;
+    document.getElementById('lbl-res-ward').textContent    = t.lblResWard;
+    document.getElementById('lbl-res-type').textContent    = t.lblResType;
+    document.getElementById('lbl-print-link').textContent  = t.lblPrintLink;
+    document.getElementById('lbl-update-link').textContent = t.lblUpdateLink;
+    document.getElementById('lbl-back').textContent        = t.lblBack;
+    document.getElementById('copy-btn-text').textContent   = t.btnCopy;
+
+    const btn = document.getElementById('submit-btn');
+    document.getElementById('btn-text').textContent = btn.disabled ? t.btnSearching : t.btnSearch;
+  }
+
+  async function findRegistrationNumber(e) {
+    e.preventDefault();
+
+    const wa = document.getElementById('r-whatsapp').value.trim();
+    const t  = T[currentLang];
+
+    document.getElementById('status-error').classList.remove('visible');
+    document.getElementById('status-success').classList.remove('visible');
+    document.getElementById('err-whatsapp').classList.remove('visible');
+
+    if (!wa || wa.replace(/\D/g, '').length < 10) {
+      document.getElementById('err-whatsapp').textContent = t.errWaRequired;
+      document.getElementById('err-whatsapp').classList.add('visible');
+      return;
+    }
+
+    const btn     = document.getElementById('submit-btn');
+    const btnText = document.getElementById('btn-text');
+    btn.disabled        = true;
+    btnText.textContent = t.btnSearching;
+
+    try {
+      const res  = await fetch(`${WORKER_URL}/?whatsapp=${encodeURIComponent(wa)}`);
+      const data = await res.json();
+
+      if (!data.success || !data.record) {
+        showError(t.errNotFound);
+        return;
       }
+
+      const record = data.record;
+
+      document.getElementById('display-reg-number').textContent = record.reg_number || '—';
+      document.getElementById('display-name').textContent       = record.name || '—';
+      document.getElementById('display-house').textContent      = record.house_name || '—';
+      document.getElementById('display-ward').textContent       =
+        record.ward_name ? `${record.ward_name} (${record.ward_number})` : '—';
+      document.getElementById('display-type').textContent       = record.registrant_type || '—';
+      document.getElementById('copy-btn-text').textContent      = t.btnCopy;
+
+      const printLink = document.getElementById('print-slip-link');
+      if (record.reg_number) {
+        printLink.href = `print-your-registration.html?reg_number=${encodeURIComponent(record.reg_number)}&whatsapp=${encodeURIComponent(wa)}`;
+      }
+
+      const card = document.getElementById('status-success');
+      card.classList.add('visible');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    } catch (err) {
+      showError(t.errNetwork);
+    } finally {
+      btn.disabled        = false;
+      btnText.textContent = t.btnSearch;
+    }
+  }
+
+  function showError(msg) {
+    document.getElementById('error-text').textContent = msg;
+    document.getElementById('status-error').classList.remove('visible');
+    document.getElementById('status-error').classList.add('visible');
+  }
+
+  function copyRegNumber() {
+    const num = document.getElementById('display-reg-number').textContent;
+    if (!num || num === '—') return;
+    const copyBtn = document.getElementById('copy-btn');
+    const copyBtnText = document.getElementById('copy-btn-text');
+
+    const onCopied = () => {
+      copyBtn.classList.add('copied');
+      copyBtnText.textContent = T[currentLang].btnCopied;
+      setTimeout(() => {
+        copyBtn.classList.remove('copied');
+        copyBtnText.textContent = T[currentLang].btnCopy;
+      }, 2500);
     };
 
-    function setLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      const t = T[lang];
+    navigator.clipboard.writeText(num).then(onCopied).catch(() => {
+      const el = document.createElement('textarea');
+      el.value = num;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      onCopied();
+    });
+  }
 
-      // Toggle buttons
-      const ml = document.getElementById('lang-btn-ml');
-      const en = document.getElementById('lang-btn-en');
-      ml.className = lang === 'ml'
-        ? 'px-3 py-1 text-xs font-bold rounded-md transition-colors cursor-pointer bg-indigo-600 text-white'
-        : 'px-3 py-1 text-xs font-bold rounded-md transition-colors cursor-pointer text-slate-600 hover:bg-slate-100';
-      en.className = lang === 'en'
-        ? 'px-3 py-1 text-xs font-bold rounded-md transition-colors cursor-pointer bg-indigo-600 text-white'
-        : 'px-3 py-1 text-xs font-bold rounded-md transition-colors cursor-pointer text-slate-600 hover:bg-slate-100';
+  function resetForm() {
+    document.getElementById('r-whatsapp').value = '';
+    document.getElementById('r-name').value     = '';
+    document.getElementById('status-success').classList.remove('visible');
+    document.getElementById('status-error').classList.remove('visible');
+    document.getElementById('r-whatsapp').focus();
+  }
 
-      // Update all text
-      document.getElementById('page-title').textContent        = t.title;
-      document.getElementById('page-subtitle').textContent     = t.subtitle;
-      document.getElementById('lbl-whatsapp').textContent      = t.lblWhatsapp;
-      document.getElementById('lbl-name').textContent          = t.lblName;
-      document.getElementById('r-name').placeholder            = t.namePlaceholder;
-      document.getElementById('success-heading').textContent   = t.successHeading;
-      document.getElementById('lbl-res-name').textContent      = t.lblResName;
-      document.getElementById('lbl-res-house').textContent     = t.lblResHouse;
-      document.getElementById('lbl-res-ward').textContent      = t.lblResWard;
-      document.getElementById('lbl-update-link').textContent   = t.lblUpdateLink;
-      document.getElementById('lbl-back').textContent          = t.lblBack;
-      document.getElementById('copy-btn-text').textContent     = t.btnCopy;
-
-      const btn = document.getElementById('submit-btn');
-      document.getElementById('btn-text').textContent = btn.disabled ? t.btnSearching : t.btnSearch;
-    }
-
-    async function findRegistrationNumber(e) {
-      e.preventDefault();
-
-      const wa   = document.getElementById('r-whatsapp').value.trim();
-      const name = document.getElementById('r-name').value.trim();
-      const t    = T[currentLang];
-
-      // Clear previous state
-      document.getElementById('status-error').classList.add('hidden');
-      document.getElementById('status-success').classList.add('hidden');
-      document.getElementById('err-whatsapp').classList.add('hidden');
-      document.getElementById('err-name').classList.add('hidden');
-
-      // Validate — only WhatsApp is needed
-      let valid = true;
-      if (!wa) {
-        document.getElementById('err-whatsapp').textContent = t.errWaRequired;
-        document.getElementById('err-whatsapp').classList.remove('hidden');
-        valid = false;
-      }
-      if (!valid) return;
-
-      // Loading state
-      const btn     = document.getElementById('submit-btn');
-      const btnText = document.getElementById('btn-text');
-      const btnIcon = document.getElementById('btn-icon');
-      btn.disabled  = true;
-      btnText.textContent = t.btnSearching;
-      btnIcon.className   = 'fa-solid fa-spinner fa-spin text-xs';
-
-      try {
-        const res  = await fetch(`${WORKER_URL}/?whatsapp=${encodeURIComponent(wa)}`);
-        const data = await res.json();
-
-        if (!data.success || !data.record) {
-          showError(t.errNotFound);
-          return;
-        }
-
-        const record = data.record;
-
-        // Show result — WhatsApp number is the only real identifier
-        document.getElementById('display-reg-number').textContent = record.reg_number || '—';
-        document.getElementById('display-name').textContent       = record.name || '—';
-        document.getElementById('display-house').textContent      = record.house_name || '—';
-        document.getElementById('display-ward').textContent       =
-          record.ward_name ? `${record.ward_name} (Ward ${record.ward_number})` : '—';
-        document.getElementById('copy-btn-text').textContent = T[currentLang].btnCopy;
-        document.getElementById('status-success').classList.remove('hidden');
-
-      } catch (err) {
-        showError(t.errNetwork);
-      } finally {
-        btn.disabled        = false;
-        btnText.textContent = t.btnSearch;
-        btnIcon.className   = 'fa-solid fa-magnifying-glass text-xs';
-      }
-    }
-
-    function showError(msg) {
-      document.getElementById('error-text').textContent = msg;
-      document.getElementById('status-error').classList.remove('hidden');
-    }
-
-    function copyRegNumber() {
-      const num = document.getElementById('display-reg-number').textContent;
-      if (!num || num === '—') return;
-      const copyBtnText = document.getElementById('copy-btn-text');
-      navigator.clipboard.writeText(num).then(() => {
-        copyBtnText.textContent = T[currentLang].btnCopied;
-        setTimeout(() => { copyBtnText.textContent = T[currentLang].btnCopy; }, 2500);
-      }).catch(() => {
-        // Fallback for older browsers
-        const el = document.createElement('textarea');
-        el.value = num;
-        document.body.appendChild(el);
-        el.select();
-        document.execCommand('copy');
-        document.body.removeChild(el);
-        copyBtnText.textContent = T[currentLang].btnCopied;
-        setTimeout(() => { copyBtnText.textContent = T[currentLang].btnCopy; }, 2500);
-      });
-    }
-
-    function resetForm() {
-      document.getElementById('r-whatsapp').value = '';
-      document.getElementById('r-name').value     = '';
-      document.getElementById('status-success').classList.add('hidden');
-      document.getElementById('status-error').classList.add('hidden');
-    }
-
-    setLang('ml');
-  </script>
+  setLang('ml');
+</script>
 </body>
 </html>
