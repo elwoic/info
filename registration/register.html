@@ -26,8 +26,8 @@
       --required: #DC2626;
       --success: #047857;
       --success-bg: #ECFDF5;
-      --warn: #92400E;
-      --warn-bg: #FFFBEB;
+      --warn: #7A5000;
+      --warn-bg: #FFF8E6;
       --font-ml: 'Noto Sans Malayalam', sans-serif;
       --font-en: 'Inter', sans-serif;
     }
@@ -170,7 +170,6 @@
     #stage-form { display: block; }
     #stage-done { display: none; }
 
-    /* Top Guideline & Notice Bar */
     .top-info-bar {
       background: var(--indigo-soft);
       border: 1px solid #BFDBFE;
@@ -202,7 +201,6 @@
     }
     .btn-guideline-link:hover { background: var(--indigo); color: #fff; border-color: var(--indigo); }
 
-    /* Buttons */
     .btn-primary {
       display: block;
       width: 100%;
@@ -241,7 +239,6 @@
     .btn-secondary:hover { background: #F1F5F9; border-color: var(--indigo); color: var(--indigo); }
     .btn-secondary:disabled { opacity: 0.55; pointer-events: none; }
 
-    /* Form Fields */
     .field-group { margin-bottom: 18px; }
     .field-group:last-child { margin-bottom: 0; }
     .field-label { display: block; font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
@@ -280,7 +277,6 @@
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 500px) { .two-col { grid-template-columns: 1fr; gap: 0; } }
 
-    /* Region Cards */
     .region-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     @media (max-width: 520px) { .region-grid { grid-template-columns: repeat(2, 1fr); } }
     .region-opt { position: relative; }
@@ -319,7 +315,6 @@
     }
     .region-opt input:checked + label .region-code { color: #DBEAFE; }
 
-    /* Vulnerability Checkboxes */
     .vuln-item {
       display: flex;
       align-items: flex-start;
@@ -343,7 +338,6 @@
     }
     .vuln-label { font-size: 13.5px; color: var(--text); cursor: pointer; line-height: 1.55; }
 
-    /* Map */
     .map-wrapper { margin-bottom: 18px; }
     .map-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
     .map-label-text { font-size: 13.5px; font-weight: 600; color: var(--text); }
@@ -494,6 +488,81 @@
       font-weight: 700;
     }
 
+    /* ── Mutual Respect & Registration Agreement Widget ── */
+    .agreement-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .agreement-lead {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .agreement-points {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .agreement-points li {
+      font-size: 13px;
+      color: var(--text);
+      padding: 8px 12px 8px 30px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      position: relative;
+      line-height: 1.55;
+    }
+    .agreement-points li::before {
+      content: "•";
+      position: absolute;
+      left: 12px;
+      top: 7px;
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .agreement-more-row {
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .agreement-more-link {
+      color: var(--indigo);
+      font-weight: 700;
+      text-decoration: underline;
+      margin-left: 4px;
+    }
+    .agreement-check-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--indigo-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .agreement-check-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      accent-color: var(--indigo);
+      cursor: pointer;
+    }
+    .agreement-check-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+
     /* Stage 3: Success */
     .success-hero {
       text-align: center;
@@ -619,55 +688,16 @@
       font-family: 'Noto Sans Malayalam', sans-serif;
       font-size: 14px;
       color: #000;
-      line-height: 1.5;
+      line-height: 1.45;
       box-sizing: border-box;
+      padding: 14px 18px;
     }
-    @media print {
-      body > * { display: none !important; }
-      #print-doc { display: block !important; }
-      @page { size: A4 portrait; margin: 10mm 12mm 10mm 12mm; }
-    }
-    #print-doc .pd-header { display: flex; align-items: center; gap: 10pt; border-bottom: 2pt solid #1A5F9C; padding-bottom: 8pt; margin-bottom: 7pt; }
-    #print-doc .pd-logo { width: 52pt; height: 52pt; object-fit: contain; flex-shrink: 0; }
-    #print-doc .pd-header-center { flex: 1; text-align: center; }
-    #print-doc .pd-org-en { font-family: 'Inter', sans-serif; font-size: 13pt; font-weight: 700; color: #1A5F9C; line-height: 1.2; }
-    #print-doc .pd-org-ml { font-size: 10.5pt; font-weight: 600; color: #1A5F9C; margin-top: 2pt; }
-    #print-doc .pd-seal { width: 52pt; height: 52pt; object-fit: contain; flex-shrink: 0; }
-    #print-doc .pd-contact { display: flex; gap: 0; border-bottom: 1pt solid #ccc; padding-bottom: 6pt; margin-bottom: 7pt; font-size: 8.5pt; color: #222; }
-    #print-doc .pd-contact-left { flex: 1; }
-    #print-doc .pd-contact-left p { margin: 1pt 0; }
-    #print-doc .pd-contact-right { text-align: right; font-family: 'Inter', sans-serif; font-size: 8pt; color: #333; }
-    #print-doc .pd-contact-right p { margin: 1pt 0; }
-    #print-doc .pd-title-band { display: flex; border: 1pt solid #1A5F9C; margin-bottom: 8pt; }
-    #print-doc .pd-title-cell { flex: 1; padding: 5pt 10pt; font-weight: 700; color: #1A5F9C; }
-    #print-doc .pd-title-cell:first-child { border-right: 1pt solid #1A5F9C; font-family: 'Inter', sans-serif; font-size: 12pt; }
-    #print-doc .pd-title-cell:last-child { font-size: 11pt; text-align: right; }
-    #print-doc .pd-section { font-weight: 700; font-size: 10pt; color: #000; margin: 6pt 0 3pt 0; }
-    #print-doc .pd-row { display: flex; align-items: baseline; border-bottom: 0.5pt solid #ddd; padding: 3pt 0; gap: 6pt; }
-    #print-doc .pd-row:last-child { border-bottom: none; }
-    #print-doc .pd-lbl { font-size: 9.5pt; color: #000; white-space: nowrap; flex-shrink: 0; }
-    #print-doc .pd-colon { color: #000; flex-shrink: 0; }
-    #print-doc .pd-val { font-size: 9.5pt; font-weight: 600; color: #000; word-break: break-word; }
-    #print-doc .pd-val.reg-num { font-family: 'Inter', sans-serif; font-size: 13pt; font-weight: 700; letter-spacing: 0.04em; }
-    #print-doc .pd-two-col { display: flex; gap: 0; border-bottom: 0.5pt solid #ddd; }
-    #print-doc .pd-two-col .pd-half { flex: 1; padding: 3pt 0; display: flex; align-items: baseline; gap: 4pt; }
-    #print-doc .pd-two-col .pd-half:first-child { padding-right: 10pt; border-right: 0.5pt solid #ddd; margin-right: 10pt; }
-    #print-doc .pd-bottom-row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 6pt; border-top: 0.5pt solid #ddd; padding-top: 5pt; }
-    #print-doc .pd-issue-date { font-size: 9pt; color: #000; }
-    #print-doc .pd-stamp { border: 2pt solid #1A5F9C; border-radius: 50%; width: 56pt; height: 56pt; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-    #print-doc .pd-stamp-tick { font-size: 14pt; color: #1A7A4A; font-weight: 700; line-height: 1; }
-    #print-doc .pd-stamp-en { font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 700; color: #1A5F9C; margin-top: 2pt; }
-    #print-doc .pd-stamp-ml { font-size: 7pt; color: #1A5F9C; line-height: 1.2; }
-    #print-doc .pd-notice-wrap { display: flex; gap: 10pt; align-items: flex-start; margin-top: 6pt; border-top: 1pt solid #ccc; padding-top: 5pt; }
-    #print-doc .pd-notice { flex: 1; }
-    #print-doc .pd-notice-head { font-size: 9pt; font-weight: 700; margin-bottom: 4pt; }
-    #print-doc .pd-notice ul { list-style: disc; padding-left: 14pt; margin: 0; }
-    #print-doc .pd-notice li { font-size: 8.5pt; margin: 2pt 0; line-height: 1.4; }
-    #print-doc .pd-notice li strong { font-family: 'Inter', sans-serif; }
-    #print-doc .pd-notice li .ml-line { display: block; font-size: 8pt; color: #333; }
-    #print-doc .pd-notice-right { display: flex; flex-direction: column; align-items: center; gap: 6pt; flex-shrink: 0; width: 70pt; }
-    #print-doc .pd-notice-seal { width: 60pt; height: 60pt; object-fit: contain; }
-    #print-doc .pd-footer { border-top: 1pt solid #ccc; margin-top: 6pt; padding-top: 4pt; text-align: center; font-family: 'Inter', sans-serif; font-size: 7.5pt; color: #555; }
+    .row-table { width: 100%; border-collapse: collapse; margin-bottom: 3px; table-layout: fixed; }
+    .pd-cell { padding: 4px 0; vertical-align: top; font-size: 13.5px; }
+    .lbl-txt { color: #333; font-size: 13px; }
+    .val-txt { font-weight: 600; color: #000; word-break: break-word; }
+    .pd-section-header { font-weight: 700; font-size: 14px; color: #1A5F9C; padding: 8px 0 3px 0; border-bottom: 1px solid #1A5F9C; margin-bottom: 5px; margin-top: 6px; }
+    .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #000; }
   </style>
 </head>
 <body>
@@ -704,8 +734,8 @@
   <!-- ── STAGE 2: FORM ── -->
   <div id="stage-form">
     <div class="top-info-bar">
-      <div class="top-info-text" data-ml="(*) അടയാളപ്പെടുത്തിയ ഫീൽഡുകൾ നിർബന്ധമാണ്. രജിസ്ട്രേഷൻ നിബന്ധനകൾ വായിക്കാൻ വലതുവശത്തെ ലിങ്ക് കാണുക." data-en="Fields marked (*) are required. Review registration guidelines before submitting.">(*) അടയാളപ്പെടുത്തിയ ഫീൽഡുകൾ നിർബന്ധമാണ്. രജിസ്ട്രേഷൻ നിബന്ധനകൾ വായിക്കാൻ വലതുവശത്തെ ലിങ്ക് കാണുക.</div>
-      <a class="btn-guideline-link" href="https://info.elwoic.in/registration/info&guideline" target="_blank" rel="noopener" data-ml="വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും ↗" data-en="Info & Guidelines ↗">വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും ↗</a>
+      <div class="top-info-text" data-ml="(*) അടയാളപ്പെടുത്തിയ ഫീൽഡുകൾ നിർബന്ധമാണ്. സമർപ്പിക്കുന്നതിന് മുൻപ് സ്ഥിരീകരണവും സമ്മതവും പൂർത്തിയാക്കുക." data-en="Fields marked (*) are required. Complete verification and agreement before submitting.">(*) അടയാളപ്പെടുത്തിയ ഫീൽഡുകൾ നിർബന്ധമാണ്. സമർപ്പിക്കുന്നതിന് മുൻപ് സ്ഥിരീകരണവും സമ്മതവും പൂർത്തിയാക്കുക.</div>
+      <a class="btn-guideline-link" href="https://info.elwoic.in/registration/info&amp;guideline.html" target="_blank" rel="noopener" data-ml="വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും ↗" data-en="Info &amp; Guidelines ↗">വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും ↗</a>
     </div>
 
     <form id="reg-form" novalidate onsubmit="submitForm(event)">
@@ -885,52 +915,48 @@
         </div>
       </div>
 
-      <!-- Identity Verification (Reverse WhatsApp OTP OR Email OTP) -->
+      <!-- ── IDENTITY VERIFICATION & MUTUAL AGREEMENT PANEL ── -->
       <div class="panel" id="verification-panel">
         <div class="panel-head">
           <div class="panel-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
-          <div class="panel-title" data-ml="തിരിച്ചറിയൽ സ്ഥിരീകരണം (നിർബന്ധം)" data-en="Identity Verification (Required)">തിരിച്ചറിയൽ സ്ഥിരീകരണം (നിർബന്ധം)</div>
+          <div class="panel-title" data-ml="സ്ഥിരീകരണവും പരസ്പര സമ്മതവും (നിർബന്ധം)" data-en="Verification &amp; Mutual Agreement (Required)">സ്ഥിരീകരണവും പരസ്പര സമ്മതവും (നിർബന്ധം)</div>
         </div>
         <div class="panel-body">
           <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;line-height:1.55;" data-ml="സമർപ്പിക്കുന്നതിന് മുൻപ് താഴെ പറയുന്ന ഏതെങ്കിലും ഒരു മാർഗ്ഗത്തിലൂടെ നിങ്ങളുടെ നമ്പറോ ഇ-മെയിലോ സ്ഥിരീകരിക്കുക:" data-en="Before submitting, verify either your WhatsApp number or your Email address using one of the options below:">സമർപ്പിക്കുന്നതിന് മുൻപ് താഴെ പറയുന്ന ഏതെങ്കിലും ഒരു മാർഗ്ഗത്തിലൂടെ നിങ്ങളുടെ നമ്പറോ ഇ-മെയിലോ സ്ഥിരീകരിക്കുക:</p>
 
-          <!-- Verified Banner -->
-          <div id="verified-banner" class="verified-banner" style="display:none;">
+          <div id="verified-banner" class="verified-banner" style="display:none;margin-bottom:14px;">
             <span id="verified-banner-text">✓ Verified</span>
             <button type="button" class="btn-link-reset" onclick="resetVerification(true)" data-ml="മാറ്റുക" data-en="Change">മാറ്റുക</button>
           </div>
 
-          <!-- Interactive Options -->
-          <div id="unverified-controls">
+          <div id="unverified-controls" style="margin-bottom:16px;">
             <div class="verify-tabs">
               <button type="button" class="verify-tab-btn active" id="vtab-wa" onclick="switchVerifyTab('whatsapp')" data-ml="1 · WhatsApp വഴി (Reverse OTP)" data-en="1 · Via WhatsApp (Reverse OTP)">1 · WhatsApp വഴി (Reverse OTP)</button>
               <button type="button" class="verify-tab-btn" id="vtab-email" onclick="switchVerifyTab('email')" data-ml="2 · ഇ-മെയിൽ OTP വഴി" data-en="2 · Via Email OTP">2 · ഇ-മെയിൽ OTP വഴി</button>
             </div>
 
-            <!-- Option 1: Reverse WhatsApp OTP -->
             <div id="verify-pane-wa" class="verify-box">
-              <p style="font-size:13px;line-height:1.55;" data-ml="മുകളിൽ നൽകിയ WhatsApp നമ്പറിൽ നിന്ന് ELWOIC-ലേക്ക് ഒരു സ്ഥിരീകരണ കോഡ് അയച്ച് നിങ്ങളുടെ നമ്പർ ഉറപ്പാക്കാം (പൂർണ്ണമായും സൗജന്യം)." data-en="Confirm your WhatsApp number by sending a one-tap verification code from your WhatsApp to ELWOIC (100% free).">മുകളിൽ നൽകിയ WhatsApp നമ്പറിൽ നിന്ന് ELWOIC-ലേക്ക് ഒരു സ്ഥിരീകരണ കോഡ് അയച്ച് നിങ്ങളുടെ നമ്പർ ഉറപ്പാക്കാം (പൂർണ്ണമായും സൗജന്യം).</p>
+              <p style="font-size:13px;line-height:1.55;" data-ml="മുകളിൽ നൽകിയ WhatsApp നമ്പറിൽ നിന്ന് ELWOIC-ലേക്ക് (+91 4933 316 750) ഒരു സ്ഥിരീകരണ കോഡ് അയച്ച് നിങ്ങളുടെ നമ്പർ ഉറപ്പാക്കാം (പൂർണ്ണമായും സൗജന്യം)." data-en="Confirm your WhatsApp number by sending a one-tap verification code from your WhatsApp to ELWOIC (+91 4933 316 750) (100% free).">മുകളിൽ നൽകിയ WhatsApp നമ്പറിൽ നിന്ന് ELWOIC-ലേക്ക് (+91 4933 316 750) ഒരു സ്ഥിരീകരണ കോഡ് അയച്ച് നിങ്ങളുടെ നമ്പർ ഉറപ്പാക്കാം (പൂർണ്ണമായും സൗജന്യം).</p>
               <div style="margin-top:10px;">
                 <button type="button" class="btn-secondary" id="btn-wa-start" onclick="startWhatsappReverseOtp()" data-ml="സ്ഥിരീകരണ കോഡ് നിർമ്മിക്കുക" data-en="Generate Verification Code">സ്ഥിരീകരണ കോഡ് നിർമ്മിക്കുക</button>
               </div>
-              <div id="wa-challenge-area" style="display:none;margin-top:12px;">
+              <div id="wa-challenge-area" style="display:none;margin-top:10px;">
                 <div style="font-size:12px;color:var(--muted);" data-ml="നിങ്ങളുടെ കോഡ്:" data-en="Your verification code:">നിങ്ങളുടെ കോഡ്:</div>
                 <div class="verify-code-pill" id="wa-code-display">ELW-000000</div>
                 <div>
-                  <a id="wa-open-link" class="btn-wa" href="#" target="_blank" rel="noopener" data-ml="WhatsApp തുറന്ന് അയക്കുക ↗" data-en="Open WhatsApp & Send ↗">WhatsApp തുറന്ന് അയക്കുക ↗</a>
+                  <a id="wa-open-link" class="btn-wa" href="#" target="_blank" rel="noopener" data-ml="WhatsApp തുറന്ന് അയക്കുക ↗" data-en="Open WhatsApp &amp; Send ↗">WhatsApp തുറന്ന് അയക്കുക ↗</a>
                   <button type="button" class="btn-secondary" id="btn-wa-check" onclick="checkWhatsappReverseStatus(true)" data-ml="സ്ഥിരീകരണം പരിശോധിക്കുക" data-en="Check Verification">സ്ഥിരീകരണം പരിശോധിക്കുക</button>
                 </div>
               </div>
               <div class="verify-status-msg" id="wa-verify-status"></div>
             </div>
 
-            <!-- Option 2: Email OTP -->
             <div id="verify-pane-email" class="verify-box" style="display:none;">
               <p style="font-size:13px;line-height:1.55;" data-ml="മുകളിൽ നൽകിയ ഇ-മെയിൽ വിലാസത്തിലേക്ക് 6 അക്ക OTP അയച്ച് സ്ഥിരീകരിക്കുക." data-en="Send a 6-digit OTP to the email address entered above to verify.">മുകളിൽ നൽകിയ ഇ-മെയിൽ വിലാസത്തിലേക്ക് 6 അക്ക OTP അയച്ച് സ്ഥിരീകരിക്കുക.</p>
               <div style="margin-top:10px;">
                 <button type="button" class="btn-secondary" id="btn-email-send" onclick="sendEmailOtp()" data-ml="ഇ-മെയിലിലേക്ക് OTP അയക്കുക" data-en="Send OTP to Email">ഇ-മെയിലിലേക്ക് OTP അയക്കുക</button>
               </div>
-              <div id="email-otp-entry" style="display:none;margin-top:12px;">
+              <div id="email-otp-entry" style="display:none;margin-top:10px;">
                 <div class="otp-row">
                   <input type="text" id="email-otp-code" class="otp-input" maxlength="6" inputmode="numeric" placeholder="000000" />
                   <button type="button" class="btn-secondary" id="btn-email-verify" onclick="verifyEmailOtp()" data-ml="കോഡ് പരിശോധിക്കുക" data-en="Verify Code">കോഡ് പരിശോധിക്കുക</button>
@@ -940,7 +966,28 @@
             </div>
           </div>
 
-          <div class="field-error" id="err-verification" style="margin-top:8px;" data-ml="സമർപ്പിക്കുന്നതിന് മുൻപ് WhatsApp അല്ലെങ്കിൽ ഇ-മെയിൽ സ്ഥിരീകരിക്കുക." data-en="Please complete either WhatsApp or Email verification before submitting.">സമർപ്പിക്കുന്നതിന് മുൻപ് WhatsApp അല്ലെങ്കിൽ ഇ-മെയിൽ സ്ഥിരീകരിക്കുക.</div>
+          <div class="field-error" id="err-verification" style="margin-bottom:12px;" data-ml="സമർപ്പിക്കുന്നതിന് മുൻപ് WhatsApp അല്ലെങ്കിൽ ഇ-മെയിൽ സ്ഥിരീകരിക്കുക." data-en="Please complete either WhatsApp or Email verification before submitting.">സമർപ്പിക്കുന്നതിന് മുൻപ് WhatsApp അല്ലെങ്കിൽ ഇ-മെയിൽ സ്ഥിരീകരിക്കുക.</div>
+
+          <!-- Mutual Respect & Operational Agreement Widget -->
+          <div class="agreement-card" id="agreement-widget">
+            <div class="agreement-lead" data-ml="പരസ്പര ബഹുമാനവും രജിസ്ട്രേഷൻ സമ്മതവും" data-en="Mutual Respect &amp; Registration Agreement">പരസ്പര ബഹുമാനവും രജിസ്ട്രേഷൻ സമ്മതവും</div>
+            <ul class="agreement-points">
+              <li data-ml="രജിസ്റ്റർ ചെയ്യുന്ന വ്യക്തിയും ELWOIC-ഉം പരസ്പരം ആദരവോടും ബഹുമാനത്തോടും കൂടി പെരുമാറും." data-en="Both the registrant and ELWOIC will treat each other with mutual respect and courtesy.">രജിസ്റ്റർ ചെയ്യുന്ന വ്യക്തിയും ELWOIC-ഉം പരസ്പരം ആദരവോടും ബഹുമാനത്തോടും കൂടി പെരുമാറും.</li>
+              <li data-ml="മറ്റു രജിസ്റ്റർ ചെയ്ത അംഗങ്ങൾ ഉൾപ്പെടെ എല്ലാവരുടെയും സ്വകാര്യത (Privacy) പൂർണ്ണമായി മാനിക്കുന്നതാണ്." data-en="Everyone's privacy—including that of other registrants—will be strictly respected.">മറ്റു രജിസ്റ്റർ ചെയ്ത അംഗങ്ങൾ ഉൾപ്പെടെ എല്ലാവരുടെയും സ്വകാര്യത (Privacy) പൂർണ്ണമായി മാനിക്കുന്നതാണ്.</li>
+              <li data-ml="ELWOIC കാലാവസ്ഥാ അറിയിപ്പുകൾ WhatsApp വഴി ലഭിക്കുന്നതും, ഉചിതമായ മാർഗ്ഗനിർദ്ദേശങ്ങളോടെ WhatsApp ഗ്രൂപ്പുകളിൽ ചേർക്കുന്നതുമാണ്." data-en="You will receive ELWOIC weather alerts via WhatsApp and may be added to WhatsApp groups with proper guidance.">ELWOIC കാലാവസ്ഥാ അറിയിപ്പുകൾ WhatsApp വഴി ലഭിക്കുന്നതും, ഉചിതമായ മാർഗ്ഗനിർദ്ദേശങ്ങളോടെ WhatsApp ഗ്രൂപ്പുകളിൽ ചേർക്കുന്നതുമാണ്.</li>
+              <li data-ml="ഈ രജിസ്ട്രേഷൻ ഒരു ഔദ്യോഗിക സർക്കാർ സേവനമോ ആനുകൂല്യമോ നൽകുന്നില്ല; ഇത് ELWOIC-ന്റെ പ്രവർത്തനങ്ങൾക്ക് മാത്രമുള്ളതാണ്." data-en="This registration provides no government benefit or entitlement; it applies strictly within ELWOIC operations.">ഈ രജിസ്ട്രേഷൻ ഒരു ഔദ്യോഗിക സർക്കാർ സേവനമോ ആനുകൂല്യമോ നൽകുന്നില്ല; ഇത് ELWOIC-ന്റെ പ്രവർത്തനങ്ങൾക്ക് മാത്രമുള്ളതാണ്.</li>
+              <li data-ml="ഭാവിയിലെ സേവനങ്ങൾക്കായി നിങ്ങളുടെ രജിസ്ട്രേഷൻ നമ്പറും സ്ലിപ്പും സുരക്ഷിതമായി സൂക്ഷിക്കേണ്ടതാണ്." data-en="You will safely store your registration number and slip for future ELWOIC services.">ഭാവിയിലെ സേവനങ്ങൾക്കായി നിങ്ങളുടെ രജിസ്ട്രേഷൻ നമ്പറും സ്ലിപ്പും സുരക്ഷിതമായി സൂക്ഷിക്കേണ്ടതാണ്.</li>
+            </ul>
+            <div class="agreement-more-row">
+              <span data-ml="കൂടുതൽ വിവരങ്ങൾക്ക്:" data-en="For more details:">കൂടുതൽ വിവരങ്ങൾക്ക്:</span>
+              <a class="agreement-more-link" href="https://info.elwoic.in/registration/info&amp;guideline.html" target="_blank" rel="noopener" data-ml="കൂടുതൽ കാണുക (More) ↗" data-en="Read More &amp; Guidelines ↗">കൂടുതൽ കാണുക (More) ↗</a>
+            </div>
+            <label class="agreement-check-box" for="f-agree-terms">
+              <input type="checkbox" id="f-agree-terms" name="agree_terms" onchange="showFieldError('agree', false)" />
+              <span class="agreement-check-text" data-ml="പരസ്പര ബഹുമാനവും മുകളിൽ പറഞ്ഞ നിബന്ധനകളും ഞാൻ മനസ്സിലാക്കി അംഗീകരിക്കുന്നു." data-en="I agree to mutual respect and accept the registration terms above.">പരസ്പര ബഹുമാനവും മുകളിൽ പറഞ്ഞ നിബന്ധനകളും ഞാൻ മനസ്സിലാക്കി അംഗീകരിക്കുന്നു.</span>
+            </label>
+            <div class="field-error" id="err-agree" data-ml="രജിസ്ട്രേഷൻ പൂർത്തിയാക്കാൻ സമ്മത ബോക്സിൽ ടിക്ക് ചെയ്യുക." data-en="Please check the agreement box to complete registration.">രജിസ്ട്രേഷൻ പൂർത്തിയാക്കാൻ സമ്മത ബോക്സിൽ ടിക്ക് ചെയ്യുക.</div>
+          </div>
         </div>
       </div>
 
@@ -991,7 +1038,7 @@
           <div class="wn-text" data-ml="നിങ്ങളുടെ വിവരങ്ങൾ ELWOIC-ൽ സൂക്ഷിക്കപ്പെട്ടു. <strong>നിങ്ങൾ ഒന്നും കൂടി ചെയ്യേണ്ടതില്ല.</strong>" data-en="Your details are now stored with ELWOIC. <strong>No further action is needed from you.</strong>">നിങ്ങളുടെ വിവരങ്ങൾ ELWOIC-ൽ സൂക്ഷിക്കപ്പെട്ടു. <strong>നിങ്ങൾ ഒന്നും കൂടി ചെയ്യേണ്ടതില്ല.</strong></div>
         </div>
         <div class="what-next-item">
-          <div class="wn-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c-1.1-.9-2-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
+          <div class="wn-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
           <div class="wn-text" data-ml="കാലാവസ്ഥ ഡേറ്റ വേണമെങ്കിൽ <strong>elwoic.in</strong> സന്ദർശിക്കൂ." data-en="To request weather data, visit <strong>elwoic.in</strong>.">കാലാവസ്ഥ ഡേറ്റ വേണമെങ്കിൽ <strong>elwoic.in</strong> സന്ദർശിക്കൂ.</div>
         </div>
       </div>
@@ -1173,7 +1220,6 @@
     if (leafletMarker && leafletMap) { leafletMap.removeLayer(leafletMarker); leafletMarker = null; }
   }
 
-  // ── Verification UI & API Helpers ────────────────────────────────────────
   function switchVerifyTab(tab) {
     const isWa = tab === 'whatsapp';
     document.getElementById('vtab-wa').classList.toggle('active', isWa);
@@ -1418,7 +1464,7 @@
 
   async function submitForm(e) {
     e.preventDefault();
-    ['name','whatsapp','house','ward-no','ward-name','po','pin','building-type','registrant-type','occupation','region','verification']
+    ['name','whatsapp','house','ward-no','ward-name','po','pin','building-type','registrant-type','occupation','region','verification','agree']
       .forEach(id => showFieldError(id, false));
     document.getElementById('submit-error').classList.remove('visible');
 
@@ -1441,6 +1487,7 @@
     const longitude      = get('f-lng');
     const regionEl       = document.querySelector('input[name="region"]:checked');
     const region         = regionEl ? regionEl.value : '';
+    const agreedTerms    = document.getElementById('f-agree-terms').checked;
 
     let valid = true;
     const check = (fId, eId, cond) => { const b = !cond; markInput(fId, b); showFieldError(eId, b); if (b) valid = false; };
@@ -1458,6 +1505,11 @@
 
     if (!verificationProof) {
       showFieldError('verification', true);
+      valid = false;
+    }
+
+    if (!agreedTerms) {
+      showFieldError('agree', true);
       valid = false;
     }
 
@@ -1488,6 +1540,7 @@
       const data = await res.json();
       if (data.success) {
         const record = data.record;
+        if (data.token) localStorage.setItem('elwoic_member_token', data.token);
         submittedData = { ...payload, reg_number: record.reg_number, created_at: record.created_at };
         document.getElementById('reg-number-display').textContent = record.reg_number || '—';
         fillPrintDoc(record, payload);
