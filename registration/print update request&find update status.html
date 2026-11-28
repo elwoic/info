@@ -7,130 +7,407 @@
   <meta name="description" content="ELWOIC Update Request Document Retrieval Portal – Elamkulam Panchayat" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --blue: #1A5F9C;
-      --blue-mid: #2C7BB6;
-      --blue-light: #E8F2FB;
-      --blue-pale: #D0E4F5;
-      --white: #FFFFFF;
-      --text: #1E2D3D;
-      --text-sub: #4A6078;
-      --border: #B8D4EE;
-      --required: #C0392B;
-      --success: #1A7A4A;
+      --navy: #0F294A;
+      --indigo: #1D4ED8;
+      --indigo-dark: #1E40AF;
+      --indigo-soft: #EFF6FF;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --input-border: #CBD5E1;
+      --required: #DC2626;
+      --success: #047857;
+      --success-bg: #ECFDF5;
       --amber: #B45309;
-      --amber-border: #D97706;
-      --amber-bg: #FFFBEB;
+      --amber-dark: #92400E;
+      --amber-soft: #FFFBEB;
+      --amber-line: #F59E0B;
       --font-ml: 'Noto Sans Malayalam', sans-serif;
       --font-en: 'Inter', sans-serif;
     }
-    body { font-family: var(--font-ml); background: var(--blue-light); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+    body {
+      font-family: var(--font-ml);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
     body.lang-en { font-family: var(--font-en); }
 
-    .site-header { background: var(--blue); border-bottom: 3px solid var(--blue-mid); padding: 0 16px; }
-    .header-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 14px; padding: 12px 0; }
-    .logo-box { width: 52px; height: 52px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    /* Header */
+    .site-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 14px; }
+    .logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 4px;
+      overflow: hidden;
+    }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; }
-    .header-text { flex: 1; }
-    .header-title { color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.3; }
-    .header-sub { color: rgba(255,255,255,0.72); font-size: 12px; margin-top: 2px; font-family: var(--font-en); }
+    .header-title { color: #fff; font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+    .header-sub {
+      color: #93C5FD;
+      font-size: 11.5px;
+      margin-top: 2px;
+      font-family: var(--font-en);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
 
-    .main-wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 52px; }
-    .panel { background: var(--white); border: 1px solid var(--border); margin-bottom: 16px; }
-    .panel-head { background: var(--blue-light); border-bottom: 1px solid var(--border); padding: 11px 16px; display: flex; align-items: center; gap: 10px; }
-    .panel-icon { width: 28px; height: 28px; background: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .panel-icon svg { width: 15px; height: 15px; fill: #fff; }
-    .panel-title { font-size: 13.5px; font-weight: 700; color: var(--blue); }
-    .panel-body { padding: 16px 18px; }
-
-    .lang-select-area { border: 1px solid var(--border); padding: 12px 16px; margin-bottom: 16px; background: var(--white); }
-    .lang-select-label { font-size: 11px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 9px; font-family: var(--font-en); }
-    .lang-buttons { display: flex; }
-    .lang-btn { flex: 1; padding: 9px; border: 1px solid var(--border); background: var(--white); cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-sub); text-align: center; transition: background 0.15s, color 0.15s; margin-right: -1px; }
-    .lang-btn:last-child { margin-right: 0; }
-    .lang-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); position: relative; z-index: 1; }
+    /* Language Pill Toggle */
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.1);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .lang-btn {
+      padding: 5px 14px;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.78);
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active { background: #fff; color: var(--navy); }
     .lang-btn:first-child { font-family: var(--font-ml); }
     .lang-btn:last-child { font-family: var(--font-en); }
 
-    .btn-primary { display: block; width: 100%; padding: 14px; background: var(--amber); color: #fff; border: none; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; letter-spacing: 0.02em; transition: background 0.15s; font-family: var(--font-ml); }
+    .main-wrap { max-width: 780px; margin: 0 auto; padding: 28px 16px 60px; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .panel-head {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .panel-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .panel-icon svg { width: 17px; height: 17px; fill: currentColor; }
+    .panel-title { font-size: 14.5px; font-weight: 700; color: var(--navy); }
+    .panel-body { padding: 20px; }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 15px 24px;
+      background: var(--amber);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: 0.01em;
+      transition: background 0.15s ease;
+      font-family: var(--font-ml);
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.2);
+    }
     body.lang-en .btn-primary { font-family: var(--font-en); }
-    .btn-primary:hover { background: #92400E; }
-    .btn-primary.loading { background: #92400E; pointer-events: none; opacity: 0.82; }
+    .btn-primary:hover { background: var(--amber-dark); }
+    .btn-primary.loading { pointer-events: none; opacity: 0.72; }
 
-    .field-group { margin-bottom: 15px; }
-    .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-    .field-label .req { color: var(--required); margin-left: 2px; }
-    .field-hint { font-size: 12px; color: var(--text-sub); margin-bottom: 5px; line-height: 1.4; }
-    .field-input { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--border); background: var(--white); font-size: 14px; color: var(--text); font-family: var(--font-ml); outline: none; transition: border-color 0.15s; border-radius: 0; }
-    body.lang-en .field-input { font-family: var(--font-en); }
-    .field-input:focus { border-color: var(--amber); }
-    .field-error { font-size: 12px; color: var(--required); margin-top: 4px; display: none; font-family: var(--font-en); }
-    .field-error.visible { display: block; }
-
-    .submit-error { background: #FDE8E8; border: 1px solid #C0392B; color: #7B1212; padding: 11px 14px; font-size: 13px; margin-bottom: 12px; display: none; font-family: var(--font-en); line-height: 1.5; }
-    .submit-error.visible { display: block; }
-
-    .btn-secondary { display: block; width: 100%; padding: 13px; background: var(--white); color: var(--blue); border: 1px solid var(--blue); font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; letter-spacing: 0.02em; transition: background 0.15s; font-family: var(--font-ml); margin-bottom: 10px; }
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      padding: 14px 24px;
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: 0.01em;
+      transition: background 0.15s ease;
+      font-family: var(--font-ml);
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.18);
+    }
     body.lang-en .btn-secondary { font-family: var(--font-en); }
-    .btn-secondary:hover { background: var(--blue-light); }
+    .btn-secondary:hover { background: var(--indigo-dark); }
     .btn-secondary.loading { pointer-events: none; opacity: 0.72; }
 
-    .action-divider { text-align: center; font-size: 11px; color: var(--text-sub); font-family: var(--font-en); text-transform: uppercase; letter-spacing: 0.08em; margin: 2px 0 12px; position: relative; }
-    .action-divider::before, .action-divider::after { content: ""; position: absolute; top: 50%; width: 38%; height: 1px; background: var(--border); }
+    .field-group { margin-bottom: 18px; }
+    .field-label { display: block; font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+    .field-label .req { color: var(--required); margin-left: 3px; }
+    .field-hint { font-size: 12px; color: var(--muted); margin-bottom: 6px; line-height: 1.45; }
+    .field-input {
+      display: block;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--input-border);
+      border-radius: 9px;
+      background: var(--card);
+      font-size: 14px;
+      color: var(--text);
+      font-family: var(--font-ml);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    body.lang-en .field-input { font-family: var(--font-en); }
+    .field-input:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .field-error { font-size: 12px; color: var(--required); margin-top: 5px; display: none; font-weight: 500; }
+    .field-error.visible { display: block; }
+
+    .submit-error {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      border-left: 4px solid var(--required);
+      border-radius: 10px;
+      color: #991B1B;
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+      line-height: 1.5;
+    }
+    .submit-error.visible { display: block; }
+
+    .action-divider {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--font-en);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 4px 0 12px;
+      position: relative;
+    }
+    .action-divider::before, .action-divider::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 40%;
+      height: 1px;
+      background: var(--line);
+    }
     .action-divider::before { left: 0; }
     .action-divider::after { right: 0; }
 
-    .status-card { display: none; background: var(--white); border: 1px solid var(--border); margin-bottom: 16px; }
+    /* Status Result Card */
+    .status-card {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
     .status-card.visible { display: block; }
-    .status-card-head { background: var(--blue-light); border-bottom: 1px solid var(--border); padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .status-card-title { font-size: 13.5px; font-weight: 700; color: var(--blue); }
-    .status-badge { display: inline-block; padding: 4px 12px; font-size: 12px; font-weight: 700; font-family: var(--font-en); border-radius: 20px; white-space: nowrap; }
-    .status-pending  { background: #FFF8E6; color: #7A5000; border: 1px solid #D97706; }
-    .status-approved { background: #E9F7EF; color: #1A7A4A; border: 1px solid #1A7A4A; }
-    .status-rejected { background: #FDE8E8; color: #C0392B; border: 1px solid #C0392B; }
-    .status-card-body { padding: 16px 18px; }
-    .status-row { display: flex; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--blue-pale); font-size: 13.5px; flex-wrap: wrap; }
-    .status-row:last-child { border-bottom: none; }
-    .status-row-lbl { color: var(--text-sub); flex-shrink: 0; width: 160px; }
-    .status-row-val { font-weight: 600; color: var(--text); word-break: break-word; }
-    .status-note-box { background: var(--blue-light); border: 1px solid var(--blue-pale); border-left: 3px solid var(--blue); padding: 10px 12px; margin-top: 10px; font-size: 13px; color: var(--text); line-height: 1.5; }
-    .status-changes-box { background: var(--amber-bg); border: 1px solid var(--amber-border); border-left: 3px solid var(--amber-border); padding: 10px 12px; margin-top: 12px; }
-    .status-changes-title { font-size: 11px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; font-family: var(--font-en); }
-    .status-change-row { font-size: 12.5px; padding: 3px 0; border-bottom: 0.5px solid #FDE68A; color: #222; }
+    .status-card-head {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .status-card-title { font-size: 14.5px; font-weight: 700; color: var(--navy); }
+    .status-badge { display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 700; font-family: var(--font-en); border-radius: 999px; white-space: nowrap; }
+    .status-pending  { background: var(--amber-soft); color: var(--amber-dark); border: 1px solid var(--amber-line); }
+    .status-approved { background: var(--success-bg); color: var(--success); border: 1px solid #A7F3D0; }
+    .status-rejected { background: #FEF2F2; color: var(--required); border: 1px solid #FCA5A5; }
+    .status-card-body { padding: 20px; }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 14px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) { .status-grid { grid-template-columns: 1fr; } }
+    .status-meta-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 12px;
+    }
+    .status-row-lbl { display: block; font-size: 11px; color: var(--muted); }
+    .status-row-val { font-size: 13.5px; font-weight: 700; color: var(--text); word-break: break-word; }
+
+    .status-reason-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .status-note-box {
+      background: var(--indigo-soft);
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--indigo);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: var(--navy);
+      line-height: 1.55;
+    }
+    .status-changes-box {
+      background: var(--amber-soft);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--amber-line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 14px;
+    }
+    .status-changes-title { font-size: 11px; font-weight: 700; color: var(--amber-dark); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; font-family: var(--font-en); }
+    .status-change-row { font-size: 13px; padding: 4px 0; border-bottom: 1px solid #FDE68A; color: var(--text); }
     .status-change-row:last-child { border-bottom: none; }
-    .status-change-field { color: #92400E; font-family: var(--font-en); font-size: 11.5px; }
-    .status-no-changes { font-size: 12.5px; color: #888; font-style: italic; }
+    .status-change-field { color: var(--amber-dark); font-family: var(--font-en); font-size: 12px; font-weight: 600; }
+    .status-no-changes { font-size: 12.5px; color: var(--muted); font-style: italic; }
 
-    .status-reply-box { background: var(--white); border: 1px solid var(--blue-pale); border-left: 3px solid var(--blue); padding: 12px 14px; margin-top: 12px; }
-    .status-reply-box.status-reply-readonly { border-left-color: var(--text-sub); }
-    .status-reply-title { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; font-family: var(--font-en); }
-    .status-reply-sent { background: var(--blue-light); border: 1px solid var(--blue-pale); padding: 8px 10px; font-size: 13px; color: var(--text); margin-bottom: 10px; line-height: 1.5; white-space: pre-wrap; }
-    .status-reply-time { font-size: 11px; color: var(--text-sub); font-family: var(--font-en); display: block; margin-top: 4px; }
-    .status-reply-textarea { display: block; width: 100%; min-height: 72px; padding: 9px 10px; border: 1px solid var(--border); background: var(--white); font-size: 13.5px; color: var(--text); font-family: var(--font-ml); resize: vertical; margin-bottom: 8px; outline: none; }
+    /* Reply Box */
+    .status-reply-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--indigo);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .status-reply-box.status-reply-readonly { border-left-color: var(--muted); }
+    .status-reply-title { font-size: 11.5px; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; font-family: var(--font-en); }
+    .status-reply-sent {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .status-reply-time { font-size: 11px; color: var(--muted); font-family: var(--font-en); display: block; margin-top: 4px; }
+    .status-reply-textarea {
+      display: block;
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13.5px;
+      color: var(--text);
+      font-family: var(--font-ml);
+      resize: vertical;
+      margin-bottom: 10px;
+      outline: none;
+    }
     body.lang-en .status-reply-textarea { font-family: var(--font-en); }
-    .status-reply-textarea:focus { border-color: var(--blue); }
-    .status-reply-btn { padding: 9px 18px; background: var(--blue); color: #fff; border: none; font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: var(--font-ml); }
+    .status-reply-textarea:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+    .status-reply-btn {
+      padding: 10px 18px;
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-ml);
+    }
     body.lang-en .status-reply-btn { font-family: var(--font-en); }
-    .status-reply-btn:hover { background: var(--blue-mid); }
+    .status-reply-btn:hover { background: var(--indigo-dark); }
     .status-reply-btn.loading, .status-reply-btn:disabled { opacity: 0.6; pointer-events: none; }
-    .status-reply-closed-note { font-size: 12px; color: var(--text-sub); font-style: italic; margin-top: 2px; }
+    .status-reply-closed-note { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 2px; }
 
-    .footer-note { text-align: center; font-size: 11.5px; color: var(--text-sub); margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); font-family: var(--font-en); }
+    .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--font-en); }
 
     /* Modal Styling */
-    .preview-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(30, 45, 61, 0.85); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
+    .preview-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.82);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
     .preview-modal.visible { display: flex; }
-    .modal-content { background: var(--white); width: 100%; max-width: 790px; height: 90vh; display: flex; flex-direction: column; border: 1px solid var(--border); }
-    .modal-header { background: var(--amber); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-content {
+      background: var(--card);
+      width: 100%;
+      max-width: 790px;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .modal-header { background: var(--amber); color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; }
     .modal-title { font-size: 14px; font-weight: 700; }
     .modal-close { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; font-weight: bold; line-height: 1; }
-    .modal-body-frame { flex: 1; overflow-y: auto; background: #525659; padding: 20px; display: flex; justify-content: center; }
-
-    .preview-container-wrapper { background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.3); width: 100%; max-width: 750px; padding: 20px; box-sizing: border-box; }
+    .modal-body-frame { flex: 1; overflow-y: auto; background: #475569; padding: 20px; display: flex; justify-content: center; }
+    .preview-container-wrapper { background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.3); width: 100%; max-width: 750px; padding: 20px; box-sizing: border-box; }
 
     /* ═══════════════════════════════════════
        BULLETPROOF INDEPENDENT TABLE ARCHITECTURE
@@ -168,29 +445,28 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <div class="logo-box">
-      <img src="/images/ELWOIC.png" alt="ELWOIC Logo" onerror="this.style.display='none'" />
-    </div>
-    <div class="header-text">
-      <div class="header-title"
-           data-ml="ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം"
-           data-en="Elamkulam Local Weather Observation and Information Centre">
-        ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം
+    <div class="brand-group">
+      <div class="logo-box">
+        <img src="/images/ELWOIC.png" alt="ELWOIC Logo" onerror="this.style.display='none'" />
       </div>
-      <div class="header-sub">ELWOIC · Update Request Status &amp; Document Portal</div>
+      <div>
+        <div class="header-title"
+             data-ml="ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം"
+             data-en="Elamkulam Local Weather Observation and Information Centre">
+          ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം
+        </div>
+        <div class="header-sub">ELWOIC · Update Request Status &amp; Document Portal</div>
+      </div>
+    </div>
+
+    <div class="lang-toggle" role="group" aria-label="Language toggle">
+      <button type="button" class="lang-btn active" data-lang="ml" onclick="setLang('ml')">മലയാളം</button>
+      <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
     </div>
   </div>
 </header>
 
 <div class="main-wrap">
-
-  <div class="lang-select-area">
-    <div class="lang-select-label">LANGUAGE / ഭാഷ</div>
-    <div class="lang-buttons">
-      <button type="button" class="lang-btn active" data-lang="ml" onclick="setLang('ml')">മലയാളം</button>
-      <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
-    </div>
-  </div>
 
   <div class="panel">
     <div class="panel-head">
@@ -228,7 +504,7 @@
 
       <div class="field-group">
         <label class="field-label" for="f-whatsapp">
-          <span data-ml="WhatsApp നമ്പർ" data-en="WhatsApp Number">WhatsApp Number</span>
+          <span data-ml="WhatsApp നമ്പർ" data-en="WhatsApp Number">WhatsApp നമ്പർ</span>
           <span class="req">*</span>
         </label>
         <div class="field-hint"
@@ -293,10 +569,6 @@
 </div>
 
 <!-- PDF Layout Structure Container -->
-<!-- Kept in normal document flow (not position:fixed/absolute) so html2canvas
-     renders it; hidden via a zero-height clipping holder to avoid a visible
-     flash. Note: hiding via left:-10000px offsets the html2canvas capture and
-     clips the PDF, so the element must stay at x=0. -->
 <div id="print-doc-holder" style="position:absolute; left:-9999; top:0; background:#fff;">
 <div id="print-doc">
 
@@ -371,6 +643,7 @@
       <td class="pd-cell val-txt" id="pd-reason" style="width: 75%;">—</td>
     </tr>
   </table>
+
   <!-- SECTION 2: REQUESTED CHANGES -->
   <div class="pd-section-header">അഭ്യർത്ഥിക്കുന്ന മാറ്റങ്ങൾ</div>
   <div class="pd-changes-box">
@@ -477,7 +750,6 @@
         btn.textContent = currentLang === 'ml' ? 'PDF തയ്യാറാക്കുന്നു...' : 'Building PDF...';
         await new Promise(r => setTimeout(r, 400));
         await generateAndDownload(data.record.app_number);
-
       } else {
         let msg;
         if (res.status === 403) {
@@ -489,7 +761,6 @@
         }
         showError(msg);
       }
-
     } catch (err) {
       showError((currentLang === 'ml' ? 'ബന്ധം സ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.' : 'Network error. Please try again.') + ' : ' + err.message);
     } finally {
@@ -604,16 +875,12 @@
         }).join('')
       : `<div class="status-no-changes">${L.noChanges}</div>`;
 
-    let resolvedRowHtml = '';
+    let resolvedItemHtml = '';
     if (record.resolved_at && record.status && record.status !== 'pending') {
       const rd = new Date(record.resolved_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
-      resolvedRowHtml = `<div class="status-row"><span class="status-row-lbl">${L.resolved}</span><span class="status-row-val" style="font-family:'Inter',sans-serif;">${rd}</span></div>`;
+      resolvedItemHtml = `<div class="status-meta-item"><span class="status-row-lbl">${L.resolved}</span><span class="status-row-val" style="font-family:'Inter',sans-serif;">${rd}</span></div>`;
     }
 
-    // Reply section only appears once ELWOIC has left a note for this request.
-    // If the admin has toggled reply access on, show a live reply box (plus
-    // whatever was sent before). If access is off, any earlier reply is still
-    // shown, but read-only — the person can see what they said, not send more.
     let replySectionHtml = '';
     if (record.status_note) {
       const priorReplyHtml = record.user_reply
@@ -643,11 +910,13 @@
         <span class="status-badge ${st.cls}">${statusText}</span>
       </div>
       <div class="status-card-body">
-        <div class="status-row"><span class="status-row-lbl">${L.app}</span><span class="status-row-val" style="font-family:'Inter',sans-serif;">${escapeHtml(record.app_number || '—')}</span></div>
-        <div class="status-row"><span class="status-row-lbl">${L.reg}</span><span class="status-row-val" style="font-family:'Inter',sans-serif;">${escapeHtml(record.reg_number || '—')}</span></div>
-        <div class="status-row"><span class="status-row-lbl">${L.date}</span><span class="status-row-val">${reqDate}</span></div>
-        ${resolvedRowHtml}
-        <div class="status-row"><span class="status-row-lbl">${L.reason}</span><span class="status-row-val">${escapeHtml(record.reason || '—')}</span></div>
+        <div class="status-grid">
+          <div class="status-meta-item"><span class="status-row-lbl">${L.app}</span><span class="status-row-val" style="font-family:'Inter',sans-serif;color:var(--amber);">${escapeHtml(record.app_number || '—')}</span></div>
+          <div class="status-meta-item"><span class="status-row-lbl">${L.reg}</span><span class="status-row-val" style="font-family:'Inter',sans-serif;color:var(--indigo);">${escapeHtml(record.reg_number || '—')}</span></div>
+          <div class="status-meta-item"><span class="status-row-lbl">${L.date}</span><span class="status-row-val" style="font-family:'Inter',sans-serif;">${reqDate}</span></div>
+          ${resolvedItemHtml}
+        </div>
+        <div class="status-reason-box"><span class="status-row-lbl">${L.reason}</span><span class="status-row-val">${escapeHtml(record.reason || '—')}</span></div>
         ${record.status_note ? `<div class="status-note-box"><strong>${L.note}:</strong> ${escapeHtml(record.status_note)}</div>` : ''}
         <div class="status-changes-box">
           <div class="status-changes-title">${L.changes}</div>
@@ -695,8 +964,6 @@
     }
   }
 
-  // Small helper so sendUserReply can grab bilingual strings without
-  // duplicating the L object built inside renderStatusResult.
   function L_current() {
     return currentLang === 'ml'
       ? { replySending: 'അയക്കുന്നു...' }
@@ -716,9 +983,6 @@
 
     set('pd-app-number', record.app_number);
     set('pd-app-date',   dateStr);
-    // Issue date mirrors the record's requested_at (when the request was
-    // actually submitted) — not the date this particular PDF happens to be
-    // generated/downloaded on, which changes every time someone re-fetches it.
     set('pd-issue-date', dateStr);
     set('pd-reg-ref',    record.reg_number);
     set('pd-wa-ref',     record.whatsapp);
@@ -775,41 +1039,27 @@
     if (sealB64)  element.querySelector('.pd-notice-seal').src = sealB64;
     if (seal2B64) element.querySelector('.pd-seal').src = seal2B64;
 
-    // Render in normal document flow. html2canvas produces a blank capture when
-    // the source element is position:fixed/absolute, so the element stays static
-    // and is hidden via its off-screen holder instead.
     element.style.display = 'block';
     element.style.width = '750px';
 
-    // --- Let the layout fully settle before measuring/capturing --------------
-    // Same font/image-settle + real-height measurement approach as the
-    // registration document PDF: avoids the "text swaps font mid-capture" and
-    // "content spills onto a second page" issues that a naive capture hits.
     if (document.fonts && document.fonts.ready) {
-      try { await document.fonts.ready; } catch (e) { /* older Safari: ignore */ }
+      try { await document.fonts.ready; } catch (e) {}
     }
     const settleImages = Array.from(element.querySelectorAll('img')).map(img => {
       if (img.complete && img.naturalWidth > 0) return Promise.resolve();
       return new Promise(resolve => {
         img.addEventListener('load', resolve, { once: true });
         img.addEventListener('error', resolve, { once: true });
-        setTimeout(resolve, 1500); // safety cap so a stalled image never blocks the PDF
+        setTimeout(resolve, 1500);
       });
     });
     await Promise.all(settleImages);
-    // Two paint frames so layout has settled after any font swap above.
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-    // --- Size a single PDF page to exactly fit the content --------------------
-    // Don't estimate. Let html2canvas render first, measure the REAL canvas it
-    // produced, and size the PDF page to that exact number. A generous
-    // placeholder height is used until that real measurement lands, so even if
-    // the measurement step can't run for some reason, the page is still one
-    // (oversized, never split) page — never two.
     const MARGIN_MM               = 12;
-    const PAGE_WIDTH_MM           = 210;  // standard A4 width, kept for a familiar look
-    const CONTENT_WIDTH_PX        = 750;  // matches #print-doc's fixed width
-    const FALLBACK_PAGE_HEIGHT_MM = 330;  // generously tall placeholder; only used if the real measurement below fails
+    const PAGE_WIDTH_MM           = 210;
+    const CONTENT_WIDTH_PX        = 750;
+    const FALLBACK_PAGE_HEIGHT_MM = 330;
 
     const opt = {
       margin:      MARGIN_MM,
@@ -841,12 +1091,7 @@
           const realPageHeightMM = (canvas.height / canvas.width) * contentWidthMM + MARGIN_MM * 2;
           await worker.set({ jsPDF: { unit: 'mm', format: [PAGE_WIDTH_MM, realPageHeightMM], orientation: 'portrait' } });
         }
-      } catch (measureErr) {
-        // Couldn't read the real canvas back for any reason — the generous
-        // fallback height set in opt.jsPDF above still guarantees a single
-        // page, just with some blank space at the bottom instead of a
-        // perfect fit. Never a second page.
-      }
+      } catch (measureErr) {}
 
       if (isIOS) {
         const pdfBlob = await worker.output('blob');
@@ -860,10 +1105,6 @@
         openBtn.removeAttribute('target');
         openBtn.setAttribute('rel', 'noopener');
 
-        // Primary path: hand the actual PDF bytes to iOS's native share sheet
-        // via the Web Share API. Must be called synchronously inside the tap
-        // with no leading await, which is why the PDF is already fully built
-        // by the time this button is even visible.
         openBtn.onclick = async function (e) {
           e.preventDefault();
           if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
@@ -871,7 +1112,7 @@
               await navigator.share({ files: [pdfFile] });
               return;
             } catch (err) {
-              if (err && err.name === 'AbortError') return; // user closed the sheet, not a failure
+              if (err && err.name === 'AbortError') return;
             }
           }
           window.location.href = pendingBlobUrl;
