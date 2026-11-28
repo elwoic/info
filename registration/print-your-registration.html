@@ -7,81 +7,273 @@
   <meta name="description" content="ELWOIC Document Retrieval Portal – Elamkulam Panchayat" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --blue: #1A5F9C;
-      --blue-mid: #2C7BB6;
-      --blue-light: #E8F2FB;
-      --blue-pale: #D0E4F5;
-      --white: #FFFFFF;
-      --text: #1E2D3D;
-      --text-sub: #4A6078;
-      --border: #B8D4EE;
-      --required: #C0392B;
-      --success: #1A7A4A;
+      --navy: #0F294A;
+      --indigo: #1D4ED8;
+      --indigo-dark: #1E40AF;
+      --indigo-soft: #EFF6FF;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --input-border: #CBD5E1;
+      --required: #DC2626;
+      --success: #047857;
+      --success-bg: #ECFDF5;
       --font-ml: 'Noto Sans Malayalam', sans-serif;
       --font-en: 'Inter', sans-serif;
     }
-    body { font-family: var(--font-ml); background: var(--blue-light); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+    body {
+      font-family: var(--font-ml);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
     body.lang-en { font-family: var(--font-en); }
 
-    .site-header { background: var(--blue); border-bottom: 3px solid var(--blue-mid); padding: 0 16px; }
-    .header-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 14px; padding: 12px 0; }
-    .logo-box { width: 52px; height: 52px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    /* Header */
+    .site-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 14px; }
+    .logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 4px;
+      overflow: hidden;
+    }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; }
-    .header-text { flex: 1; }
-    .header-title { color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.3; }
-    .header-sub { color: rgba(255,255,255,0.72); font-size: 12px; margin-top: 2px; font-family: var(--font-en); }
+    .header-title { color: #fff; font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+    .header-sub {
+      color: #93C5FD;
+      font-size: 11.5px;
+      margin-top: 2px;
+      font-family: var(--font-en);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
 
-    .main-wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 52px; }
-    .panel { background: var(--white); border: 1px solid var(--border); margin-bottom: 16px; }
-    .panel-head { background: var(--blue-light); border-bottom: 1px solid var(--border); padding: 11px 16px; display: flex; align-items: center; gap: 10px; }
-    .panel-icon { width: 28px; height: 28px; background: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .panel-icon svg { width: 15px; height: 15px; fill: #fff; }
-    .panel-title { font-size: 13.5px; font-weight: 700; color: var(--blue); }
-    .panel-body { padding: 16px 18px; }
-
-    .lang-select-area { border: 1px solid var(--border); padding: 12px 16px; margin-bottom: 16px; background: var(--white); }
-    .lang-select-label { font-size: 11px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 9px; font-family: var(--font-en); }
-    .lang-buttons { display: flex; }
-    .lang-btn { flex: 1; padding: 9px; border: 1px solid var(--border); background: var(--white); cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-sub); text-align: center; transition: background 0.15s, color 0.15s; margin-right: -1px; }
-    .lang-btn:last-child { margin-right: 0; }
+    /* Language Pill Toggle */
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.1);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .lang-btn {
+      padding: 5px 14px;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.78);
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active { background: #fff; color: var(--navy); }
     .lang-btn:first-child { font-family: var(--font-ml); }
     .lang-btn:last-child { font-family: var(--font-en); }
 
-    .btn-primary { display: block; width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; letter-spacing: 0.02em; transition: background 0.15s; font-family: var(--font-ml); }
-    body.lang-en .btn-primary { font-family: var(--font-en); }
-    .btn-primary:hover { background: var(--blue-mid); }
-    .btn-primary.loading { background: var(--blue-mid); pointer-events: none; opacity: 0.82; }
+    .main-wrap { max-width: 780px; margin: 0 auto; padding: 28px 16px 60px; }
 
-    .field-group { margin-bottom: 15px; }
-    .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-    .field-label .req { color: var(--required); margin-left: 2px; }
-    .field-hint { font-size: 12px; color: var(--text-sub); margin-bottom: 5px; line-height: 1.4; }
-    .field-input { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--border); background: var(--white); font-size: 14px; color: var(--text); font-family: var(--font-ml); outline: none; transition: border-color 0.15s; border-radius: 0; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .panel-head {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .panel-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .panel-icon svg { width: 17px; height: 17px; fill: currentColor; }
+    .panel-title { font-size: 14.5px; font-weight: 700; color: var(--navy); }
+    .panel-body { padding: 20px; }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 15px 24px;
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: 0.01em;
+      transition: background 0.15s ease;
+      font-family: var(--font-ml);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+    }
+    body.lang-en .btn-primary { font-family: var(--font-en); }
+    .btn-primary:hover { background: var(--indigo-dark); }
+    .btn-primary.loading { pointer-events: none; opacity: 0.72; }
+
+    .field-group { margin-bottom: 18px; }
+    .field-label { display: block; font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+    .field-label .req { color: var(--required); margin-left: 3px; }
+    .field-hint { font-size: 12px; color: var(--muted); margin-bottom: 6px; line-height: 1.45; }
+    .field-input {
+      display: block;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--input-border);
+      border-radius: 9px;
+      background: var(--card);
+      font-size: 14px;
+      color: var(--text);
+      font-family: var(--font-ml);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
     body.lang-en .field-input { font-family: var(--font-en); }
-    .field-input:focus { border-color: var(--blue); }
-    .field-error { font-size: 12px; color: var(--required); margin-top: 4px; display: none; font-family: var(--font-en); }
+    .field-input:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .field-error { font-size: 12px; color: var(--required); margin-top: 5px; display: none; font-weight: 500; }
     .field-error.visible { display: block; }
 
-    .submit-error { background: #FDE8E8; border: 1px solid #C0392B; color: #7B1212; padding: 11px 14px; font-size: 13px; margin-bottom: 12px; display: none; font-family: var(--font-en); line-height: 1.5; }
+    .submit-error {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      border-left: 4px solid var(--required);
+      border-radius: 10px;
+      color: #991B1B;
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+      line-height: 1.5;
+    }
     .submit-error.visible { display: block; }
 
-    .footer-note { text-align: center; font-size: 11.5px; color: var(--text-sub); margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); font-family: var(--font-en); }
+    /* Public Activity Log Timeline */
+    .logs-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      display: none;
+    }
+    .logs-card.visible { display: block; }
+    .logs-heading {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--indigo);
+      font-family: var(--font-en);
+      margin-bottom: 12px;
+    }
+    .log-timeline-item {
+      border-left: 3px solid var(--indigo);
+      background: var(--bg);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+    .log-timeline-item:last-child { margin-bottom: 0; }
+    .log-item-title { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+    .log-item-details { font-size: 12.5px; color: var(--text); margin-top: 2px; }
+    .log-item-meta { font-size: 11px; color: var(--muted); font-family: var(--font-en); margin-top: 4px; }
 
-    /* Modal Styling */
-    .preview-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(30, 45, 61, 0.85); z-index: 1000; align-items: center; justify-content: center; padding: 16px; }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-en);
+    }
+
+    /* Preview Modal */
+    .preview-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.82);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
     .preview-modal.visible { display: flex; }
-    .modal-content { background: var(--white); width: 100%; max-width: 790px; height: 90vh; display: flex; flex-direction: column; border: 1px solid var(--border); }
-    .modal-header { background: var(--blue); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-content {
+      background: var(--card);
+      width: 100%;
+      max-width: 790px;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .modal-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
     .modal-title { font-size: 14px; font-weight: 700; }
     .modal-close { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; font-weight: bold; line-height: 1; }
-    .modal-body-frame { flex: 1; overflow-y: auto; background: #525659; padding: 20px; display: flex; justify-content: center; }
-    
-    .preview-container-wrapper { background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.3); width: 100%; max-width: 750px; padding: 20px; box-sizing: border-box; }
+    .modal-body-frame { flex: 1; overflow-y: auto; background: #475569; padding: 20px; display: flex; justify-content: center; }
+    .preview-container-wrapper { background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.3); width: 100%; max-width: 750px; padding: 20px; box-sizing: border-box; }
 
     /* ═══════════════════════════════════════
        BULLETPROOF INDEPENDENT TABLE ARCHITECTURE
@@ -94,16 +286,16 @@
       font-family: 'Noto Sans Malayalam', sans-serif;
       font-size: 14px;
       color: #000;
-      line-height: 1.4; /* Slightly reduced to save space for 1 page */
+      line-height: 1.4;
       box-sizing: border-box;
-      padding: 10px 15px; /* Reduced vertical padding */
+      padding: 10px 15px;
     }
-    
+
     .row-table { width: 100%; border-collapse: collapse; margin-bottom: 2px; table-layout: fixed; }
-    .pd-cell { padding: 3px 0; vertical-align: top; font-size: 13.5px; } /* Reduced cell padding */
+    .pd-cell { padding: 3px 0; vertical-align: top; font-size: 13.5px; }
     .lbl-txt { color: #333; font-size: 13px; }
     .val-txt { font-weight: 600; color: #000; word-break: break-word; overflow-wrap: break-word; }
-    
+
     .pd-section-header { font-weight: 700; font-size: 14px; color: #1A5F9C; padding: 8px 0 3px 0; border-bottom: 1px solid #1A5F9C; margin-bottom: 4px; margin-top: 4px; }
     .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #000; }
   </style>
@@ -112,29 +304,28 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <div class="logo-box">
-      <img src="/images/ELWOIC.png" alt="ELWOIC Logo" onerror="this.style.display='none'" />
-    </div>
-    <div class="header-text">
-      <div class="header-title"
-           data-ml="ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം"
-           data-en="Elamkulam Local Weather Observation and Information Centre">
-        ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം
+    <div class="brand-group">
+      <div class="logo-box">
+        <img src="/images/ELWOIC.png" alt="ELWOIC Logo" onerror="this.style.display='none'" />
       </div>
-      <div class="header-sub">ELWOIC · Document Retrieval Portal</div>
+      <div>
+        <div class="header-title"
+             data-ml="ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം"
+             data-en="Elamkulam Local Weather Observation and Information Centre">
+          ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം
+        </div>
+        <div class="header-sub">ELWOIC · Document Retrieval Portal</div>
+      </div>
+    </div>
+
+    <div class="lang-toggle" role="group" aria-label="Language toggle">
+      <button type="button" class="lang-btn active" data-lang="ml" onclick="setLang('ml')">മലയാളം</button>
+      <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
     </div>
   </div>
 </header>
 
 <div class="main-wrap">
-
-  <div class="lang-select-area">
-    <div class="lang-select-label">LANGUAGE / ഭാഷ</div>
-    <div class="lang-buttons">
-      <button type="button" class="lang-btn active" data-lang="ml" onclick="setLang('ml')">മലയാളം</button>
-      <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
-    </div>
-  </div>
 
   <div class="panel">
     <div class="panel-head">
@@ -172,7 +363,7 @@
 
       <div class="field-group">
         <label class="field-label" for="f-whatsapp">
-          <span data-ml="WhatsApp നമ്പർ" data-en="WhatsApp Number">WhatsApp Number</span>
+          <span data-ml="WhatsApp നമ്പർ" data-en="WhatsApp Number">WhatsApp നമ്പർ</span>
           <span class="req">*</span>
         </label>
         <div class="field-hint"
@@ -209,6 +400,12 @@
     </div>
   </div>
 
+  <!-- Public Activity Timeline -->
+  <section id="public-logs-section" class="logs-card">
+    <div class="logs-heading" data-ml="രജിസ്ട്രേഷൻ പ്രവർത്തന രേഖ (ACTIVITY LOGS)" data-en="Registration Activity Timeline">രജിസ്ട്രേഷൻ പ്രവർത്തന രേഖ (ACTIVITY LOGS)</div>
+    <div id="public-logs-list"></div>
+  </section>
+
   <p class="footer-note">ELWOIC · Elamkulam Panchayat · Malappuram, Kerala</p>
 </div>
 
@@ -226,13 +423,9 @@
 </div>
 
 <!-- PDF Layout Structure Container -->
-<!-- Kept in normal document flow (not position:fixed/absolute) so html2canvas
-     renders it; hidden via a zero-height clipping holder to avoid a visible
-     flash. Note: hiding via left:-10000px offsets the html2canvas capture and
-     clips the PDF, so the element must stay at x=0. -->
 <div id="print-doc-holder" style="position:absolute; left:-9999; top:0; background:#fff;">
 <div id="print-doc">
-  
+
   <!-- Header Branding Table -->
   <table style="width: 100%; table-layout: fixed; border-bottom: 3px solid #1A5F9C; padding-bottom: 6px; margin-bottom: 6px;">
     <tr>
@@ -268,51 +461,53 @@
   </table>
 
   <!-- Frame Header Identifier Row -->
-<table style="width: 100%; table-layout: fixed; border: 1px solid #1A5F9C; margin-bottom: 4px; background-color: #F4F8FC;">
+  <table style="width: 100%; table-layout: fixed; border: 1px solid #1A5F9C; margin-bottom: 4px; background-color: #F4F8FC;">
     <tr>
-<td style="padding: 5px 10px; font-weight: 700; color: #1A5F9C; font-family: 'Inter', sans-serif; font-size: 12.5px; width: 50%;">Registration Acknowledgment</td>
-<td style="padding: 5px 10px; font-weight: 700; color: #1A5F9C; font-size: 12px; text-align: right; width: 50%;">രജിസ്ട്രേഷൻ സ്ഥിതീകരണം</td>
-</tr>
-</table>
-<!-- SECTION 1: REGISTRATION META ENTRIES -->
-<div class="pd-section-header">രജിസ്ട്രേഷൻ വിവരങ്ങൾ</div>
-<table class="row-table">
-<tr>
-<td class="pd-cell lbl-txt" style="width: 22%;">രജിസ്ട്രേഷൻ നമ്പർ</td>
-<td class="pd-cell" style="width: 3%;">:</td>
-<td class="pd-cell val-txt reg-num-txt" id="pd-reg-number" style="width: 25%;">—</td>
-<td class="pd-cell lbl-txt" style="width: 22%; padding-left: 15px;">രജിസ്ട്രേഷൻ തീയതി</td>
-<td class="pd-cell" style="width: 3%;">:</td>
-<td class="pd-cell val-txt" id="pd-reg-date" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
-</tr>
-</table>
-<table class="row-table">
-<tr>
-<td class="pd-cell lbl-txt" style="width: 22%;">പൂർണനാമം</td>
-<td class="pd-cell" style="width: 3%;">:</td>
-<td class="pd-cell val-txt" id="pd-name" style="width: 75%;">—</td>
-</tr>
-</table>
-<table class="row-table">
-<tr>
-<td class="pd-cell lbl-txt" style="width: 22%;">വാട്സ്ആപ്പ് നമ്പർ</td>
-<td class="pd-cell" style="width: 3%;">:</td>
-<td class="pd-cell val-txt" id="pd-whatsapp" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
-<td class="pd-cell lbl-txt" style="width: 14%; padding-left: 15px;">ഇമെയിൽ</td>
-<td class="pd-cell" style="width: 3%;">:</td>
-<td class="pd-cell val-txt" id="pd-email" style="width: 33%; font-family:'Inter',sans-serif;">—</td>
-</tr>
-</table>
-<table class="row-table">
-<tr>
-<td class="pd-cell lbl-txt" style="width: 22%;">അപ്ഡേറ്റ്</td>
-<td class="pd-cell" style="width: 3%;">:</td>
-<td class="pd-cell val-txt" id="pd-updated" style="width: 75%; font-family:'Inter',sans-serif;">—</td>
-</tr>
-</table>
+      <td style="padding: 5px 10px; font-weight: 700; color: #1A5F9C; font-family: 'Inter', sans-serif; font-size: 12.5px; width: 50%;">Registration Acknowledgment</td>
+      <td style="padding: 5px 10px; font-weight: 700; color: #1A5F9C; font-size: 12px; text-align: right; width: 50%;">രജിസ്ട്രേഷൻ സ്ഥിതീകരണം</td>
+    </tr>
+  </table>
+
+  <!-- SECTION 1: REGISTRATION META ENTRIES -->
+  <div class="pd-section-header">രജിസ്ട്രേഷൻ വിവരങ്ങൾ</div>
+  <table class="row-table">
+    <tr>
+      <td class="pd-cell lbl-txt" style="width: 22%;">രജിസ്ട്രേഷൻ നമ്പർ</td>
+      <td class="pd-cell" style="width: 3%;">:</td>
+      <td class="pd-cell val-txt reg-num-txt" id="pd-reg-number" style="width: 25%;">—</td>
+      <td class="pd-cell lbl-txt" style="width: 22%; padding-left: 15px;">രജിസ്ട്രേഷൻ തീയതി</td>
+      <td class="pd-cell" style="width: 3%;">:</td>
+      <td class="pd-cell val-txt" id="pd-reg-date" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
+    </tr>
+  </table>
+  <table class="row-table">
+    <tr>
+      <td class="pd-cell lbl-txt" style="width: 22%;">പൂർണനാമം</td>
+      <td class="pd-cell" style="width: 3%;">:</td>
+      <td class="pd-cell val-txt" id="pd-name" style="width: 75%;">—</td>
+    </tr>
+  </table>
+  <table class="row-table">
+    <tr>
+      <td class="pd-cell lbl-txt" style="width: 22%;">വാട്സ്ആപ്പ് നമ്പർ</td>
+      <td class="pd-cell" style="width: 3%;">:</td>
+      <td class="pd-cell val-txt" id="pd-whatsapp" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
+      <td class="pd-cell lbl-txt" style="width: 14%; padding-left: 15px;">ഇമെയിൽ</td>
+      <td class="pd-cell" style="width: 3%;">:</td>
+      <td class="pd-cell val-txt" id="pd-email" style="width: 33%; font-family:'Inter',sans-serif;">—</td>
+    </tr>
+  </table>
+  <table class="row-table">
+    <tr>
+      <td class="pd-cell lbl-txt" style="width: 22%;">അപ്ഡേറ്റ്</td>
+      <td class="pd-cell" style="width: 3%;">:</td>
+      <td class="pd-cell val-txt" id="pd-updated" style="width: 75%; font-family:'Inter',sans-serif;">—</td>
+    </tr>
+  </table>
+
   <!-- SECTION 2: PHYSICAL METRICS ENTRIES -->
   <div class="pd-section-header">വാസ്തു വിവരങ്ങൾ</div>
-  
+
   <table class="row-table">
     <tr>
       <td class="pd-cell lbl-txt" style="width: 22%;">വീട്/സ്ഥാപനത്തിന്റെ പേര്</td>
@@ -370,6 +565,10 @@
       <td class="pd-cell val-txt" id="pd-gps" style="width: 75%; font-family:'Inter',sans-serif;">—</td>
     </tr>
   </table>
+
+  <!-- SECTION 3: ACTIVITY LOG SUMMARY -->
+  <div class="pd-section-header">പ്രവർത്തന ചരിത്രം / Activity Log</div>
+  <div id="pd-logs-summary" style="font-size: 11px; color: #222; line-height: 1.4; padding: 2px 0;">—</div>
 
   <!-- Issuance Footing Bar -->
   <div style="margin-top: 6px; border-top: 1px solid #ddd; padding-top: 6px; font-size: 11.5px;">
@@ -454,9 +653,52 @@
     return s;
   }
 
+  function escapeText(v) {
+    return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
   function closePreviewModal() {
     document.getElementById('preview-modal').classList.remove('visible');
     document.getElementById('preview-container').innerHTML = '';
+  }
+
+  async function fetchAndRenderPublicLogs(canonicalReg, whatsapp) {
+    const section = document.getElementById('public-logs-section');
+    const listEl = document.getElementById('public-logs-list');
+    const pdLogsEl = document.getElementById('pd-logs-summary');
+
+    try {
+      const res = await fetch(
+        `${WORKER_URL}/get-registration-logs?reg_number=${encodeURIComponent(canonicalReg)}&whatsapp=${encodeURIComponent(whatsapp)}&newest_first=true`
+      );
+      const json = await res.json();
+      const logs = res.ok && json.success && Array.isArray(json.logs) ? json.logs : [];
+
+      if (!logs.length) {
+        listEl.innerHTML = `<div style="font-size:13px;color:var(--muted);">${currentLang === 'ml' ? 'പ്രവർത്തന രേഖകളൊന്നും ലഭ്യമല്ല.' : 'No public activity logs recorded yet.'}</div>`;
+        if (pdLogsEl) pdLogsEl.textContent = currentLang === 'ml' ? 'രേഖകളൊന്നും ഇല്ല.' : 'No entries.';
+      } else {
+        listEl.innerHTML = logs.map(item => {
+          const dt = item.created_at ? new Date(item.created_at).toLocaleString('en-IN') : '—';
+          return `
+            <div class="log-timeline-item">
+              <div class="log-item-title">${escapeText(item.title || item.event_type || 'Activity')}</div>
+              ${item.details ? `<div class="log-item-details">${escapeText(item.details)}</div>` : ''}
+              <div class="log-item-meta">${escapeText(dt)}${item.ref_id ? ' · Ref: ' + escapeText(item.ref_id) : ''}</div>
+            </div>`;
+        }).join('');
+
+        if (pdLogsEl) {
+          pdLogsEl.innerHTML = logs.slice(0, 6).map(item => {
+            const dt = item.created_at ? new Date(item.created_at).toLocaleDateString('en-IN') : '';
+            return `<div>• <strong>${escapeText(item.title || item.event_type)}</strong>${dt ? ' (' + escapeText(dt) + ')' : ''}${item.details ? ' — ' + escapeText(item.details) : ''}</div>`;
+          }).join('');
+        }
+      }
+      section.classList.add('visible');
+    } catch (_) {
+      section.classList.remove('visible');
+    }
   }
 
   async function handleFetch() {
@@ -489,11 +731,11 @@
       const data = await res.json();
 
       if (data.success && data.record) {
+        await fetchAndRenderPublicLogs(canonicalReg, whatsapp);
         fillPrintDoc(data.record);
         btn.textContent = currentLang === 'ml' ? 'PDF തയ്യാറാക്കുന്നു...' : 'Building PDF...';
-        await new Promise(r => setTimeout(r, 400)); 
+        await new Promise(r => setTimeout(r, 400));
         await generateAndDownload(data.record.reg_number);
-
       } else {
         let msg;
         if (res.status === 403) {
@@ -505,7 +747,6 @@
         }
         showError(msg);
       }
-
     } catch (err) {
       showError((currentLang === 'ml' ? 'ബന്ധം സ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.' : 'Network error. Please try again.') + ' : ' + err.message);
     } finally {
@@ -523,15 +764,15 @@
   function fillPrintDoc(record) {
     const createdAt = record.created_at ? new Date(record.created_at) : new Date();
     const dateStr   = createdAt.toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
-    const regionLabels = { 
-  N: 'വടക്ക് (North)', 
-  S: 'തെക്ക് (South)', 
-  E: 'കിഴക്ക് (East)', 
-  W: 'പടിഞ്ഞാറ് (West)', 
-  C: 'മധ്യഭാഗം (Centre)' 
-};
+    const regionLabels = {
+      N: 'വടക്ക് (North)',
+      S: 'തെക്ക് (South)',
+      E: 'കിഴക്ക് (East)',
+      W: 'പടിഞ്ഞാറ് (West)',
+      C: 'മധ്യഭാഗം (Centre)'
+    };
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '—'; };
-    
+
     set('pd-reg-number',  record.reg_number);
     set('pd-reg-date',    dateStr);
     set('pd-issue-date',  dateStr);
@@ -547,7 +788,6 @@
     set('pd-po',          record.post_office);
     set('pd-pin',         record.pincode);
 
-    // Apply digital signature properties
     set('pd-sign-name', record.name);
     const timeStr = createdAt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
     set('pd-sign-date', `${dateStr}, ${timeStr}`);
@@ -576,7 +816,7 @@
 
   async function generateAndDownload(regNumber) {
     if (typeof html2pdf === 'undefined') return;
-    
+
     const element = document.getElementById('print-doc');
     const filename = `ELWOIC_Registration_${regNumber || 'document'}.pdf`;
 
@@ -606,31 +846,31 @@
     element.style.width = '750px';
 
     if (document.fonts && document.fonts.ready) {
-      try { await document.fonts.ready; } catch (e) { /* older Safari: ignore */ }
+      try { await document.fonts.ready; } catch (e) {}
     }
     const settleImages = Array.from(element.querySelectorAll('img')).map(img => {
       if (img.complete && img.naturalWidth > 0) return Promise.resolve();
       return new Promise(resolve => {
         img.addEventListener('load', resolve, { once: true });
         img.addEventListener('error', resolve, { once: true });
-        setTimeout(resolve, 1500); 
+        setTimeout(resolve, 1500);
       });
     });
     await Promise.all(settleImages);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
     const MARGIN_MM              = 12;
-    const PAGE_WIDTH_MM          = 210;  
-    const CONTENT_WIDTH_PX       = 750;  
-    const FALLBACK_PAGE_HEIGHT_MM = 330; 
+    const PAGE_WIDTH_MM          = 210;
+    const CONTENT_WIDTH_PX       = 750;
+    const FALLBACK_PAGE_HEIGHT_MM = 330;
 
     const opt = {
       margin:      MARGIN_MM,
       filename:    filename,
       image:       { type: 'jpeg', quality: 0.98 },
-      html2canvas: { 
-        scale: 2, 
-        useCORS: true, 
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
         logging: false,
         backgroundColor: '#ffffff',
         width: CONTENT_WIDTH_PX,
@@ -640,7 +880,7 @@
         scrollX: 0,
         scrollY: 0
       },
-      jsPDF:       { unit: 'mm', format: [PAGE_WIDTH_MM, FALLBACK_PAGE_HEIGHT_MM], orientation: 'portrait' }
+      jsPDF: { unit: 'mm', format: [PAGE_WIDTH_MM, FALLBACK_PAGE_HEIGHT_MM], orientation: 'portrait' }
     };
 
     try {
@@ -654,7 +894,7 @@
           const realPageHeightMM = (canvas.height / canvas.width) * contentWidthMM + MARGIN_MM * 2;
           await worker.set({ jsPDF: { unit: 'mm', format: [PAGE_WIDTH_MM, realPageHeightMM], orientation: 'portrait' } });
         }
-      } catch (measureErr) { }
+      } catch (measureErr) {}
 
       if (isIOS) {
         const pdfBlob = await worker.output('blob');
@@ -675,7 +915,7 @@
               await navigator.share({ files: [pdfFile] });
               return;
             } catch (err) {
-              if (err && err.name === 'AbortError') return; 
+              if (err && err.name === 'AbortError') return;
             }
           }
           window.location.href = pendingBlobUrl;
@@ -685,7 +925,7 @@
         openBtn.style.display = 'block';
       } else {
         await worker.save();
-        
+
         const previewContainer = document.getElementById('preview-container');
         previewContainer.innerHTML = element.innerHTML;
         document.getElementById('preview-modal').classList.add('visible');
@@ -697,19 +937,19 @@
     }
   }
 
-window.addEventListener('DOMContentLoaded', () => {
-  const urlParams = new URLSearchParams(window.location.search);
-  const regParam = urlParams.get('reg_number') || urlParams.get('reg');
-  const waParam  = urlParams.get('whatsapp') || urlParams.get('phone');
+  window.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const regParam = urlParams.get('reg_number') || urlParams.get('reg');
+    const waParam  = urlParams.get('whatsapp') || urlParams.get('phone');
 
-  if (regParam) document.getElementById('f-reg').value = regParam;
-  if (waParam)  document.getElementById('f-whatsapp').value = waParam;
+    if (regParam) document.getElementById('f-reg').value = regParam;
+    if (waParam)  document.getElementById('f-whatsapp').value = waParam;
 
-  if (regParam && waParam) {
-    handleFetch();
-  }
-});
-  
+    if (regParam && waParam) {
+      handleFetch();
+    }
+  });
+
   setLang('ml');
 </script>
 </body>
