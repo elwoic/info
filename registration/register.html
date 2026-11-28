@@ -7,203 +7,612 @@
   <meta name="description" content="ELWOIC Community Registration Portal – Elamkulam Panchayat" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --blue: #1A5F9C;
-      --blue-mid: #2C7BB6;
-      --blue-light: #E8F2FB;
-      --blue-pale: #D0E4F5;
-      --white: #FFFFFF;
-      --text: #1E2D3D;
-      --text-sub: #4A6078;
-      --border: #B8D4EE;
-      --required: #C0392B;
-      --success: #1A7A4A;
-      --success-bg: #EAF7F0;
-      --warn: #7A5000;
-      --warn-bg: #FFF8E6;
+      --navy: #0F294A;
+      --indigo: #1D4ED8;
+      --indigo-dark: #1E40AF;
+      --indigo-soft: #EFF6FF;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --input-border: #CBD5E1;
+      --required: #DC2626;
+      --success: #047857;
+      --success-bg: #ECFDF5;
+      --warn: #92400E;
+      --warn-bg: #FFFBEB;
       --font-ml: 'Noto Sans Malayalam', sans-serif;
       --font-en: 'Inter', sans-serif;
     }
     html { scroll-behavior: smooth; }
-    body { font-family: var(--font-ml); background: var(--blue-light); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+    body {
+      font-family: var(--font-ml);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
     body.lang-en { font-family: var(--font-en); }
-    .site-header { background: var(--blue); border-bottom: 3px solid var(--blue-mid); padding: 0 16px; }
-    .header-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 14px; padding: 12px 0; }
-    .logo-box { width: 52px; height: 52px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+
+    /* Header */
+    .site-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-group { display: flex; align-items: center; gap: 14px; }
+    .logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 4px;
+      overflow: hidden;
+    }
     .logo-box img { width: 100%; height: 100%; object-fit: contain; }
-    .header-text { flex: 1; }
-    .header-title { color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.3; }
-    .header-sub { color: rgba(255,255,255,0.72); font-size: 12px; margin-top: 2px; font-family: var(--font-en); }
-    .stage-bar { background: var(--blue-mid); padding: 0 16px; border-bottom: 2px solid var(--blue-pale); }
-    .stage-bar-inner { max-width: 720px; margin: 0 auto; display: flex; }
-    .stage-step { flex: 1; padding: 9px 4px 8px; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.5); text-align: center; letter-spacing: 0.05em; text-transform: uppercase; border-bottom: 3px solid transparent; transition: color 0.2s, border-color 0.2s; cursor: default; font-family: var(--font-en); }
-    .stage-step.active { color: #fff; border-bottom-color: #fff; }
-    .stage-step.done { color: rgba(255,255,255,0.75); }
-    .main-wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 52px; }
-    .panel { background: var(--white); border: 1px solid var(--border); margin-bottom: 16px; }
-    .panel-head { background: var(--blue-light); border-bottom: 1px solid var(--border); padding: 11px 16px; display: flex; align-items: center; gap: 10px; }
-    .panel-icon { width: 28px; height: 28px; background: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .panel-icon svg { width: 15px; height: 15px; fill: #fff; }
-    .panel-title { font-size: 13.5px; font-weight: 700; color: var(--blue); }
-    .panel-body { padding: 16px 18px; }
+    .header-title { color: #fff; font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+    .header-sub {
+      color: #93C5FD;
+      font-size: 11.5px;
+      margin-top: 2px;
+      font-family: var(--font-en);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Header Language Pill Toggle */
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.1);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .lang-btn {
+      padding: 5px 14px;
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.78);
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active { background: #fff; color: var(--navy); }
+    .lang-btn:first-child { font-family: var(--font-ml); }
+    .lang-btn:last-child { font-family: var(--font-en); }
+
+    /* Progress Bar */
+    .stage-bar {
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      padding: 0 16px;
+    }
+    .stage-bar-inner { max-width: 780px; margin: 0 auto; display: flex; }
+    .stage-step {
+      flex: 1;
+      padding: 12px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+      cursor: default;
+      font-family: var(--font-en);
+    }
+    .stage-step.active { color: var(--indigo); border-bottom-color: var(--indigo); }
+    .stage-step.done { color: var(--success); }
+
+    /* Main Wrapper */
+    .main-wrap { max-width: 780px; margin: 0 auto; padding: 26px 16px 60px; }
+
+    /* Modern Card Panels */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+    .panel-head {
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .panel-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .panel-icon svg { width: 17px; height: 17px; fill: currentColor; }
+    .panel-title { font-size: 14.5px; font-weight: 700; color: var(--navy); }
+    .panel-body { padding: 20px; }
+
     #stage-intro { display: none; }
     #stage-form { display: block; }
     #stage-done { display: none; }
-    .intro-lead { font-size: 20px; font-weight: 700; color: var(--blue); margin-bottom: 6px; line-height: 1.35; }
-    .intro-sub { color: var(--text-sub); font-size: 14px; margin-bottom: 18px; line-height: 1.65; }
-    .info-block { border-left: 3px solid var(--blue); padding: 11px 13px; background: var(--blue-light); margin-bottom: 12px; }
-    .info-block-title { font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--font-en); }
-    .info-list { list-style: none; padding: 0; }
-    .info-list li { font-size: 13.5px; color: var(--text); padding: 4px 0 4px 14px; position: relative; line-height: 1.55; }
-    .info-list li::before { content: "›"; position: absolute; left: 0; color: var(--blue-mid); font-weight: 700; }
-    .already-notice { border: 1px solid var(--border); background: var(--warn-bg); border-left: 3px solid #B07A00; padding: 11px 14px; font-size: 13px; color: var(--warn); margin-bottom: 14px; line-height: 1.6; }
-    .ready-check { border: 1px solid var(--border); background: var(--white); margin-bottom: 14px; }
-    .ready-check-title { font-size: 12px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; padding: 9px 14px; background: var(--blue-light); border-bottom: 1px solid var(--border); font-family: var(--font-en); }
-    .ready-check ul { list-style: none; padding: 10px 14px; }
-    .ready-check li { font-size: 13px; color: var(--text-sub); padding: 4px 0 4px 18px; position: relative; }
-    .ready-check li::before { content: "□"; position: absolute; left: 0; color: var(--blue-mid); font-size: 12px; }
-    .steps-row { display: flex; border: 1px solid var(--border); margin-bottom: 12px; }
-    .step-item { flex: 1; padding: 12px 8px; text-align: center; border-right: 1px solid var(--border); background: var(--white); }
-    .step-item:last-child { border-right: none; }
-    .step-num { display: block; width: 24px; height: 24px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; line-height: 24px; text-align: center; margin: 0 auto 6px; font-family: var(--font-en); }
-    .step-label { font-size: 12px; color: var(--text-sub); line-height: 1.35; }
-    .lang-select-area { border: 1px solid var(--border); padding: 12px 16px; margin-bottom: 16px; background: var(--white); }
-    .lang-select-label { font-size: 11px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 9px; font-family: var(--font-en); }
-    .lang-buttons { display: flex; }
-    .lang-btn { flex: 1; padding: 9px; border: 1px solid var(--border); background: var(--white); cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-sub); text-align: center; transition: background 0.15s, color 0.15s; margin-right: -1px; }
-    .lang-btn:last-child { margin-right: 0; }
-    .lang-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); position: relative; z-index: 1; }
-    .lang-btn:first-child { font-family: var(--font-ml); }
-    .lang-btn:last-child { font-family: var(--font-en); }
-    .btn-primary { display: block; width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; letter-spacing: 0.02em; transition: background 0.15s; font-family: var(--font-ml); }
+
+    /* Top Guideline & Notice Bar */
+    .top-info-bar {
+      background: var(--indigo-soft);
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--indigo);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-info-text { font-size: 13px; color: var(--navy); line-height: 1.5; }
+    .btn-guideline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      background: #fff;
+      color: var(--indigo);
+      border: 1px solid #93C5FD;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .btn-guideline-link:hover { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+
+    /* Buttons */
+    .btn-primary {
+      display: block;
+      width: 100%;
+      padding: 15px 24px;
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      letter-spacing: 0.01em;
+      transition: background 0.15s ease, transform 0.1s ease;
+      font-family: var(--font-ml);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
+    }
     body.lang-en .btn-primary { font-family: var(--font-en); }
-    .btn-primary:hover { background: var(--blue-mid); }
-    .btn-primary:active { background: #144e80; }
-    .btn-primary.loading, .btn-primary:disabled { background: var(--blue-mid); pointer-events: none; opacity: 0.65; }
-    .btn-secondary { padding: 9px 14px; border: 1px solid var(--blue); background: var(--white); color: var(--blue); font-weight: 600; cursor: pointer; font-size: 13px; font-family: var(--font-ml); transition: background 0.15s; }
+    .btn-primary:hover { background: var(--indigo-dark); }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-primary.loading, .btn-primary:disabled { background: var(--indigo); pointer-events: none; opacity: 0.65; }
+
+    .btn-secondary {
+      padding: 9px 15px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--navy);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: var(--font-ml);
+      transition: all 0.15s ease;
+    }
     body.lang-en .btn-secondary { font-family: var(--font-en); }
-    .btn-secondary:hover { background: var(--blue-light); }
+    .btn-secondary:hover { background: #F1F5F9; border-color: var(--indigo); color: var(--indigo); }
     .btn-secondary:disabled { opacity: 0.55; pointer-events: none; }
-    .field-group { margin-bottom: 15px; }
-    .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-    .field-label .req { color: var(--required); margin-left: 2px; }
-    .field-label .opt { font-size: 11px; color: var(--text-sub); font-weight: 400; margin-left: 4px; }
-    .field-hint { font-size: 12px; color: var(--text-sub); margin-bottom: 5px; line-height: 1.4; }
-    .field-input, .field-select { display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--border); background: var(--white); font-size: 14px; color: var(--text); font-family: var(--font-ml); outline: none; transition: border-color 0.15s; -webkit-appearance: none; border-radius: 0; }
+
+    /* Form Fields */
+    .field-group { margin-bottom: 18px; }
+    .field-group:last-child { margin-bottom: 0; }
+    .field-label { display: block; font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+    .field-label .req { color: var(--required); margin-left: 3px; }
+    .field-label .opt { font-size: 11.5px; color: var(--muted); font-weight: 400; margin-left: 5px; }
+    .field-hint { font-size: 12px; color: var(--muted); margin-bottom: 6px; line-height: 1.45; }
+    .field-input, .field-select {
+      display: block;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--input-border);
+      border-radius: 9px;
+      background: var(--card);
+      font-size: 14px;
+      color: var(--text);
+      font-family: var(--font-ml);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      -webkit-appearance: none;
+    }
     body.lang-en .field-input, body.lang-en .field-select { font-family: var(--font-en); }
-    .field-input:focus, .field-select:focus { border-color: var(--blue); }
-    .field-input.error, .field-select.error { border-color: var(--required); background: #FFF8F8; }
-    .field-error { font-size: 12px; color: var(--required); margin-top: 4px; display: none; font-family: var(--font-en); }
+    .field-input:focus, .field-select:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .field-input.error, .field-select.error { border-color: var(--required); background: #FEF2F2; }
+    .field-error { font-size: 12px; color: var(--required); margin-top: 5px; display: none; font-weight: 500; }
     .field-error.visible { display: block; }
-    .field-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231A5F9C' d='M6 8L0 0h12z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 460px) { .two-col { grid-template-columns: 1fr; } }
-    .region-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .field-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231D4ED8' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 500px) { .two-col { grid-template-columns: 1fr; gap: 0; } }
+
+    /* Region Cards */
+    .region-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 520px) { .region-grid { grid-template-columns: repeat(2, 1fr); } }
     .region-opt { position: relative; }
     .region-opt input[type="radio"] { position: absolute; opacity: 0; width: 0; }
-    .region-opt label { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 8px; cursor: pointer; border: 1px solid var(--border); margin: -1px 0 0 -1px; background: var(--white); font-size: 13px; color: var(--text-sub); font-weight: 600; transition: background 0.15s, color 0.15s; text-align: center; line-height: 1.3; }
-    .region-opt label .region-code { font-size: 20px; font-weight: 700; color: var(--blue-mid); display: block; margin-bottom: 3px; font-family: var(--font-en); }
-    .region-opt input:checked + label { background: var(--blue); color: #fff; border-color: var(--blue); z-index: 1; position: relative; }
-    .region-opt input:checked + label .region-code { color: rgba(255,255,255,0.82); }
-    .vuln-item { display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--blue-pale); }
-    .vuln-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .vuln-item input[type="checkbox"] { width: 17px; height: 17px; flex-shrink: 0; margin-top: 3px; accent-color: var(--blue); cursor: pointer; }
+    .region-opt label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 8px;
+      cursor: pointer;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      transition: all 0.15s ease;
+      text-align: center;
+      line-height: 1.3;
+    }
+    .region-opt label:hover { border-color: #93C5FD; background: #fff; }
+    .region-opt label .region-code {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--indigo);
+      display: block;
+      margin-bottom: 3px;
+      font-family: var(--font-en);
+    }
+    .region-opt input:checked + label {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.2);
+    }
+    .region-opt input:checked + label .region-code { color: #DBEAFE; }
+
+    /* Vulnerability Checkboxes */
+    .vuln-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      transition: border-color 0.15s;
+    }
+    .vuln-item:hover { border-color: #CBD5E1; }
+    .vuln-item:last-child { margin-bottom: 0; }
+    .vuln-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      accent-color: var(--indigo);
+      cursor: pointer;
+    }
     .vuln-label { font-size: 13.5px; color: var(--text); cursor: pointer; line-height: 1.55; }
-    .map-wrapper { margin-bottom: 15px; }
-    .map-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
-    .map-label-text { font-size: 13px; font-weight: 600; color: var(--text); }
-    .map-label-text .opt { font-size: 11px; color: var(--text-sub); font-weight: 400; margin-left: 4px; }
-    .map-hint { font-size: 12px; color: var(--text-sub); margin-bottom: 8px; line-height: 1.4; }
-    #leaflet-map { width: 100%; height: 240px; border: 1px solid var(--border); background: var(--blue-light); z-index: 0; }
-    .map-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-    .coords-display { margin-top: 8px; font-size: 12px; color: var(--text-sub); font-family: var(--font-en); padding: 6px 10px; background: var(--blue-light); border: 1px solid var(--blue-pale); display: none; }
+
+    /* Map */
+    .map-wrapper { margin-bottom: 18px; }
+    .map-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
+    .map-label-text { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .map-label-text .opt { font-size: 11.5px; color: var(--muted); font-weight: 400; margin-left: 5px; }
+    .map-hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.45; }
+    #leaflet-map {
+      width: 100%;
+      height: 250px;
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      background: var(--indigo-soft);
+      z-index: 0;
+    }
+    .map-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .coords-display {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--indigo);
+      font-weight: 600;
+      font-family: var(--font-en);
+      padding: 8px 12px;
+      background: var(--indigo-soft);
+      border: 1px solid #BFDBFE;
+      border-radius: 8px;
+      display: none;
+    }
     .coords-display.visible { display: block; }
-    .form-notice { border: 1px solid var(--border); border-left: 3px solid var(--blue); background: var(--blue-light); padding: 10px 14px; font-size: 13px; color: var(--text-sub); margin-bottom: 14px; line-height: 1.55; }
-    .submit-error { background: #FDE8E8; border: 1px solid #C0392B; color: #7B1212; padding: 11px 14px; font-size: 13px; margin-bottom: 12px; display: none; font-family: var(--font-en); line-height: 1.5; }
+
+    .submit-error {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      border-left: 4px solid var(--required);
+      border-radius: 10px;
+      color: #991B1B;
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
+      line-height: 1.5;
+    }
     .submit-error.visible { display: block; }
 
-    /* ── Verification Box Styles ── */
-    .verify-tabs { display: flex; border: 1px solid var(--border); margin-bottom: 14px; }
+    /* Verification Panel */
+    .verify-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 500px) { .verify-tabs { grid-template-columns: 1fr; } }
     .verify-tab-btn {
-      flex: 1; padding: 10px 8px; border: none; border-right: 1px solid var(--border);
-      background: var(--white); color: var(--text-sub); font-size: 13px; font-weight: 600;
-      cursor: pointer; text-align: center; transition: background 0.15s, color 0.15s;
+      padding: 11px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
       font-family: var(--font-ml);
     }
     body.lang-en .verify-tab-btn { font-family: var(--font-en); }
-    .verify-tab-btn:last-child { border-right: none; }
-    .verify-tab-btn.active { background: var(--blue); color: #fff; }
-    .verify-box { background: var(--blue-light); border: 1px solid var(--border); padding: 14px; }
+    .verify-tab-btn.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.18);
+    }
+    .verify-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+    }
     .verify-code-pill {
-      display: inline-block; font-family: var(--font-en); font-size: 18px; font-weight: 700;
-      letter-spacing: 0.08em; background: var(--white); color: var(--blue);
-      border: 1px dashed var(--blue); padding: 6px 14px; margin: 8px 0;
+      display: inline-block;
+      font-family: var(--font-en);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: #fff;
+      color: var(--indigo);
+      border: 1.5px dashed var(--indigo);
+      border-radius: 8px;
+      padding: 7px 16px;
+      margin: 8px 0;
     }
     .btn-wa {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 16px; background: #1E8E5A; color: #fff; text-decoration: none;
-      font-size: 13.5px; font-weight: 700; border: none; cursor: pointer; margin-right: 8px; margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #059669;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-right: 8px;
+      margin-top: 6px;
+      transition: background 0.15s;
     }
-    .btn-wa:hover { background: #177348; }
-    .otp-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .btn-wa:hover { background: #047857; }
+    .otp-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
     .otp-input {
-      width: 150px; padding: 9px 12px; border: 1px solid var(--border); background: var(--white);
-      font-family: var(--font-en); font-size: 16px; font-weight: 700; letter-spacing: 0.18em; text-align: center;
+      width: 160px;
+      padding: 10px 12px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      background: #fff;
+      font-family: var(--font-en);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-align: center;
+      outline: none;
     }
-    .verify-status-msg { font-size: 12.5px; margin-top: 8px; color: var(--text-sub); line-height: 1.5; }
+    .otp-input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+    .verify-status-msg { font-size: 12.5px; margin-top: 10px; color: var(--muted); line-height: 1.5; }
     .verify-status-msg.err { color: var(--required); font-weight: 600; }
     .verified-banner {
-      background: var(--success-bg); border: 1px solid var(--success); border-left: 4px solid var(--success);
-      color: var(--success); padding: 12px 14px; font-size: 13.5px; font-weight: 600;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--success-bg);
+      border: 1px solid #A7F3D0;
+      border-left: 4px solid var(--success);
+      border-radius: 10px;
+      color: var(--success);
+      padding: 13px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .btn-link-reset {
-      background: none; border: none; color: var(--blue); text-decoration: underline;
-      font-size: 12px; cursor: pointer; font-weight: 600;
+      background: none;
+      border: none;
+      color: var(--indigo);
+      text-decoration: underline;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-weight: 700;
     }
 
-    .success-hero { text-align: center; padding: 28px 18px 22px; background: var(--white); border: 1px solid var(--border); border-bottom: 3px solid var(--success); margin-bottom: 16px; }
-    .success-tick { width: 50px; height: 50px; background: var(--success); margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; }
-    .success-tick svg { width: 26px; height: 26px; fill: #fff; }
-    .success-title { font-size: 19px; font-weight: 700; color: var(--success); margin-bottom: 5px; }
-    .success-sub { font-size: 14px; color: var(--text-sub); line-height: 1.6; }
-    .reg-number-block { text-align: center; padding: 26px 18px; background: var(--blue); margin-bottom: 16px; }
-    .reg-number-label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.65); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; font-family: var(--font-en); }
-    .reg-number-value { font-size: 40px; font-weight: 700; color: #fff; letter-spacing: 0.06em; font-family: var(--font-en); line-height: 1; }
-    .reg-number-copy { margin-top: 14px; display: inline-block; padding: 8px 22px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; letter-spacing: 0.05em; font-family: var(--font-en); transition: background 0.15s; }
-    .reg-number-copy:hover { background: rgba(255,255,255,0.24); }
-    .reg-number-copy.copied { background: rgba(255,255,255,0.3); }
-    .notice-list { background: var(--white); border: 1px solid var(--border); border-left: 3px solid var(--blue); padding: 13px 16px; margin-bottom: 16px; }
-    .notice-list h3 { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; font-family: var(--font-en); }
+    /* Stage 3: Success */
+    .success-hero {
+      text-align: center;
+      padding: 30px 20px 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-bottom: 4px solid var(--success);
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .success-tick {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--success);
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .success-tick svg { width: 28px; height: 28px; fill: #fff; }
+    .success-title { font-size: 20px; font-weight: 700; color: var(--success); margin-bottom: 6px; }
+    .success-sub { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    .reg-number-block {
+      text-align: center;
+      padding: 28px 20px;
+      background: var(--navy);
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 16px rgba(15, 41, 74, 0.16);
+    }
+    .reg-number-label { font-size: 11px; font-weight: 700; color: #93C5FD; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; font-family: var(--font-en); }
+    .reg-number-value { font-size: 38px; font-weight: 700; color: #fff; letter-spacing: 0.06em; font-family: var(--font-en); line-height: 1.1; }
+    .reg-number-copy {
+      margin-top: 16px;
+      display: inline-block;
+      padding: 8px 22px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      font-family: var(--font-en);
+      transition: background 0.15s;
+    }
+    .reg-number-copy:hover { background: rgba(255,255,255,0.22); }
+    .reg-number-copy.copied { background: var(--success); border-color: var(--success); }
+
+    .pdf-action-area {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .pdf-action-title { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 12px; font-family: var(--font-en); }
+    .btn-pdf {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px;
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s;
+      font-family: var(--font-ml);
+      margin-bottom: 8px;
+    }
+    body.lang-en .btn-pdf { font-family: var(--font-en); }
+    .btn-pdf:hover { background: var(--indigo-dark); }
+    .btn-pdf.loading { pointer-events: none; opacity: 0.75; }
+    .btn-pdf svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+    .pdf-hint { font-size: 11.5px; color: var(--muted); text-align: center; font-family: var(--font-en); }
+
+    .notice-list {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--indigo);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .notice-list h3 { font-size: 12px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; font-family: var(--font-en); }
     .notice-list ul { list-style: none; padding: 0; }
-    .notice-list li { font-size: 13.5px; padding: 5px 0 5px 18px; position: relative; color: var(--text); border-bottom: 1px solid var(--blue-pale); line-height: 1.55; }
+    .notice-list li { font-size: 13.5px; padding: 6px 0 6px 20px; position: relative; color: var(--text); border-bottom: 1px solid var(--line); line-height: 1.55; }
     .notice-list li:last-child { border-bottom: none; }
     .notice-list li::before { content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 700; }
-    .what-next { background: var(--white); border: 1px solid var(--border); margin-bottom: 16px; }
-    .what-next-head { background: var(--blue-light); border-bottom: 1px solid var(--border); padding: 10px 16px; font-size: 12px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--font-en); }
-    .what-next-body { padding: 14px 16px; }
-    .what-next-item { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--blue-pale); align-items: flex-start; }
-    .what-next-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .wn-icon { width: 28px; height: 28px; background: var(--blue-light); border: 1px solid var(--blue-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
-    .wn-icon svg { width: 14px; height: 14px; fill: var(--blue); }
-    .wn-text { font-size: 13.5px; color: var(--text); line-height: 1.55; }
-    .wn-text strong { color: var(--blue); font-weight: 600; }
-    .footer-note { text-align: center; font-size: 11.5px; color: var(--text-sub); margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border); font-family: var(--font-en); }
-    .leaflet-control-attribution { font-size: 10px !important; }
-    .pdf-action-area { background: var(--white); border: 1px solid var(--border); padding: 16px 18px; margin-bottom: 16px; }
-    .pdf-action-title { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 12px; font-family: var(--font-en); }
-    .btn-pdf { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 13px; background: var(--blue); color: #fff; border: none; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .15s; font-family: var(--font-ml); margin-bottom: 8px; }
-    body.lang-en .btn-pdf { font-family: var(--font-en); }
-    .btn-pdf:hover { background: var(--blue-mid); }
-    .btn-pdf.loading { background: var(--blue-mid); pointer-events: none; opacity: 0.82; }
-    .btn-pdf svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
-    .pdf-hint { font-size: 11.5px; color: var(--text-sub); text-align: center; font-family: var(--font-en); }
 
+    .what-next {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .what-next-head { background: #F8FAFC; border-bottom: 1px solid var(--line); padding: 12px 20px; font-size: 12px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--font-en); }
+    .what-next-body { padding: 16px 20px; }
+    .what-next-item { display: flex; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+    .what-next-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .wn-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--indigo-soft); color: var(--indigo); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .wn-icon svg { width: 15px; height: 15px; fill: currentColor; }
+    .wn-text { font-size: 13.5px; color: var(--text); line-height: 1.55; }
+    .wn-text strong { color: var(--indigo); font-weight: 700; }
+
+    .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--font-en); }
+    .leaflet-control-attribution { font-size: 10px !important; }
+
+    /* Print Document (A4 Official PDF) */
     #print-doc {
       display: none;
       background: #fff;
@@ -256,8 +665,6 @@
     #print-doc .pd-notice li { font-size: 8.5pt; margin: 2pt 0; line-height: 1.4; }
     #print-doc .pd-notice li strong { font-family: 'Inter', sans-serif; }
     #print-doc .pd-notice li .ml-line { display: block; font-size: 8pt; color: #333; }
-    #print-doc .pd-vuln-row { display: flex; flex-wrap: wrap; gap: 4pt; margin: 4pt 0; }
-    #print-doc .pd-vuln-tag { border: 0.5pt solid #888; padding: 1.5pt 6pt; font-size: 8pt; color: #333; }
     #print-doc .pd-notice-right { display: flex; flex-direction: column; align-items: center; gap: 6pt; flex-shrink: 0; width: 70pt; }
     #print-doc .pd-notice-seal { width: 60pt; height: 60pt; object-fit: contain; }
     #print-doc .pd-footer { border-top: 1pt solid #ccc; margin-top: 6pt; padding-top: 4pt; text-align: center; font-family: 'Inter', sans-serif; font-size: 7.5pt; color: #555; }
@@ -267,94 +674,42 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <div class="logo-box">
-      <img src="/images/ELWOIC.png" alt="ELWOIC Logo" onerror="this.style.display='none'" />
+    <div class="brand-group">
+      <div class="logo-box">
+        <img src="/images/ELWOIC.png" alt="ELWOIC Logo" onerror="this.style.display='none'" />
+      </div>
+      <div>
+        <div class="header-title" data-ml="ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം" data-en="Elamkulam Local Weather Observation and Information Centre">ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം</div>
+        <div class="header-sub">ELWOIC · Registration Portal · Elamkulam</div>
+      </div>
     </div>
-    <div class="header-text">
-      <div class="header-title" data-ml="ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം" data-en="Elamkulam Local Weather Observation and Information Centre">ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം</div>
-      <div class="header-sub">ELWOIC · Registration Portal</div>
+
+    <div class="lang-toggle" role="group" aria-label="Language toggle">
+      <button type="button" class="lang-btn active" data-lang="ml" onclick="setLang('ml')">മലയാളം</button>
+      <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
     </div>
   </div>
 </header>
 
 <div class="stage-bar">
   <div class="stage-bar-inner">
-    <div class="stage-step" id="bar-1">1 · INTRO</div>
+    <div class="stage-step done" id="bar-1" onclick="window.location.href='intro.html'" style="cursor:pointer;">1 · INTRO</div>
     <div class="stage-step active" id="bar-2">2 · FORM</div>
     <div class="stage-step" id="bar-3">3 · DONE</div>
   </div>
 </div>
 
-<div class="main-wrap">
-
-  <!-- ── STAGE 1: INTRO ── -->
-  <div id="stage-intro">
-    <div class="lang-select-area">
-      <div class="lang-select-label">LANGUAGE / ഭാഷ</div>
-      <div class="lang-buttons">
-        <button type="button" class="lang-btn active" data-lang="ml" onclick="setLang('ml')">മലയാളം</button>
-        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="panel-head">
-        <div class="panel-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
-        <div class="panel-title" data-ml="ELWOIC രജിസ്ട്രേഷൻ എന്തിനാണ്?" data-en="What is ELWOIC Registration?">ELWOIC രജിസ്ട്രേഷൻ എന്തിനാണ്?</div>
-      </div>
-      <div class="panel-body">
-        <p class="intro-lead" data-ml="ഒരു നമ്പർ. എപ്പോഴും നിങ്ങളുടേത്." data-en="One number. Always yours.">ഒരു നമ്പർ. എപ്പോഴും നിങ്ങളുടേത്.</p>
-        <p class="intro-sub" data-ml="ELWOIC-ൽ രജിസ്റ്റർ ചെയ്യുമ്പോൾ നിങ്ങൾക്ക് ഒരു സ്ഥിര രജിസ്ട്രേഷൻ നമ്പർ കിട്ടും. ഇനി ELWOIC-നെ സമീപിക്കുന്ന ഏതൊരു അവസരത്തിലും ഈ നമ്പർ ഉപയോഗിച്ചാൽ ELWOIC നിങ്ങളെ വേഗം തിരിച്ചറിയും." data-en="When you register with ELWOIC, you receive a permanent registration number. Use this number whenever you contact ELWOIC — we can find your details instantly.">ELWOIC-ൽ രജിസ്റ്റർ ചെയ്യുമ്പോൾ നിങ്ങൾക്ക് ഒരു സ്ഥിര രജിസ്ട്രേഷൻ നമ്പർ കിട്ടും. ഇനി ELWOIC-നെ സമീപിക്കുന്ന ഏതൊരു അവസരത്തിലും ഈ നമ്പർ ഉപയോഗിച്ചാൽ ELWOIC നിങ്ങളെ വേഗം തിരിച്ചറിയും.</p>
-        <div class="info-block">
-          <div class="info-block-title" data-ml="രജിസ്ട്രേഷൻ ഉണ്ടെങ്കിൽ..." data-en="Registration helps ELWOIC...">രജിസ്ട്രേഷൻ ഉണ്ടെങ്കിൽ...</div>
-          <ul class="info-list">
-            <li data-ml="നിങ്ങളെയും നിങ്ങളുടെ വീടിനെയും/സ്ഥാപനത്തെയും വേഗം തിരിച്ചറിയാം" data-en="We can quickly identify you, your home, or your business">നിങ്ങളെയും നിങ്ങളുടെ വീടിനെയും/സ്ഥാപനത്തെയും വേഗം തിരിച്ചറിയാം</li>
-            <li data-ml="ELWOIC സേവനങ്ങൾ ഉടനടി ലഭ്യമാകും" data-en="ELWOIC services reach you faster">ELWOIC സേവനങ്ങൾ ഉടനടി ലഭ്യമാകും</li>
-            <li data-ml="നിങ്ങളുമായി ബന്ധപ്പെടൽ എളുപ്പമാകും" data-en="Communication with you becomes easier">നിങ്ങളുമായി ബന്ധപ്പെടൽ എളുപ്പമാകും</li>
-            <li data-ml="ഭാവിയിലെ ELWOIC പ്രോഗ്രാമുകളിൽ പങ്കെടുക്കാം" data-en="You can take part in future ELWOIC programmes">ഭാവിയിലെ ELWOIC പ്രോഗ്രാമുകളിൽ പങ്കെടുക്കാം</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="already-notice" data-ml="⚠ ഇതിനു മുൻപ് രജിസ്റ്റർ ചെയ്തിട്ടുണ്ടോ? ഒരേ WhatsApp നമ്പർ ഉപയോഗിച്ച് വീണ്ടും രജിസ്റ്റർ ചെയ്യരുത്. നിങ്ങളുടെ നമ്പർ കണ്ടെത്താൻ ELWOIC-നെ WhatsApp-ൽ ബന്ധപ്പെടൂ." data-en="⚠ Already registered? Do not register again with the same WhatsApp number. Contact ELWOIC on WhatsApp to retrieve your existing number.">⚠ ഇതിനു മുൻപ് രജിസ്റ്റർ ചെയ്തിട്ടുണ്ടോ? ഒരേ WhatsApp നമ്പർ ഉപയോഗിച്ച് വീണ്ടും രജിസ്റ്റർ ചെയ്യരുത്. നിങ്ങളുടെ നമ്പർ കണ്ടെത്താൻ ELWOIC-നെ WhatsApp-ൽ ബന്ധപ്പെടൂ.</div>
-    <div class="panel">
-      <div class="panel-head">
-        <div class="panel-icon"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
-        <div class="panel-title" data-ml="എങ്ങനെ ചെയ്യണം?" data-en="How does it work?">എങ്ങനെ ചെയ്യണം?</div>
-      </div>
-      <div class="panel-body">
-        <div class="steps-row">
-          <div class="step-item"><span class="step-num">1</span><span class="step-label" data-ml="ഫോം പൂരിപ്പിക്കുക" data-en="Fill the form">ഫോം പൂരിപ്പിക്കുക</span></div>
-          <div class="step-item"><span class="step-num">2</span><span class="step-label" data-ml="സ്ഥിരീകരിക്കുക" data-en="Verify identity">സ്ഥിരീകരിക്കുക</span></div>
-          <div class="step-item"><span class="step-num">3</span><span class="step-label" data-ml="Submit ചെയ്യുക" data-en="Submit it">Submit ചെയ്യുക</span></div>
-          <div class="step-item"><span class="step-num">4</span><span class="step-label" data-ml="നിങ്ങൾക്ക് നമ്പർ കിട്ടുന്നു" data-en="You get your number">നിങ്ങൾക്ക് നമ്പർ കിട്ടുന്നു</span></div>
-        </div>
-        <p style="font-size:13px;color:var(--text-sub);line-height:1.6;" data-ml="ഇത് ഒരു തവണ മാത്രം ചെയ്‌താൽ മതി. കിട്ടുന്ന നമ്പർ സ്ഥിരമാണ് — ഒരിക്കലും മാറില്ല." data-en="This is a one-time process. The number you receive is permanent — it will never change.">ഇത് ഒരു തവണ മാത്രം ചെയ്‌താൽ മതി. കിട്ടുന്ന നമ്പർ സ്ഥിരമാണ് — ഒരിക്കലും മാറില്ല.</p>
-      </div>
-    </div>
-    <div class="ready-check">
-      <div class="ready-check-title" data-ml="ഫോം തുടങ്ങുന്നതിന് മുൻപ് ഇവ കയ്യിൽ ഉണ്ടോ?" data-en="Have these ready before you start">ഫോം തുടങ്ങുന്നതിന് മുൻപ് ഇവ കയ്യിൽ ഉണ്ടോ?</div>
-      <ul>
-        <li data-ml="വീടിന്റെ / കടയുടെ / സ്ഥാപനത്തിന്റെ പേര്" data-en="Name of your house / shop / property">വീടിന്റെ / കടയുടെ / സ്ഥാപനത്തിന്റെ പേര്</li>
-        <li data-ml="വാർഡ് നമ്പർ, വാർഡ് പേര്" data-en="Your ward number and ward name">വാർഡ് നമ്പർ, വാർഡ് പേര്</li>
-        <li data-ml="ഏലംകുളത്തിൽ നിങ്ങളുടെ വീട് ഏത് ഭാഗത്താണ്(വടക്ക്/കിഴക്ക്/തെക്ക്/പടിഞ്ഞാറ്)?" data-en="Which direction of Elamkulam is your property?">ഏലംകുളത്തിൽ നിങ്ങളുടെ വീട് ഏത് ദിശയിലാണ്?</li>
-        <li data-ml="WhatsApp നമ്പർ (സ്ഥിരീകരണത്തിന് ആവശ്യമാണ്)" data-en="Your WhatsApp number (needed for verification)">WhatsApp നമ്പർ (സ്ഥിരീകരണത്തിന് ആവശ്യമാണ്)</li>
-      </ul>
-    </div>
-    <button type="button" class="btn-primary" onclick="goToForm()" data-ml="രജിസ്ട്രേഷൻ ആരംഭിക്കുക →" data-en="Proceed to Registration →">രജിസ്ട്രേഷൻ ആരംഭിക്കുക →</button>
-    <p class="footer-note">ELWOIC · Elamkulam Panchayat · Malappuram, Kerala</p>
-  </div>
+<main class="main-wrap">
 
   <!-- ── STAGE 2: FORM ── -->
   <div id="stage-form">
-    <div class="lang-select-area">
-      <div class="lang-select-label">LANGUAGE / ഭാഷ</div>
-      <div class="lang-buttons">
-        <button type="button" class="lang-btn active" data-lang="ml" onclick="setLang('ml')">മലയാളം</button>
-        <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
-      </div>
+    <div class="top-info-bar">
+      <div class="top-info-text" data-ml="(*) അടയാളപ്പെടുത്തിയ ഫീൽഡുകൾ നിർബന്ധമാണ്. രജിസ്ട്രേഷൻ നിബന്ധനകൾ വായിക്കാൻ വലതുവശത്തെ ലിങ്ക് കാണുക." data-en="Fields marked (*) are required. Review registration guidelines before submitting.">(*) അടയാളപ്പെടുത്തിയ ഫീൽഡുകൾ നിർബന്ധമാണ്. രജിസ്ട്രേഷൻ നിബന്ധനകൾ വായിക്കാൻ വലതുവശത്തെ ലിങ്ക് കാണുക.</div>
+      <a class="btn-guideline-link" href="https://info.elwoic.in/registration/info&guideline" target="_blank" rel="noopener" data-ml="വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും ↗" data-en="Info & Guidelines ↗">വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും ↗</a>
     </div>
-    <div class="form-notice" data-ml="(*) ഉള്ള എല്ലാ ഫീൽഡും നിർബന്ധമായും പൂരിപ്പിക്കണം." data-en="All fields marked (*) are required.">(*) ഉള്ള എല്ലാ ഫീൽഡും നിർബന്ധമായും പൂരിപ്പിക്കണം.</div>
+
     <form id="reg-form" novalidate onsubmit="submitForm(event)">
+      <!-- Personal Details -->
       <div class="panel">
         <div class="panel-head">
           <div class="panel-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
@@ -370,19 +725,22 @@
             <label class="field-label" for="f-whatsapp"><span data-ml="WhatsApp നമ്പർ" data-en="WhatsApp Number">WhatsApp നമ്പർ</span><span class="req">*</span></label>
             <div class="field-hint" data-ml="ELWOIC നിങ്ങളെ ബന്ധപ്പെടാൻ ഈ നമ്പർ ഉപയോഗിക്കും. ഉദാ: 9876543210" data-en="ELWOIC will use this to contact you. e.g. 9876543210">ELWOIC നിങ്ങളെ ബന്ധപ്പെടാൻ ഈ നമ്പർ ഉപയോഗിക്കും. ഉദാ: 9876543210</div>
             <input class="field-input" type="tel" id="f-whatsapp" name="whatsapp" autocomplete="tel" inputmode="numeric" maxlength="15" oninput="onContactInputChanged('whatsapp')" />
-            <div class="field-error" id="err-whatsapp" data-ml="ശരിയായ WhatsApp നമ്പർ നൽകുക." data-en="Please enter a valid WhatsApp number.">ശരിയായ WhatsApp നമ്പർ നൽകുക.</div>
+            <div class="field-error" id="err-whatsapp" data-ml="ശരിയായ 10 അക്ക WhatsApp നമ്പർ നൽകുക." data-en="Please enter a valid 10-digit WhatsApp number.">ശരിയായ 10 അക്ക WhatsApp നമ്പർ നൽകുക.</div>
           </div>
-          <div class="field-group">
-            <label class="field-label" for="f-alt-contact"><span data-ml="മറ്റൊരു ഫോൺ നമ്പർ" data-en="Alternative Contact Number">മറ്റൊരു ഫോൺ നമ്പർ</span><span class="opt" data-ml="(ഐഛ്ഛിക)" data-en="(optional)">(ഐഛ്ഛിക)</span></label>
-            <input class="field-input" type="tel" id="f-alt-contact" name="alt_contact" autocomplete="tel" inputmode="numeric" maxlength="15" />
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="f-email"><span data-ml="ഇ-മെയിൽ" data-en="Email Address">ഇ-മെയിൽ</span><span class="opt" data-ml="(ഐഛ്ഛിക — Email OTP-ക്ക് ആവശ്യമാണ്)" data-en="(optional — needed if verifying via Email OTP)">(ഐഛ്ഛിക — Email OTP-ക്ക് ആവശ്യമാണ്)</span></label>
-            <input class="field-input" type="email" id="f-email" name="email" autocomplete="email" inputmode="email" oninput="onContactInputChanged('email')" />
+          <div class="two-col">
+            <div class="field-group">
+              <label class="field-label" for="f-alt-contact"><span data-ml="മറ്റൊരു ഫോൺ നമ്പർ" data-en="Alternative Contact Number">മറ്റൊരു ഫോൺ നമ്പർ</span><span class="opt" data-ml="(ഐഛ്ഛിക)" data-en="(optional)">(ഐഛ്ഛിക)</span></label>
+              <input class="field-input" type="tel" id="f-alt-contact" name="alt_contact" autocomplete="tel" inputmode="numeric" maxlength="15" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="f-email"><span data-ml="ഇ-മെയിൽ" data-en="Email Address">ഇ-മെയിൽ</span><span class="opt" data-ml="(Email OTP-ക്ക് ആവശ്യമാണ്)" data-en="(needed for Email OTP)">(Email OTP-ക്ക് ആവശ്യമാണ്)</span></label>
+              <input class="field-input" type="email" id="f-email" name="email" autocomplete="email" inputmode="email" oninput="onContactInputChanged('email')" />
+            </div>
           </div>
         </div>
       </div>
 
+      <!-- Property Details -->
       <div class="panel">
         <div class="panel-head">
           <div class="panel-icon"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
@@ -425,18 +783,35 @@
               <div class="field-error" id="err-pin" data-ml="ശരിയായ 6 അക്ക PIN കോഡ് നൽകുക." data-en="Please enter a valid 6-digit PIN code.">ശരിയായ 6 അക്ക PIN കോഡ് നൽകുക.</div>
             </div>
           </div>
-          <div class="field-group">
-            <label class="field-label" for="f-building-type"><span data-ml="കെട്ടിടത്തിന്റെ തരം" data-en="Building Type">കെട്ടിടത്തിന്റെ തരം</span><span class="req">*</span></label>
-            <select class="field-select" id="f-building-type" name="building_type">
-              <option value="" data-ml="-- കെട്ടിടം തിരഞ്ഞെടുക്കുക --" data-en="-- Select Building Type --">-- കെട്ടിടം തിരഞ്ഞെടുക്കുക --</option>
-              <option value="Concrete" data-ml="കോൺക്രീറ്റ്" data-en="Concrete">കോൺക്രീറ്റ്</option>
-              <option value="Tiled" data-ml="ഓട് മേഞ്ഞത്" data-en="Tiled Roof">ഓട് മേഞ്ഞത്</option>
-              <option value="Sheet" data-ml="ഷീറ്റ് മേഞ്ഞത്" data-en="Sheet Roof">ഷീറ്റ് മേഞ്ഞത്</option>
-              <option value="Mud" data-ml="മൺവീട്" data-en="Mud House">മൺവീട്</option>
-              <option value="Mixed" data-ml="മിശ്രിതം" data-en="Mixed">മിശ്രിതം</option>
-              <option value="Other" data-ml="മറ്റുള്ളവ" data-en="Other">മറ്റുള്ളവ</option>
-            </select>
-            <div class="field-error" id="err-building-type" data-ml="കെട്ടിടത്തിന്റെ തരം തിരഞ്ഞെടുക്കുക." data-en="Please select building type.">കെട്ടിടത്തിന്റെ തരം തിരഞ്ഞെടുക്കുക.</div>
+          <div class="two-col">
+            <div class="field-group">
+              <label class="field-label" for="f-building-type"><span data-ml="കെട്ടിടത്തിന്റെ തരം" data-en="Building Type">കെട്ടിടത്തിന്റെ തരം</span><span class="req">*</span></label>
+              <select class="field-select" id="f-building-type" name="building_type">
+                <option value="" data-ml="-- കെട്ടിടം തിരഞ്ഞെടുക്കുക --" data-en="-- Select Building Type --">-- കെട്ടിടം തിരഞ്ഞെടുക്കുക --</option>
+                <option value="Concrete" data-ml="കോൺക്രീറ്റ്" data-en="Concrete">കോൺക്രീറ്റ്</option>
+                <option value="Tiled" data-ml="ഓട് മേഞ്ഞത്" data-en="Tiled Roof">ഓട് മേഞ്ഞത്</option>
+                <option value="Sheet" data-ml="ഷീറ്റ് മേഞ്ഞത്" data-en="Sheet Roof">ഷീറ്റ് മേഞ്ഞത്</option>
+                <option value="Mud" data-ml="മൺവീട്" data-en="Mud House">മൺവീട്</option>
+                <option value="Mixed" data-ml="മിശ്രിതം" data-en="Mixed">മിശ്രിതം</option>
+                <option value="Other" data-ml="മറ്റുള്ളവ" data-en="Other">മറ്റുള്ളവ</option>
+              </select>
+              <div class="field-error" id="err-building-type" data-ml="കെട്ടിടത്തിന്റെ തരം തിരഞ്ഞെടുക്കുക." data-en="Please select building type.">കെട്ടിടത്തിന്റെ തരം തിരഞ്ഞെടുക്കുക.</div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="f-occupation"><span data-ml="തൊഴിൽ" data-en="Occupation">തൊഴിൽ</span><span class="req">*</span></label>
+              <select class="field-select" id="f-occupation" name="occupation">
+                <option value="" data-ml="-- തൊഴിൽ തിരഞ്ഞെടുക്കുക --" data-en="-- Select Occupation --">-- തൊഴിൽ തിരഞ്ഞെടുക്കുക --</option>
+                <option value="Student" data-ml="വിദ്യാർത്ഥി" data-en="Student">വിദ്യാർത്ഥി</option>
+                <option value="Farmer" data-ml="കർഷകൻ / കർഷക" data-en="Farmer">കർഷകൻ / കർഷക</option>
+                <option value="Teacher" data-ml="അദ്ധ്യാപകൻ / അദ്ധ്യാപിക" data-en="Teacher">അദ്ധ്യാപകൻ / അദ്ധ്യാപിക</option>
+                <option value="Business" data-ml="ബിസിനസ്" data-en="Business">ബിസിനസ്</option>
+                <option value="Government Service" data-ml="സർക്കാർ ജോലി" data-en="Government Service">സർക്കാർ ജോലി</option>
+                <option value="Private Service" data-ml="സ്വകാര്യ ജോലി" data-en="Private Service">സ്വകാര്യ ജോലി</option>
+                <option value="Homemaker" data-ml="വീട്ടുകാര്യം നടത്തുന്ന ആൾ" data-en="Homemaker">വീട്ടുകാര്യം നടത്തുന്ന ആൾ</option>
+                <option value="Other" data-ml="മറ്റുള്ളവ" data-en="Other">മറ്റുള്ളവ</option>
+              </select>
+              <div class="field-error" id="err-occupation" data-ml="തൊഴിൽ തിരഞ്ഞെടുക്കുക." data-en="Please select an occupation.">തൊഴിൽ തിരഞ്ഞെടുക്കുക.</div>
+            </div>
           </div>
           <div class="field-group">
             <label class="field-label" for="f-registrant-type"><span data-ml="രജിസ്ട്രേഷൻ വിഭാഗം" data-en="Registrant Type">രജിസ്ട്രേഷൻ വിഭാഗം</span><span class="req">*</span></label>
@@ -451,31 +826,17 @@
             </select>
             <div class="field-error" id="err-registrant-type" data-ml="രജിസ്ട്രേഷൻ വിഭാഗം തിരഞ്ഞെടുക്കുക." data-en="Please select registrant type.">രജിസ്ട്രേഷൻ വിഭാഗം തിരഞ്ഞെടുക്കുക.</div>
           </div>
-          <div class="field-group">
-            <label class="field-label" for="f-occupation"><span data-ml="തൊഴിൽ" data-en="Occupation">തൊഴിൽ</span><span class="req">*</span></label>
-            <select class="field-select" id="f-occupation" name="occupation">
-              <option value="" data-ml="-- തൊഴിൽ തിരഞ്ഞെടുക്കുക --" data-en="-- Select Occupation --">-- തൊഴിൽ തിരഞ്ഞെടുക്കുക --</option>
-              <option value="Student" data-ml="വിദ്യാർത്ഥി" data-en="Student">വിദ്യാർത്ഥി</option>
-              <option value="Farmer" data-ml="കർഷകൻ / കർഷക" data-en="Farmer">കർഷകൻ / കർഷക</option>
-              <option value="Teacher" data-ml="അദ്ധ്യാപകൻ / അദ്ധ്യാപിക" data-en="Teacher">അദ്ധ്യാപകൻ / അദ്ധ്യാപിക</option>
-              <option value="Business" data-ml="ബിസിനസ്" data-en="Business">ബിസിനസ്</option>
-              <option value="Government Service" data-ml="സർക്കാർ ജോലി" data-en="Government Service">സർക്കാർ ജോലി</option>
-              <option value="Private Service" data-ml="സ്വകാര്യ ജോലി" data-en="Private Service">സ്വകാര്യ ജോലി</option>
-              <option value="Homemaker" data-ml="വീട്ടുകാര്യം നടത്തുന്ന ആൾ" data-en="Homemaker">വീട്ടുകാര്യം നടത്തുന്ന ആൾ</option>
-              <option value="Other" data-ml="മറ്റുള്ളവ" data-en="Other">മറ്റുള്ളവ</option>
-            </select>
-            <div class="field-error" id="err-occupation" data-ml="തൊഴിൽ തിരഞ്ഞെടുക്കുക." data-en="Please select an occupation.">തൊഴിൽ തിരഞ്ഞെടുക്കുക.</div>
-          </div>
         </div>
       </div>
 
+      <!-- Region Selection -->
       <div class="panel">
         <div class="panel-head">
           <div class="panel-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z"/></svg></div>
           <div class="panel-title" data-ml="ഏലംകുളത്തിൽ ഏത് ഭാഗം?" data-en="Which part of Elamkulam?">ഏലംകുളത്തിൽ ഏത് ഭാഗം?</div>
         </div>
         <div class="panel-body">
-          <p style="font-size:13.5px;margin-bottom:14px;line-height:1.6;" data-ml="നിങ്ങളുടെ വീട് / കട / സ്ഥാപനം ഏലംകുളത്തിൽ ഏത് ഭാഗത്താണ്?" data-en="In which direction of Elamkulam is your house / shop / property?">നിങ്ങളുടെ വീട് / കട / സ്ഥാപനം ഏലംകുളത്തിൽ ഏത് ദിശയിലാണ്?</p>
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;line-height:1.6;" data-ml="നിങ്ങളുടെ വീട് / കട / സ്ഥാപനം ഏലംകുളത്തിൽ ഏത് ഭാഗത്താണ്?" data-en="In which direction of Elamkulam is your house / shop / property?">നിങ്ങളുടെ വീട് / കട / സ്ഥാപനം ഏലംകുളത്തിൽ ഏത് ഭാഗത്താണ്?</p>
           <div class="region-grid">
             <div class="region-opt"><input type="radio" name="region" id="r-north" value="N" /><label for="r-north"><span class="region-code">N</span><span data-ml="വടക്ക്" data-en="North">വടക്ക്</span></label></div>
             <div class="region-opt"><input type="radio" name="region" id="r-south" value="S" /><label for="r-south"><span class="region-code">S</span><span data-ml="തെക്ക്" data-en="South">തെക്ക്</span></label></div>
@@ -486,6 +847,7 @@
         </div>
       </div>
 
+      <!-- Location & Vulnerability -->
       <div class="panel">
         <div class="panel-head">
           <div class="panel-icon"><svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm0 3.5l8.5 14.5H3.5L12 5.5zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/></svg></div>
@@ -513,7 +875,7 @@
             <input type="hidden" id="f-lat" name="latitude" />
             <input type="hidden" id="f-lng" name="longitude" />
           </div>
-          <p style="font-size:13px;color:var(--text-sub);margin-bottom:12px;margin-top:4px;line-height:1.6;" data-ml="ഐഛ്ഛികം — ബാധകമായവ തിരഞ്ഞെടുക്കൂ." data-en="Optional — select whichever applies.">ഐഛ്ഛികം — ബാധകമായവ തിരഞ്ഞെടുക്കൂ.</p>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px;margin-top:4px;line-height:1.6;" data-ml="ഐഛ്ഛികം — ബാധകമായവ തിരഞ്ഞെടുക്കൂ." data-en="Optional — select whichever applies.">ഐഛ്ഛികം — ബാധകമായവ തിരഞ്ഞെടുക്കൂ.</p>
           <div class="vuln-item"><input type="checkbox" id="v-river" name="near_riverbank" /><label class="vuln-label" for="v-river" data-ml="എന്റെ വീട് / സ്ഥാപനം പുഴയോരത്ത് / വെള്ളപ്പൊക്കം വരാൻ സാധ്യതയുള്ള ഇടത്ത് ആണ്." data-en="My property is near a river / flood-prone area.">എന്റെ വീട് / സ്ഥാപനം പുഴയോരത്ത് / വെള്ളപ്പൊക്കം വരാൻ സാധ്യതയുള്ള ഇടത്ത് ആണ്.</label></div>
           <div class="vuln-item"><input type="checkbox" id="v-water" name="severe_waterlogging" /><label class="vuln-label" for="v-water" data-ml="മഴ പെയ്‌താൽ എന്റെ പ്രദേശത്ത് വെള്ളം കെട്ടി നിൽക്കാറുണ്ട്." data-en="Rain water tends to stagnate / log in my area.">മഴ പെയ്‌താൽ എന്റെ പ്രദേശത്ത് വെള്ളം കെട്ടി നിൽക്കാറുണ്ട്.</label></div>
           <div class="vuln-item"><input type="checkbox" id="v-solar" name="weather_sensitive_setup" /><label class="vuln-label" for="v-solar" data-ml="ഞാൻ സോളാർ പാനൽ / മേൽക്കൂര കാലാവസ്ഥ സ്വാധീനിക്കുന്ന സംവിധാനങ്ങൾ ഉപയോഗിക്കുന്നു." data-en="I use solar panels or rooftop setups affected by weather.">ഞാൻ സോളാർ പാനൽ / മേൽക്കൂര കാലാവസ്ഥ സ്വാധീനിക്കുന്ന സംവിധാനങ്ങൾ ഉപയോഗിക്കുന്നു.</label></div>
@@ -523,36 +885,36 @@
         </div>
       </div>
 
-      <!-- ── IDENTITY VERIFICATION PANEL (Reverse WhatsApp OTP OR Email OTP) ── -->
+      <!-- Identity Verification (Reverse WhatsApp OTP OR Email OTP) -->
       <div class="panel" id="verification-panel">
         <div class="panel-head">
           <div class="panel-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></div>
           <div class="panel-title" data-ml="തിരിച്ചറിയൽ സ്ഥിരീകരണം (നിർബന്ധം)" data-en="Identity Verification (Required)">തിരിച്ചറിയൽ സ്ഥിരീകരണം (നിർബന്ധം)</div>
         </div>
         <div class="panel-body">
-          <p style="font-size:13px;color:var(--text-sub);margin-bottom:12px;line-height:1.55;" data-ml="സമർപ്പിക്കുന്നതിന് മുൻപ് താഴെ പറയുന്ന ഏതെങ്കിലും ഒരു മാർഗ്ഗത്തിലൂടെ നിങ്ങളുടെ നമ്പറോ ഇ-മെയിലോ സ്ഥിരീകരിക്കുക:" data-en="Before submitting, verify either your WhatsApp number or your Email address using one of the options below:">സമർപ്പിക്കുന്നതിന് മുൻപ് താഴെ പറയുന്ന ഏതെങ്കിലും ഒരു മാർഗ്ഗത്തിലൂടെ നിങ്ങളുടെ നമ്പറോ ഇ-മെയിലോ സ്ഥിരീകരിക്കുക:</p>
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;line-height:1.55;" data-ml="സമർപ്പിക്കുന്നതിന് മുൻപ് താഴെ പറയുന്ന ഏതെങ്കിലും ഒരു മാർഗ്ഗത്തിലൂടെ നിങ്ങളുടെ നമ്പറോ ഇ-മെയിലോ സ്ഥിരീകരിക്കുക:" data-en="Before submitting, verify either your WhatsApp number or your Email address using one of the options below:">സമർപ്പിക്കുന്നതിന് മുൻപ് താഴെ പറയുന്ന ഏതെങ്കിലും ഒരു മാർഗ്ഗത്തിലൂടെ നിങ്ങളുടെ നമ്പറോ ഇ-മെയിലോ സ്ഥിരീകരിക്കുക:</p>
 
-          <!-- Verified state banner -->
+          <!-- Verified Banner -->
           <div id="verified-banner" class="verified-banner" style="display:none;">
             <span id="verified-banner-text">✓ Verified</span>
             <button type="button" class="btn-link-reset" onclick="resetVerification(true)" data-ml="മാറ്റുക" data-en="Change">മാറ്റുക</button>
           </div>
 
-          <!-- Unverified interactive flow -->
+          <!-- Interactive Options -->
           <div id="unverified-controls">
             <div class="verify-tabs">
               <button type="button" class="verify-tab-btn active" id="vtab-wa" onclick="switchVerifyTab('whatsapp')" data-ml="1 · WhatsApp വഴി (Reverse OTP)" data-en="1 · Via WhatsApp (Reverse OTP)">1 · WhatsApp വഴി (Reverse OTP)</button>
               <button type="button" class="verify-tab-btn" id="vtab-email" onclick="switchVerifyTab('email')" data-ml="2 · ഇ-മെയിൽ OTP വഴി" data-en="2 · Via Email OTP">2 · ഇ-മെയിൽ OTP വഴി</button>
             </div>
 
-            <!-- Tab 1: Reverse WhatsApp OTP -->
+            <!-- Option 1: Reverse WhatsApp OTP -->
             <div id="verify-pane-wa" class="verify-box">
               <p style="font-size:13px;line-height:1.55;" data-ml="മുകളിൽ നൽകിയ WhatsApp നമ്പറിൽ നിന്ന് ELWOIC-ലേക്ക് ഒരു സ്ഥിരീകരണ കോഡ് അയച്ച് നിങ്ങളുടെ നമ്പർ ഉറപ്പാക്കാം (പൂർണ്ണമായും സൗജന്യം)." data-en="Confirm your WhatsApp number by sending a one-tap verification code from your WhatsApp to ELWOIC (100% free).">മുകളിൽ നൽകിയ WhatsApp നമ്പറിൽ നിന്ന് ELWOIC-ലേക്ക് ഒരു സ്ഥിരീകരണ കോഡ് അയച്ച് നിങ്ങളുടെ നമ്പർ ഉറപ്പാക്കാം (പൂർണ്ണമായും സൗജന്യം).</p>
               <div style="margin-top:10px;">
                 <button type="button" class="btn-secondary" id="btn-wa-start" onclick="startWhatsappReverseOtp()" data-ml="സ്ഥിരീകരണ കോഡ് നിർമ്മിക്കുക" data-en="Generate Verification Code">സ്ഥിരീകരണ കോഡ് നിർമ്മിക്കുക</button>
               </div>
-              <div id="wa-challenge-area" style="display:none;margin-top:10px;">
-                <div style="font-size:12px;color:var(--text-sub);" data-ml="നിങ്ങളുടെ കോഡ്:" data-en="Your verification code:">നിങ്ങളുടെ കോഡ്:</div>
+              <div id="wa-challenge-area" style="display:none;margin-top:12px;">
+                <div style="font-size:12px;color:var(--muted);" data-ml="നിങ്ങളുടെ കോഡ്:" data-en="Your verification code:">നിങ്ങളുടെ കോഡ്:</div>
                 <div class="verify-code-pill" id="wa-code-display">ELW-000000</div>
                 <div>
                   <a id="wa-open-link" class="btn-wa" href="#" target="_blank" rel="noopener" data-ml="WhatsApp തുറന്ന് അയക്കുക ↗" data-en="Open WhatsApp & Send ↗">WhatsApp തുറന്ന് അയക്കുക ↗</a>
@@ -562,13 +924,13 @@
               <div class="verify-status-msg" id="wa-verify-status"></div>
             </div>
 
-            <!-- Tab 2: Email OTP -->
+            <!-- Option 2: Email OTP -->
             <div id="verify-pane-email" class="verify-box" style="display:none;">
               <p style="font-size:13px;line-height:1.55;" data-ml="മുകളിൽ നൽകിയ ഇ-മെയിൽ വിലാസത്തിലേക്ക് 6 അക്ക OTP അയച്ച് സ്ഥിരീകരിക്കുക." data-en="Send a 6-digit OTP to the email address entered above to verify.">മുകളിൽ നൽകിയ ഇ-മെയിൽ വിലാസത്തിലേക്ക് 6 അക്ക OTP അയച്ച് സ്ഥിരീകരിക്കുക.</p>
               <div style="margin-top:10px;">
                 <button type="button" class="btn-secondary" id="btn-email-send" onclick="sendEmailOtp()" data-ml="ഇ-മെയിലിലേക്ക് OTP അയക്കുക" data-en="Send OTP to Email">ഇ-മെയിലിലേക്ക് OTP അയക്കുക</button>
               </div>
-              <div id="email-otp-entry" style="display:none;margin-top:10px;">
+              <div id="email-otp-entry" style="display:none;margin-top:12px;">
                 <div class="otp-row">
                   <input type="text" id="email-otp-code" class="otp-input" maxlength="6" inputmode="numeric" placeholder="000000" />
                   <button type="button" class="btn-secondary" id="btn-email-verify" onclick="verifyEmailOtp()" data-ml="കോഡ് പരിശോധിക്കുക" data-en="Verify Code">കോഡ് പരിശോധിക്കുക</button>
@@ -636,9 +998,9 @@
     </div>
     <p class="footer-note">ELWOIC · Elamkulam Panchayat · Malappuram, Kerala</p>
   </div>
-</div>
+</main>
 
-<!-- PRINT DOCUMENT -->
+<!-- PRINT DOCUMENT (A4 PDF) -->
 <div id="print-doc">
   <div class="pd-header">
     <img class="pd-logo" src="/images/ELWOIC.png" alt="ELWOIC Logo" />
@@ -729,8 +1091,7 @@
   let leafletMarker = null;
   let submittedData = {};
 
-  // ── Verification state ───────────────────────────────────────────────────
-  let verificationProof = null; // { method: 'whatsapp_reverse' | 'email_otp', challenge_id, whatsapp?, email? }
+  let verificationProof = null;
   let activeWaChallengeId = null;
   let activeEmailChallengeId = null;
   let waPollTimer = null;
@@ -756,7 +1117,6 @@
   }
 
   function showStage(n) {
-    document.getElementById('stage-intro').style.display = n === 1 ? 'block' : 'none';
     document.getElementById('stage-form').style.display  = n === 2 ? 'block' : 'none';
     document.getElementById('stage-done').style.display  = n === 3 ? 'block' : 'none';
     ['bar-1','bar-2','bar-3'].forEach((id, i) => {
@@ -765,11 +1125,6 @@
       el.classList.toggle('done',   i + 1 < n);
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function goToForm() {
-    showStage(2);
-    setTimeout(initLeafletMap, 100);
   }
 
   function initLeafletMap() {
@@ -1180,7 +1535,6 @@
     }
   }
 
-  /* ── Download as PDF using html2pdf — works on all devices ── */
   async function downloadRegistration() {
     const regNum  = submittedData.reg_number || 'ELWOIC';
     const element = document.getElementById('print-doc');
@@ -1223,6 +1577,7 @@
   }
 
   setLang('ml');
+  initLeafletMap();
 </script>
 </body>
 </html>
