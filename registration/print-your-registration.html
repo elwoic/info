@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELWOIC – ഡൗൺലോഡ് രേഖ</title>
+  <title>ELWOIC – ഡൗൺലോഡ് രജിസ്ട്രേഷൻ രേഖ</title>
   <meta name="description" content="ELWOIC Document Retrieval Portal – Elamkulam Panchayat" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,6 +25,9 @@
       --required: #DC2626;
       --success: #047857;
       --success-bg: #ECFDF5;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --amber-line: #F59E0B;
       --font-ml: 'Noto Sans Malayalam', sans-serif;
       --font-en: 'Inter', sans-serif;
     }
@@ -104,6 +107,46 @@
     .lang-btn:last-child { font-family: var(--font-en); }
 
     .main-wrap { max-width: 780px; margin: 0 auto; padding: 28px 16px 60px; }
+
+    /* Token Validity Banner */
+    .token-banner {
+      display: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .token-banner.visible { display: flex; }
+    .token-banner.active {
+      background: var(--success-bg);
+      border: 1px solid #A7F3D0;
+      border-left: 4px solid var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+    .token-banner.expired {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      border-left: 4px solid var(--required);
+      color: #991B1B;
+      font-weight: 600;
+    }
+    .token-timer-pill {
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #CBD5E1;
+      color: var(--indigo);
+      white-space: nowrap;
+    }
 
     .panel {
       background: var(--card);
@@ -196,37 +239,23 @@
     }
     .submit-error.visible { display: block; }
 
-    /* Public Activity Log Timeline */
-    .logs-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-      display: none;
+    .portal-hint-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .logs-card.visible { display: block; }
-    .logs-heading {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .portal-hint-box a {
       color: var(--indigo);
-      font-family: var(--font-en);
-      margin-bottom: 12px;
+      font-weight: 700;
+      text-decoration: none;
     }
-    .log-timeline-item {
-      border-left: 3px solid var(--indigo);
-      background: var(--bg);
-      border-radius: 0 8px 8px 0;
-      padding: 10px 14px;
-      margin-bottom: 8px;
-    }
-    .log-timeline-item:last-child { margin-bottom: 0; }
-    .log-item-title { font-size: 13.5px; font-weight: 700; color: var(--navy); }
-    .log-item-details { font-size: 12.5px; color: var(--text); margin-top: 2px; }
-    .log-item-meta { font-size: 11px; color: var(--muted); font-family: var(--font-en); margin-top: 4px; }
 
     .footer-note {
       text-align: center;
@@ -275,9 +304,7 @@
     .modal-body-frame { flex: 1; overflow-y: auto; background: #475569; padding: 20px; display: flex; justify-content: center; }
     .preview-container-wrapper { background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.3); width: 100%; max-width: 750px; padding: 20px; box-sizing: border-box; }
 
-    /* ═══════════════════════════════════════
-       BULLETPROOF INDEPENDENT TABLE ARCHITECTURE
-       ═══════════════════════════════════════ */
+    /* Official Single-Page Registration Slip PDF (Update count only) */
     #print-doc {
       display: none;
       width: 750px;
@@ -290,12 +317,10 @@
       box-sizing: border-box;
       padding: 10px 15px;
     }
-
     .row-table { width: 100%; border-collapse: collapse; margin-bottom: 2px; table-layout: fixed; }
     .pd-cell { padding: 3px 0; vertical-align: top; font-size: 13.5px; }
     .lbl-txt { color: #333; font-size: 13px; }
     .val-txt { font-weight: 600; color: #000; word-break: break-word; overflow-wrap: break-word; }
-
     .pd-section-header { font-weight: 700; font-size: 14px; color: #1A5F9C; padding: 8px 0 3px 0; border-bottom: 1px solid #1A5F9C; margin-bottom: 4px; margin-top: 4px; }
     .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #000; }
   </style>
@@ -314,7 +339,7 @@
              data-en="Elamkulam Local Weather Observation and Information Centre">
           ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം
         </div>
-        <div class="header-sub">ELWOIC · Document Retrieval Portal</div>
+        <div class="header-sub">ELWOIC · Secure Document Retrieval (2-Min Link)</div>
       </div>
     </div>
 
@@ -326,6 +351,12 @@
 </header>
 
 <div class="main-wrap">
+
+  <!-- 2-Minute Print Token Status Banner -->
+  <div id="token-banner" class="token-banner">
+    <span id="token-banner-text"></span>
+    <span id="token-timer-pill" class="token-timer-pill" style="display:none;">02:00</span>
+  </div>
 
   <div class="panel">
     <div class="panel-head">
@@ -346,9 +377,9 @@
           <span class="req">*</span>
         </label>
         <div class="field-hint"
-             data-ml="ഉദാഹരണം: EWAS170, EWAC178, EWAS50, EWAW7001"
-             data-en="e.g. EWAS170, EWAC178, EWAS50">
-          ഉദാഹരണം: EWAS170, EWAC178, EWAS50
+             data-ml="ഉദാഹരണം: EWAS170, EWA_S_170"
+             data-en="e.g. EWAS170, EWA_S_170">
+          ഉദാഹരണം: EWAS170, EWA_S_170
         </div>
         <input class="field-input" type="text" id="f-reg"
                placeholder="EWAS170"
@@ -397,14 +428,13 @@
          data-en="✓ PDF Ready — Tap to Save / Share">
         ✓ PDF തയ്യാറായി — ഇവിടെ അമർത്തുക
       </a>
+
+      <div class="portal-hint-box">
+        <span data-ml="ലോഗിൻ ചെയ്ത അംഗങ്ങൾക്ക് ഒറ്റ ക്ലിക്കിൽ PDF ലഭിക്കും." data-en="Signed-in members can download directly from the portal.">ലോഗിൻ ചെയ്ത അംഗങ്ങൾക്ക് ഒറ്റ ക്ലിക്കിൽ PDF ലഭിക്കും.</span>
+        <a href="intro.html" data-ml="മെമ്പർ പോർട്ടലിലേക്ക് പോകുക →" data-en="Go to Member Portal →">മെമ്പർ പോർട്ടലിലേക്ക് പോകുക →</a>
+      </div>
     </div>
   </div>
-
-  <!-- Public Activity Timeline -->
-  <section id="public-logs-section" class="logs-card">
-    <div class="logs-heading" data-ml="രജിസ്ട്രേഷൻ പ്രവർത്തന രേഖ (ACTIVITY LOGS)" data-en="Registration Activity Timeline">രജിസ്ട്രേഷൻ പ്രവർത്തന രേഖ (ACTIVITY LOGS)</div>
-    <div id="public-logs-list"></div>
-  </section>
 
   <p class="footer-note">ELWOIC · Elamkulam Panchayat · Malappuram, Kerala</p>
 </div>
@@ -422,11 +452,10 @@
   </div>
 </div>
 
-<!-- PDF Layout Structure Container -->
-<div id="print-doc-holder" style="position:absolute; left:-9999; top:0; background:#fff;">
+<!-- Official A4 PDF Structure Container (Update Count Only — No Full Log Dump) -->
+<div id="print-doc-holder" style="position:absolute; left:-9999px; top:0; background:#fff;">
 <div id="print-doc">
 
-  <!-- Header Branding Table -->
   <table style="width: 100%; table-layout: fixed; border-bottom: 3px solid #1A5F9C; padding-bottom: 6px; margin-bottom: 6px;">
     <tr>
       <td style="width: 75px; vertical-align: middle;">
@@ -442,7 +471,6 @@
     </tr>
   </table>
 
-  <!-- Metadata Information Address Block -->
   <table style="width: 100%; table-layout: fixed; border-bottom: 1px solid #ddd; padding-bottom: 4px; margin-bottom: 6px; font-size: 11px; color: #333;">
     <tr>
       <td style="width: 42%; vertical-align: top; line-height: 1.4;">
@@ -451,7 +479,7 @@
         <p>ഓഫീസ് ഇമെയിൽ: elwoicelamkulam@gmail.com</p>
         <p>വെബ് സൈറ്റ്: www.elwoic.in</p>
       </td>
-      <td style="width: 62%; text-align: right; vertical-align: top; line-height: 1.4; font-family: 'Inter', sans-serif; padding-right: 6px; box-sizing: border-box;">
+      <td style="width: 58%; text-align: right; vertical-align: top; line-height: 1.4; font-family: 'Inter', sans-serif; padding-right: 6px; box-sizing: border-box;">
         <p>Elamkulam Local Weather Observation And Information Centre</p>
         <p>Palathole, Elamkulam</p>
         <p>Malappuram – 679340</p>
@@ -460,7 +488,6 @@
     </tr>
   </table>
 
-  <!-- Frame Header Identifier Row -->
   <table style="width: 100%; table-layout: fixed; border: 1px solid #1A5F9C; margin-bottom: 4px; background-color: #F4F8FC;">
     <tr>
       <td style="padding: 5px 10px; font-weight: 700; color: #1A5F9C; font-family: 'Inter', sans-serif; font-size: 12.5px; width: 50%;">Registration Acknowledgment</td>
@@ -468,7 +495,6 @@
     </tr>
   </table>
 
-  <!-- SECTION 1: REGISTRATION META ENTRIES -->
   <div class="pd-section-header">രജിസ്ട്രേഷൻ വിവരങ്ങൾ</div>
   <table class="row-table">
     <tr>
@@ -499,15 +525,13 @@
   </table>
   <table class="row-table">
     <tr>
-      <td class="pd-cell lbl-txt" style="width: 22%;">അപ്ഡേറ്റ്</td>
+      <td class="pd-cell lbl-txt" style="width: 22%;">പുതുക്കിയ തവണ</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-updated" style="width: 75%; font-family:'Inter',sans-serif;">—</td>
+      <td class="pd-cell val-txt" id="pd-updated" style="width: 75%; font-family:'Inter',sans-serif;">0</td>
     </tr>
   </table>
 
-  <!-- SECTION 2: PHYSICAL METRICS ENTRIES -->
   <div class="pd-section-header">വാസ്തു വിവരങ്ങൾ</div>
-
   <table class="row-table">
     <tr>
       <td class="pd-cell lbl-txt" style="width: 22%;">വീട്/സ്ഥാപനത്തിന്റെ പേര്</td>
@@ -566,16 +590,10 @@
     </tr>
   </table>
 
-  <!-- SECTION 3: ACTIVITY LOG SUMMARY -->
-  <div class="pd-section-header">പ്രവർത്തന ചരിത്രം / Activity Log</div>
-  <div id="pd-logs-summary" style="font-size: 11px; color: #222; line-height: 1.4; padding: 2px 0;">—</div>
-
-  <!-- Issuance Footing Bar -->
   <div style="margin-top: 6px; border-top: 1px solid #ddd; padding-top: 6px; font-size: 11.5px;">
     Date of issue / നൽകിയ ദിവസം: <strong id="pd-issue-date" style="font-family:'Inter',sans-serif;">—</strong>
   </div>
 
-  <!-- Operational Disclaimers Advisory Box -->
   <table style="width:100%; margin-top:10px; border-top: 1px solid #ccc; padding-top:6px; table-layout: fixed;">
     <tr>
       <td style="vertical-align: top; width: 80%;">
@@ -602,12 +620,11 @@
     </tr>
   </table>
 
-  <!-- Digital Consent & Signature Block -->
   <table style="width: 100%; margin-top: 6px; border-top: 1px dashed #aaa; padding-top: 8px; table-layout: fixed;">
     <tr>
       <td style="width: 65%; vertical-align: bottom; font-size: 11px; line-height: 1.4;">
         <strong style="color: #000;">Digital Consent / ഡിജിറ്റൽ സമ്മതം:</strong><br/>
-        I have read the guidelines at <span style="color:#1A5F9C;">https://info.elwoic.in/registration/info&guideline.html</span> and understand them.<br/>
+        I have read the guidelines at <span style="color:#1A5F9C;">https://info.elwoic.in/registration/info&amp;guideline.html</span> and understand them.<br/>
         <span style="color:#444;">ഞാൻ ഈ വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും വായിച്ച് മനസ്സിലാക്കിയിട്ടുണ്ട്.</span>
         <span style="color:#444;">രജിസ്ട്രേഷൻ റദ്ദാക്കുവാൻ(CANCEL) ചെയ്യാൻ ELWOIC-നെ ബന്ധപ്പെടുക.(4933 316 750)</span>
       </td>
@@ -619,7 +636,6 @@
     </tr>
   </table>
 
-  <!-- Document Meta-Footer Strip -->
   <div style="border-top: 1px solid #ccc; margin-top: 10px; padding-top: 6px; text-align: center; font-family: 'Inter', sans-serif; font-size: 10px; color: #555;">
     ELWOIC · Independent, Non-profit Weather Monitoring Initiative · Serving Community<br/>info@elwoic.in · 04933 316 750 · www.elwoic.in
   </div>
@@ -630,6 +646,7 @@
 <script>
   const WORKER_URL = 'https://elwoic-registration.bold-waterfall-0d01.workers.dev';
   let currentLang = 'ml';
+  let countdownInterval = null;
 
   function setLang(lang) {
     currentLang = lang;
@@ -653,51 +670,92 @@
     return s;
   }
 
-  function escapeText(v) {
-    return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  }
-
   function closePreviewModal() {
     document.getElementById('preview-modal').classList.remove('visible');
     document.getElementById('preview-container').innerHTML = '';
   }
 
-  async function fetchAndRenderPublicLogs(canonicalReg, whatsapp) {
-    const section = document.getElementById('public-logs-section');
-    const listEl = document.getElementById('public-logs-list');
-    const pdLogsEl = document.getElementById('pd-logs-summary');
+  function showTokenBanner(type, text, expiresAtIso) {
+    const banner = document.getElementById('token-banner');
+    const txtEl = document.getElementById('token-banner-text');
+    const pillEl = document.getElementById('token-timer-pill');
+
+    banner.className = `token-banner visible ${type}`;
+    txtEl.textContent = text;
+
+    if (countdownInterval) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+    }
+
+    if (type === 'active' && expiresAtIso) {
+      const expMs = new Date(expiresAtIso).getTime();
+      pillEl.style.display = 'inline-block';
+
+      const tick = () => {
+        const rem = Math.max(0, Math.floor((expMs - Date.now()) / 1000));
+        const mins = String(Math.floor(rem / 60)).padStart(2, '0');
+        const secs = String(rem % 60).padStart(2, '0');
+        pillEl.textContent = `${mins}:${secs}`;
+        if (rem <= 0) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+          pillEl.style.display = 'none';
+          showTokenBanner(
+            'expired',
+            currentLang === 'ml'
+              ? '⏳ ഈ 2-മിനിറ്റ് ഡൗൺലോഡ് ലിങ്ക് കാലഹരണപ്പെട്ടു. തുടരാൻ താഴെ വിവരങ്ങൾ നൽകുക അല്ലെങ്കിൽ WhatsApp വഴി പുതിയ ലിങ്ക് ആവശ്യപ്പെടുക.'
+              : '⏳ This 2-minute print link has expired. Enter your details below or request a fresh link via WhatsApp.',
+            null
+          );
+        }
+      };
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    } else {
+      pillEl.style.display = 'none';
+    }
+  }
+
+  async function verifyPrintTokenOnLoad(pt) {
+    const btn = document.getElementById('submit-btn');
+    btn.classList.add('loading');
+    btn.textContent = currentLang === 'ml' ? 'ലിങ്ക് പരിശോധിക്കുന്നു...' : 'Verifying 2-min link...';
 
     try {
-      const res = await fetch(
-        `${WORKER_URL}/get-registration-logs?reg_number=${encodeURIComponent(canonicalReg)}&whatsapp=${encodeURIComponent(whatsapp)}&newest_first=true`
-      );
-      const json = await res.json();
-      const logs = res.ok && json.success && Array.isArray(json.logs) ? json.logs : [];
+      const res = await fetch(`${WORKER_URL}/print-link/verify?pt=${encodeURIComponent(pt)}`);
+      const data = await res.json();
 
-      if (!logs.length) {
-        listEl.innerHTML = `<div style="font-size:13px;color:var(--muted);">${currentLang === 'ml' ? 'പ്രവർത്തന രേഖകളൊന്നും ലഭ്യമല്ല.' : 'No public activity logs recorded yet.'}</div>`;
-        if (pdLogsEl) pdLogsEl.textContent = currentLang === 'ml' ? 'രേഖകളൊന്നും ഇല്ല.' : 'No entries.';
-      } else {
-        listEl.innerHTML = logs.map(item => {
-          const dt = item.created_at ? new Date(item.created_at).toLocaleString('en-IN') : '—';
-          return `
-            <div class="log-timeline-item">
-              <div class="log-item-title">${escapeText(item.title || item.event_type || 'Activity')}</div>
-              ${item.details ? `<div class="log-item-details">${escapeText(item.details)}</div>` : ''}
-              <div class="log-item-meta">${escapeText(dt)}${item.ref_id ? ' · Ref: ' + escapeText(item.ref_id) : ''}</div>
-            </div>`;
-        }).join('');
-
-        if (pdLogsEl) {
-          pdLogsEl.innerHTML = logs.slice(0, 6).map(item => {
-            const dt = item.created_at ? new Date(item.created_at).toLocaleDateString('en-IN') : '';
-            return `<div>• <strong>${escapeText(item.title || item.event_type)}</strong>${dt ? ' (' + escapeText(dt) + ')' : ''}${item.details ? ' — ' + escapeText(item.details) : ''}</div>`;
-          }).join('');
-        }
+      if (!res.ok || !data.success || !data.record) {
+        showTokenBanner(
+          'expired',
+          currentLang === 'ml'
+            ? '⏳ ഈ ഡൗൺലോഡ് ലിങ്ക് അസാധുവാണ് അല്ലെങ്കിൽ 2 മിനിറ്റ് കഴിഞ്ഞ് കാലഹരണപ്പെട്ടു. താഴെ നമ്പറുകൾ നൽകി രേഖ എടുക്കുക.'
+            : '⏳ This print link is invalid or expired after 2 minutes. Enter your details below to retrieve your document.',
+          null
+        );
+        return;
       }
-      section.classList.add('visible');
-    } catch (_) {
-      section.classList.remove('visible');
+
+      showTokenBanner(
+        'active',
+        currentLang === 'ml'
+          ? '🔒 സുരക്ഷിത 2-മിനിറ്റ് ലിങ്ക് സാധുവാണ്. നിങ്ങളുടെ PDF രേഖ തയ്യാറാക്കുന്നു...'
+          : '🔒 Secure 2-minute link verified. Generating your PDF slip...',
+        data.expires_at
+      );
+
+      document.getElementById('f-reg').value = data.record.reg_number || '';
+      document.getElementById('f-whatsapp').value = data.record.whatsapp || '';
+
+      fillPrintDoc(data.record);
+      await new Promise(r => setTimeout(r, 400));
+      await generateAndDownload(data.record.reg_number);
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      btn.classList.remove('loading');
+      btn.textContent = btn.getAttribute('data-' + currentLang);
     }
   }
 
@@ -723,30 +781,53 @@
     btn.textContent = currentLang === 'ml' ? 'പരിശോധിക്കുന്നു...' : 'Verifying...';
 
     try {
-      const res = await fetch(
-        `${WORKER_URL}/get-registration` +
-        `?reg_number=${encodeURIComponent(canonicalReg)}` +
-        `&whatsapp=${encodeURIComponent(whatsapp)}`
-      );
-      const data = await res.json();
+      const memberToken = localStorage.getItem('elwoic_member_token') || '';
+      const createRes = await fetch(`${WORKER_URL}/print-link/create`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(memberToken ? { 'Authorization': 'Bearer ' + memberToken } : {})
+        },
+        body: JSON.stringify({
+          doc_type: 'registration',
+          reg_number: canonicalReg,
+          whatsapp
+        })
+      });
+      const createData = await createRes.json();
 
-      if (data.success && data.record) {
-        await fetchAndRenderPublicLogs(canonicalReg, whatsapp);
-        fillPrintDoc(data.record);
-        btn.textContent = currentLang === 'ml' ? 'PDF തയ്യാറാക്കുന്നു...' : 'Building PDF...';
-        await new Promise(r => setTimeout(r, 400));
-        await generateAndDownload(data.record.reg_number);
-      } else {
+      if (!createRes.ok || !createData.success || !createData.print_token) {
         let msg;
-        if (res.status === 403) {
+        if (createRes.status === 403) {
           msg = currentLang === 'ml' ? 'WhatsApp നമ്പർ ഈ രജിസ്ട്രേഷനുമായി പൊരുത്തപ്പെടുന്നില്ല.' : 'WhatsApp number does not match this registration.';
-        } else if (res.status === 404) {
-          msg = currentLang === 'ml' ? 'ഈ നമ്പർ ഉള്ള രജിസ്ട്രേഷൻ കണ്ടെത്തിയില്ല. ദയവായി ശരിയായ നമ്പർ ഉപയോഗിക്കുക.' : 'No registration found with this number. Please check and try again.';
+        } else if (createRes.status === 404) {
+          msg = currentLang === 'ml' ? 'ഈ നമ്പർ ഉള്ള രജിസ്ട്രേഷൻ കണ്ടെത്തിയില്ല.' : 'No registration found with this number.';
         } else {
-          msg = data.error || (currentLang === 'ml' ? 'അജ്ഞാത പിശക്.' : 'Unknown error.');
+          msg = createData.error || (currentLang === 'ml' ? 'അജ്ഞാത പിശക്.' : 'Unknown error.');
         }
         showError(msg);
+        return;
       }
+
+      const verifyRes = await fetch(`${WORKER_URL}/print-link/verify?pt=${encodeURIComponent(createData.print_token)}`);
+      const verifyData = await verifyRes.json();
+      if (!verifyRes.ok || !verifyData.success || !verifyData.record) {
+        showError(verifyData.error || 'Could not retrieve document.');
+        return;
+      }
+
+      showTokenBanner(
+        'active',
+        currentLang === 'ml'
+          ? '🔒 സുരക്ഷിത 2-മിനിറ്റ് സെഷൻ സജീവമാണ്.'
+          : '🔒 Secure 2-minute print session active.',
+        verifyData.expires_at
+      );
+
+      fillPrintDoc(verifyData.record);
+      btn.textContent = currentLang === 'ml' ? 'PDF തയ്യാറാക്കുന്നു...' : 'Building PDF...';
+      await new Promise(r => setTimeout(r, 400));
+      await generateAndDownload(verifyData.record.reg_number);
     } catch (err) {
       showError((currentLang === 'ml' ? 'ബന്ധം സ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.' : 'Network error. Please try again.') + ' : ' + err.message);
     } finally {
@@ -779,6 +860,7 @@
     set('pd-name',        record.name);
     set('pd-whatsapp',    record.whatsapp);
     set('pd-email',       record.email || '—');
+    set('pd-updated',     String(record.update_count || 0));
     set('pd-house',       record.house_name);
     set('pd-ward',        `${record.ward_name || '—'} (${record.ward_number || '—'})`);
     set('pd-region',      regionLabels[record.region] || record.region);
@@ -791,20 +873,6 @@
     set('pd-sign-name', record.name);
     const timeStr = createdAt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
     set('pd-sign-date', `${dateStr}, ${timeStr}`);
-
-    const updateCount = record.update_count || 0;
-    const updateDates = Array.isArray(record.update_dates) ? record.update_dates : [];
-    let updatedDisplay = String(updateCount);
-    if (updateCount > 0 && updateDates.length) {
-      const formattedDates = updateDates
-        .map(d => {
-          const dt = new Date(d);
-          return isNaN(dt.getTime()) ? null : dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
-        })
-        .filter(Boolean);
-      if (formattedDates.length) updatedDisplay += ` (${formattedDates.join(', ')})`;
-    }
-    set('pd-updated', updatedDisplay);
 
     if (record.latitude && record.longitude) {
       set('pd-gps', `${parseFloat(record.latitude).toFixed(5)}, ${parseFloat(record.longitude).toFixed(5)}`);
@@ -859,9 +927,9 @@
     await Promise.all(settleImages);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-    const MARGIN_MM              = 12;
-    const PAGE_WIDTH_MM          = 210;
-    const CONTENT_WIDTH_PX       = 750;
+    const MARGIN_MM               = 12;
+    const PAGE_WIDTH_MM           = 210;
+    const CONTENT_WIDTH_PX        = 750;
     const FALLBACK_PAGE_HEIGHT_MM = 330;
 
     const opt = {
@@ -939,14 +1007,9 @@
 
   window.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
-    const regParam = urlParams.get('reg_number') || urlParams.get('reg');
-    const waParam  = urlParams.get('whatsapp') || urlParams.get('phone');
-
-    if (regParam) document.getElementById('f-reg').value = regParam;
-    if (waParam)  document.getElementById('f-whatsapp').value = waParam;
-
-    if (regParam && waParam) {
-      handleFetch();
+    const pt = urlParams.get('pt');
+    if (pt) {
+      verifyPrintTokenOnLoad(pt);
     }
   });
 
