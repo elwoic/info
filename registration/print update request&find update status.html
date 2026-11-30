@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ELWOIC – പുതുക്കൽ അഭ്യർത്ഥന രേഖ ഡൗൺലോഡ്</title>
   <meta name="description" content="ELWOIC Update Request Document Retrieval Portal – Elamkulam Panchayat" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link href="[https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap)" rel="stylesheet" />
+  <script src="[https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js](https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js)"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -43,7 +43,6 @@
     }
     body.lang-en { font-family: var(--font-en); }
 
-    /* Header */
     .site-header {
       background: var(--navy);
       color: #fff;
@@ -84,7 +83,6 @@
       text-transform: uppercase;
     }
 
-    /* Language Pill Toggle */
     .lang-toggle {
       display: inline-flex;
       background: rgba(255,255,255,0.1);
@@ -108,6 +106,44 @@
     .lang-btn:last-child { font-family: var(--font-en); }
 
     .main-wrap { max-width: 780px; margin: 0 auto; padding: 28px 16px 60px; }
+
+    /* Token Validity Banner */
+    .token-banner {
+      display: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .token-banner.visible { display: flex; }
+    .token-banner.active {
+      background: var(--amber-soft);
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--amber-line);
+      color: var(--amber-dark);
+    }
+    .token-banner.expired {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      border-left: 4px solid var(--required);
+      color: #991B1B;
+    }
+    .token-timer-pill {
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #CBD5E1;
+      color: var(--amber-dark);
+      white-space: nowrap;
+    }
 
     .panel {
       background: var(--card);
@@ -244,7 +280,6 @@
     .action-divider::before { left: 0; }
     .action-divider::after { right: 0; }
 
-    /* Status Result Card */
     .status-card {
       display: none;
       background: var(--card);
@@ -269,7 +304,7 @@
     .status-badge { display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 700; font-family: var(--font-en); border-radius: 999px; white-space: nowrap; }
     .status-pending  { background: var(--amber-soft); color: var(--amber-dark); border: 1px solid var(--amber-line); }
     .status-approved { background: var(--success-bg); color: var(--success); border: 1px solid #A7F3D0; }
-    .status-rejected { background: #FEF2F2; color: var(--required); border: 1px solid #FCA5A5; }
+    .status-rejected, .status-closed { background: #FEF2F2; color: var(--required); border: 1px solid #FCA5A5; }
     .status-card-body { padding: 20px; }
 
     .status-grid {
@@ -321,7 +356,6 @@
     .status-change-field { color: var(--amber-dark); font-family: var(--font-en); font-size: 12px; font-weight: 600; }
     .status-no-changes { font-size: 12.5px; color: var(--muted); font-style: italic; }
 
-    /* Reply Box */
     .status-reply-box {
       background: var(--bg);
       border: 1px solid var(--line);
@@ -409,9 +443,6 @@
     .modal-body-frame { flex: 1; overflow-y: auto; background: #475569; padding: 20px; display: flex; justify-content: center; }
     .preview-container-wrapper { background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.3); width: 100%; max-width: 750px; padding: 20px; box-sizing: border-box; }
 
-    /* ═══════════════════════════════════════
-       BULLETPROOF INDEPENDENT TABLE ARCHITECTURE
-       ═══════════════════════════════════════ */
     #print-doc {
       display: none;
       width: 750px;
@@ -455,7 +486,7 @@
              data-en="Elamkulam Local Weather Observation and Information Centre">
           ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം
         </div>
-        <div class="header-sub">ELWOIC · Update Request Status &amp; Document Portal</div>
+        <div class="header-sub">ELWOIC · Update Request Status &amp; 2-Min Print Portal</div>
       </div>
     </div>
 
@@ -467,6 +498,12 @@
 </header>
 
 <div class="main-wrap">
+
+  <!-- 2-Minute Print Token Status Banner -->
+  <div id="token-banner" class="token-banner">
+    <span id="token-banner-text"></span>
+    <span id="token-timer-pill" class="token-timer-pill" style="display:none;">02:00</span>
+  </div>
 
   <div class="panel">
     <div class="panel-head">
@@ -569,10 +606,9 @@
 </div>
 
 <!-- PDF Layout Structure Container -->
-<div id="print-doc-holder" style="position:absolute; left:-9999; top:0; background:#fff;">
+<div id="print-doc-holder" style="position:absolute; left:-9999px; top:0; background:#fff;">
 <div id="print-doc">
 
-  <!-- Header Branding Table -->
   <table style="width: 100%; table-layout: fixed; border-bottom: 3px solid #1A5F9C; padding-bottom: 8px; margin-bottom: 10px;">
     <tr>
       <td style="width: 75px; vertical-align: middle;">
@@ -588,7 +624,6 @@
     </tr>
   </table>
 
-  <!-- Metadata Information Address Block -->
   <table style="width: 100%; table-layout: fixed; border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-bottom: 12px; font-size: 11px; color: #333;">
     <tr>
       <td style="width: 42%; vertical-align: top; line-height: 1.5;">
@@ -597,7 +632,7 @@
         <p>ഓഫീസ് ഇമെയിൽ: elwoicelamkulam@gmail.com</p>
         <p>വെബ് സൈറ്റ്: www.elwoic.in</p>
       </td>
-      <td style="width: 62%; text-align: right; vertical-align: top; line-height: 1.5; font-family: 'Inter', sans-serif; padding-right: 6px; box-sizing: border-box;">
+      <td style="width: 58%; text-align: right; vertical-align: top; line-height: 1.5; font-family: 'Inter', sans-serif; padding-right: 6px; box-sizing: border-box;">
         <p>Elamkulam Local Weather Observation And Information Centre</p>
         <p>Palathole, Elamkulam</p>
         <p>Malappuram – 679340</p>
@@ -606,7 +641,6 @@
     </tr>
   </table>
 
-  <!-- Frame Header Identifier Row (amber, matches update-request theme) -->
   <table style="width: 100%; table-layout: fixed; border: 1px solid #B45309; margin-bottom: 8px; background-color: #FFFBEB;">
     <tr>
       <td style="padding: 5px 10px; font-weight: 700; color: #B45309; font-family: 'Inter', sans-serif; font-size: 12.5px; width: 50%;">Update Request Acknowledgment</td>
@@ -614,7 +648,6 @@
     </tr>
   </table>
 
-  <!-- SECTION 1: REQUEST META ENTRIES -->
   <div class="pd-section-header">അഭ്യർത്ഥന വിവരങ്ങൾ</div>
   <table class="row-table">
     <tr>
@@ -644,19 +677,16 @@
     </tr>
   </table>
 
-  <!-- SECTION 2: REQUESTED CHANGES -->
   <div class="pd-section-header">അഭ്യർത്ഥിക്കുന്ന മാറ്റങ്ങൾ</div>
   <div class="pd-changes-box">
     <div class="pd-changes-title">Requested Changes · അഭ്യർത്ഥിക്കുന്ന മാറ്റങ്ങൾ</div>
     <div id="pd-changes-list"></div>
   </div>
 
-  <!-- Issuance Footing Bar -->
   <div style="margin-top: 4px; border-top: 1px solid #ddd; padding-top: 6px; font-size: 11.5px;">
     Date of issue / നൽകിയ ദിവസം: <strong id="pd-issue-date" style="font-family:'Inter',sans-serif;">—</strong>
   </div>
 
-  <!-- Operational Disclaimers Advisory Box -->
   <table style="width:100%; margin-top:14px; border-top: 1px solid #ccc; padding-top:10px; table-layout: fixed;">
     <tr>
       <td style="vertical-align: top; width: 80%;">
@@ -682,7 +712,6 @@
     </tr>
   </table>
 
-  <!-- Document Meta-Footer Strip -->
   <div style="border-top: 1px solid #ccc; margin-top: 12px; padding-top: 6px; text-align: center; font-family: 'Inter', sans-serif; font-size: 10px; color: #555;">
     ELWOIC · Independent, Non-profit Weather Monitoring Initiative · Serving Community<br/>info@elwoic.in · 04933 316 750 · www.elwoic.in
   </div>
@@ -691,9 +720,10 @@
 </div>
 
 <script>
-  const WORKER_URL = 'https://elwoic-registration.bold-waterfall-0d01.workers.dev';
+  const WORKER_URL = '[https://elwoic-registration.bold-waterfall-0d01.workers.dev](https://elwoic-registration.bold-waterfall-0d01.workers.dev)';
   let currentLang = 'ml';
   let lastStatusRecord = null;
+  let countdownInterval = null;
 
   function setLang(lang) {
     currentLang = lang;
@@ -714,6 +744,90 @@
   function closePreviewModal() {
     document.getElementById('preview-modal').classList.remove('visible');
     document.getElementById('preview-container').innerHTML = '';
+  }
+
+  function showTokenBanner(type, text, expiresAtIso) {
+    const banner = document.getElementById('token-banner');
+    const txtEl = document.getElementById('token-banner-text');
+    const pillEl = document.getElementById('token-timer-pill');
+
+    banner.className = `token-banner visible ${type}`;
+    txtEl.textContent = text;
+
+    if (countdownInterval) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+    }
+
+    if (type === 'active' && expiresAtIso) {
+      const expMs = new Date(expiresAtIso).getTime();
+      pillEl.style.display = 'inline-block';
+
+      const tick = () => {
+        const rem = Math.max(0, Math.floor((expMs - Date.now()) / 1000));
+        const mins = String(Math.floor(rem / 60)).padStart(2, '0');
+        const secs = String(rem % 60).padStart(2, '0');
+        pillEl.textContent = `${mins}:${secs}`;
+        if (rem <= 0) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+          pillEl.style.display = 'none';
+          showTokenBanner(
+            'expired',
+            currentLang === 'ml'
+              ? '⏳ ഈ 2-മിനിറ്റ് ഡൗൺലോഡ് ലിങ്ക് കാലഹരണപ്പെട്ടു. തുടരാൻ താഴെ വിവരങ്ങൾ നൽകുക അല്ലെങ്കിൽ WhatsApp വഴി പുതിയ ലിങ്ക് ആവശ്യപ്പെടുക.'
+              : '⏳ This 2-minute print link has expired. Enter your details below or request a fresh link via WhatsApp.',
+            null
+          );
+        }
+      };
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    } else {
+      pillEl.style.display = 'none';
+    }
+  }
+
+  async function verifyPrintTokenOnLoad(pt) {
+    const btn = document.getElementById('submit-btn');
+    btn.classList.add('loading');
+    btn.textContent = currentLang === 'ml' ? 'ലിങ്ക് പരിശോധിക്കുന്നു...' : 'Verifying 2-min link...';
+
+    try {
+      const res = await fetch(`${WORKER_URL}/print-link/verify?pt=${encodeURIComponent(pt)}`);
+      const data = await res.json();
+
+      if (!res.ok || !data.success || !data.record) {
+        showTokenBanner(
+          'expired',
+          currentLang === 'ml'
+            ? '⏳ ഈ ഡൗൺലോഡ് ലിങ്ക് അസാധുവാണ് അല്ലെങ്കിൽ 2 മിനിറ്റ് കഴിഞ്ഞ് കാലഹരണപ്പെട്ടു. താഴെ നമ്പറുകൾ നൽകി രേഖ എടുക്കുക.'
+            : '⏳ This print link is invalid or expired after 2 minutes. Enter your details below to retrieve your document.',
+          null
+        );
+        return;
+      }
+
+      showTokenBanner(
+        'active',
+        currentLang === 'ml'
+          ? '🔒 സുരക്ഷിത 2-മിനിറ്റ് ലിങ്ക് സാധുവാണ്. നിങ്ങളുടെ PDF രേഖ തയ്യാറാക്കുന്നു...'
+          : '🔒 Secure 2-minute link verified. Generating your PDF slip...',
+        data.expires_at
+      );
+
+      document.getElementById('f-id').value = data.record.app_number || data.record.reg_number || '';
+      document.getElementById('f-whatsapp').value = data.record.whatsapp || '';
+
+      fillPrintDoc(data.record);
+      await new Promise(r => setTimeout(r, 400));
+      await generateAndDownload(data.record.app_number);
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      btn.classList.remove('loading');
+      btn.textContent = btn.getAttribute('data-' + currentLang);
+    }
   }
 
   async function handleFetch() {
@@ -738,29 +852,54 @@
     btn.textContent = currentLang === 'ml' ? 'പരിശോധിക്കുന്നു...' : 'Verifying...';
 
     try {
-      const res = await fetch(
-        `${WORKER_URL}/get-update-request` +
-        `?identifier=${encodeURIComponent(rawId)}` +
-        `&whatsapp=${encodeURIComponent(whatsapp)}`
-      );
-      const data = await res.json();
+      const memberToken = localStorage.getItem('elwoic_member_token') || '';
+      const createRes = await fetch(`${WORKER_URL}/print-link/create`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(memberToken ? { 'Authorization': 'Bearer ' + memberToken } : {})
+        },
+        body: JSON.stringify({
+          doc_type: 'update_request',
+          identifier: rawId,
+          whatsapp
+        })
+      });
+      const createData = await createRes.json();
 
-      if (data.success && data.record) {
-        fillPrintDoc(data.record);
-        btn.textContent = currentLang === 'ml' ? 'PDF തയ്യാറാക്കുന്നു...' : 'Building PDF...';
-        await new Promise(r => setTimeout(r, 400));
-        await generateAndDownload(data.record.app_number);
-      } else {
+      if (!createRes.ok || !createData.success || !createData.print_token) {
+        showError(createData.error || (currentLang === 'ml' ? 'അഭ്യർത്ഥന കണ്ടെത്തിയില്ല.' : 'Update request not found.'));
+        return;
+      }
+
+      const verifyRes = await fetch(`${WORKER_URL}/print-link/verify?pt=${encodeURIComponent(createData.print_token)}`);
+      const verifyData = await verifyRes.json();
+
+      if (!verifyRes.ok || !verifyData.success || !verifyData.record) {
         let msg;
-        if (res.status === 403) {
+        if (verifyRes.status === 403) {
           msg = currentLang === 'ml' ? 'WhatsApp നമ്പർ ഈ അഭ്യർത്ഥനയുമായി പൊരുത്തപ്പെടുന്നില്ല.' : 'WhatsApp number does not match this request.';
-        } else if (res.status === 404) {
-          msg = currentLang === 'ml' ? 'ഈ നമ്പർ ഉള്ള അഭ്യർത്ഥന കണ്ടെത്തിയില്ല. ദയവായി ശരിയായ നമ്പർ ഉപയോഗിക്കുക.' : 'No update request found with this number. Please check and try again.';
+        } else if (verifyRes.status === 404) {
+          msg = currentLang === 'ml' ? 'ഈ നമ്പർ ഉള്ള അഭ്യർത്ഥന കണ്ടെത്തിയില്ല.' : 'No update request found with this number.';
         } else {
-          msg = data.error || (currentLang === 'ml' ? 'അജ്ഞാത പിശക്.' : 'Unknown error.');
+          msg = verifyData.error || (currentLang === 'ml' ? 'അജ്ഞാത പിശക്.' : 'Unknown error.');
         }
         showError(msg);
+        return;
       }
+
+      showTokenBanner(
+        'active',
+        currentLang === 'ml'
+          ? '🔒 സുരക്ഷിത 2-മിനിറ്റ് സെഷൻ സജീവമാണ്.'
+          : '🔒 Secure 2-minute print session active.',
+        verifyData.expires_at
+      );
+
+      fillPrintDoc(verifyData.record);
+      btn.textContent = currentLang === 'ml' ? 'PDF തയ്യാറാക്കുന്നു...' : 'Building PDF...';
+      await new Promise(r => setTimeout(r, 400));
+      await generateAndDownload(verifyData.record.app_number);
     } catch (err) {
       showError((currentLang === 'ml' ? 'ബന്ധം സ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.' : 'Network error. Please try again.') + ' : ' + err.message);
     } finally {
@@ -803,7 +942,7 @@
         if (res.status === 403) {
           msg = currentLang === 'ml' ? 'WhatsApp നമ്പർ ഈ അഭ്യർത്ഥനയുമായി പൊരുത്തപ്പെടുന്നില്ല.' : 'WhatsApp number does not match this request.';
         } else if (res.status === 404) {
-          msg = currentLang === 'ml' ? 'ഈ നമ്പർ ഉള്ള അഭ്യർത്ഥന കണ്ടെത്തിയില്ല. ദയവായി ശരിയായ നമ്പർ ഉപയോഗിക്കുക.' : 'No update request found with this number. Please check and try again.';
+          msg = currentLang === 'ml' ? 'ഈ നമ്പർ ഉള്ള അഭ്യർത്ഥന കണ്ടെത്തിയില്ല.' : 'No update request found with this number.';
         } else {
           msg = data.error || (currentLang === 'ml' ? 'അജ്ഞാത പിശക്.' : 'Unknown error.');
         }
@@ -831,9 +970,10 @@
     const map = {
       pending:  { ml: 'പരിശോധനയിലാണ്', en: 'Pending Review', cls: 'status-pending'  },
       approved: { ml: 'അംഗീകരിച്ചു',    en: 'Approved',       cls: 'status-approved' },
-      rejected: { ml: 'നിരസിച്ചു',      en: 'Rejected',       cls: 'status-rejected' }
+      rejected: { ml: 'നിരസിച്ചു',      en: 'Rejected',       cls: 'status-rejected' },
+      closed:   { ml: 'അടച്ചു (Closed)', en: 'Closed',         cls: 'status-closed'   }
     };
-    return map[status] || map.pending;
+    return map[String(status || 'pending').toLowerCase()] || map.pending;
   }
 
   function renderStatusResult(record) {
@@ -841,7 +981,9 @@
     const reqDate = record.requested_at
       ? new Date(record.requested_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' })
       : '—';
-    const st = statusLabelFor(record.status);
+    const rawSt = String(record.status || 'pending').toLowerCase();
+    const isFinalized = ['approved', 'rejected', 'closed'].includes(rawSt);
+    const st = statusLabelFor(rawSt);
     const statusText = currentLang === 'ml' ? st.ml : st.en;
 
     const L = currentLang === 'ml'
@@ -850,13 +992,13 @@
           changes:'അഭ്യർത്ഥിക്കുന്ന മാറ്റങ്ങൾ', noChanges:'മാറ്റങ്ങളൊന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.',
           replyTitle:'നിങ്ങളുടെ മറുപടി', replyPlaceholder:'നിങ്ങളുടെ മറുപടി ഇവിടെ ടൈപ്പ് ചെയ്യുക...',
           replySend:'മറുപടി അയക്കുക →', replySending:'അയക്കുന്നു...', youReplied:'നിങ്ങൾ അയച്ച മറുപടി',
-          repliesClosed:'ഈ അഭ്യർത്ഥനയ്ക്ക് നിലവിൽ മറുപടി അയക്കാൻ കഴിയില്ല.' }
+          repliesClosed:'ഈ അഭ്യർത്ഥന പൂർത്തിയായി/അടച്ചു; ഇതിൽ കൂടുതൽ മറുപടികൾ അയക്കാൻ കഴിയില്ല.' }
       : { title:'Request Status', app:'Application Number', reg:'Registration Number', reason:'Reason for Update',
           date:'Requested On', resolved:'Decision Date', note:"ELWOIC's Current Note",
           changes:'Requested Changes', noChanges:'No field changes on record.',
           replyTitle:'Your Reply', replyPlaceholder:'Type your reply here...',
           replySend:'Send Reply →', replySending:'Sending...', youReplied:'Your Submitted Reply',
-          repliesClosed:'Replies are currently closed for this request.' };
+          repliesClosed:'This request is finalized/closed and no longer accepts replies.' };
 
     const fieldLabelsML = {
       name: 'പേര്', alt_contact: 'ഫോൺ (ഇതര)', email: 'ഇ-മെയിൽ', house_name: 'വീട്/സ്ഥാപനം',
@@ -876,17 +1018,17 @@
       : `<div class="status-no-changes">${L.noChanges}</div>`;
 
     let resolvedItemHtml = '';
-    if (record.resolved_at && record.status && record.status !== 'pending') {
+    if (record.resolved_at && rawSt !== 'pending') {
       const rd = new Date(record.resolved_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
       resolvedItemHtml = `<div class="status-meta-item"><span class="status-row-lbl">${L.resolved}</span><span class="status-row-val" style="font-family:'Inter',sans-serif;">${rd}</span></div>`;
     }
 
     let replySectionHtml = '';
-    if (record.status_note) {
+    if (record.status_note || record.user_reply) {
       const priorReplyHtml = record.user_reply
         ? `<div class="status-reply-sent">${escapeHtml(record.user_reply)}${record.user_reply_at ? `<span class="status-reply-time">${new Date(record.user_reply_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' })}</span>` : ''}</div>`
         : '';
-      if (record.reply_enabled === true) {
+      if (!isFinalized && record.reply_enabled === true) {
         replySectionHtml = `
           <div class="status-reply-box">
             <div class="status-reply-title">${L.replyTitle}</div>
@@ -894,7 +1036,7 @@
             <textarea id="reply-textarea" class="status-reply-textarea" placeholder="${escapeHtml(L.replyPlaceholder)}"></textarea>
             <button type="button" id="reply-send-btn" class="status-reply-btn" onclick="sendUserReply()">${L.replySend}</button>
           </div>`;
-      } else if (record.user_reply) {
+      } else if (record.user_reply || isFinalized) {
         replySectionHtml = `
           <div class="status-reply-box status-reply-readonly">
             <div class="status-reply-title">${L.youReplied}</div>
@@ -940,7 +1082,7 @@
     const origText = btn.textContent;
     btn.classList.add('loading');
     btn.disabled = true;
-    btn.textContent = L_current().replySending;
+    btn.textContent = currentLang === 'ml' ? 'അയക്കുന്നു...' : 'Sending...';
 
     try {
       const res = await fetch(`${WORKER_URL}/update-request-reply`, {
@@ -962,12 +1104,6 @@
       btn.disabled = false;
       btn.textContent = origText;
     }
-  }
-
-  function L_current() {
-    return currentLang === 'ml'
-      ? { replySending: 'അയക്കുന്നു...' }
-      : { replySending: 'Sending...' };
   }
 
   function showError(msg) {
@@ -1133,6 +1269,14 @@
       element.style.display = 'none';
     }
   }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const pt = urlParams.get('pt');
+    if (pt) {
+      verifyPrintTokenOnLoad(pt);
+    }
+  });
 
   setLang('ml');
 </script>
