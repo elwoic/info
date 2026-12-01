@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ELWOIC – ഡൗൺലോഡ് രജിസ്ട്രേഷൻ രേഖ</title>
+  <title>ELWOIC – ഡൗൺലോഡ് രേഖ</title>
   <meta name="description" content="ELWOIC Document Retrieval Portal – Elamkulam Panchayat" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -339,7 +339,7 @@
              data-en="Elamkulam Local Weather Observation and Information Centre">
           ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം
         </div>
-        <div class="header-sub">ELWOIC · Secure Document Retrieval (2-Min Link)</div>
+        <div class="header-sub">ELWOIC · Restricted Document Retrieval (2-Min Key)</div>
       </div>
     </div>
 
@@ -430,7 +430,7 @@
       </a>
 
       <div class="portal-hint-box">
-        <span data-ml="ലോഗിൻ ചെയ്ത അംഗങ്ങൾക്ക് ഒറ്റ ക്ലിക്കിൽ PDF ലഭിക്കും." data-en="Signed-in members can download directly from the portal.">ലോഗിൻ ചെയ്ത അംഗങ്ങൾക്ക് ഒറ്റ ക്ലിക്കിൽ PDF ലഭിക്കും.</span>
+        <span data-ml="നേരിട്ടുള്ള ഡൗൺലോഡ് നിയന്ത്രിച്ചിരിക്കുന്നു. WhatsApp / ELWOIC ആപ്പ് വഴി 2-മിനിറ്റ് ലിങ്ക് എടുക്കുക അല്ലെങ്കിൽ ലോഗിൻ ചെയ്യുക." data-en="Open downloading is restricted. Request a 2-minute link from WhatsApp/ELWOIC App or sign in.">നേരിട്ടുള്ള ഡൗൺലോഡ് നിയന്ത്രിച്ചിരിക്കുന്നു. WhatsApp / ELWOIC ആപ്പ് വഴി 2-മിനിറ്റ് ലിങ്ക് എടുക്കുക അല്ലെങ്കിൽ ലോഗിൻ ചെയ്യുക.</span>
         <a href="intro.html" data-ml="മെമ്പർ പോർട്ടലിലേക്ക് പോകുക →" data-en="Go to Member Portal →">മെമ്പർ പോർട്ടലിലേക്ക് പോകുക →</a>
       </div>
     </div>
@@ -646,6 +646,7 @@
 <script>
   const WORKER_URL = 'https://elwoic-registration.bold-waterfall-0d01.workers.dev';
   let currentLang = 'ml';
+  let activePrintKey = '';
   let countdownInterval = null;
 
   function setLang(lang) {
@@ -664,10 +665,24 @@
   let pendingBlobUrl = null;
 
   function normaliseRegNumber(raw) {
-    let s = raw.replace(/[\s_\-]/g, '').toUpperCase();
+    let s = String(raw || '').replace(/[\s_\-]/g, '').toUpperCase();
     const m = s.match(/^EWA([SNEWC])(\d+)$/);
     if (m) return `EWA_${m[1]}_${m[2]}`;
     return s;
+  }
+
+  function parsePrintUrlParams() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const reg = (urlParams.get('reg_number') || urlParams.get('reg') || '').trim();
+    let waRaw = (urlParams.get('whatsapp') || urlParams.get('phone') || '').trim();
+    let key = (urlParams.get('key') || urlParams.get('pt') || '').trim();
+
+    if (waRaw.includes('/')) {
+      const [phonePart, keyPart] = waRaw.split('/');
+      waRaw = (phonePart || '').trim();
+      if (!key && keyPart) key = keyPart.trim();
+    }
+    return { reg, whatsapp: waRaw, key };
   }
 
   function closePreviewModal() {
@@ -701,11 +716,12 @@
           clearInterval(countdownInterval);
           countdownInterval = null;
           pillEl.style.display = 'none';
+          activePrintKey = '';
           showTokenBanner(
             'expired',
             currentLang === 'ml'
-              ? '⏳ ഈ 2-മിനിറ്റ് ഡൗൺലോഡ് ലിങ്ക് കാലഹരണപ്പെട്ടു. തുടരാൻ താഴെ വിവരങ്ങൾ നൽകുക അല്ലെങ്കിൽ WhatsApp വഴി പുതിയ ലിങ്ക് ആവശ്യപ്പെടുക.'
-              : '⏳ This 2-minute print link has expired. Enter your details below or request a fresh link via WhatsApp.',
+              ? '⏳ ഈ 2-മിനിറ്റ് പ്രിന്റ് കീ കാലഹരണപ്പെട്ടു. WhatsApp അല്ലെങ്കിൽ ELWOIC ആപ്പ് വഴി പുതിയ ലിങ്ക് എടുക്കുക.'
+              : '⏳ This 2-minute print key has expired. Request a new link from WhatsApp or the ELWOIC App.',
             null
           );
         }
@@ -717,49 +733,7 @@
     }
   }
 
-  async function verifyPrintTokenOnLoad(pt) {
-    const btn = document.getElementById('submit-btn');
-    btn.classList.add('loading');
-    btn.textContent = currentLang === 'ml' ? 'ലിങ്ക് പരിശോധിക്കുന്നു...' : 'Verifying 2-min link...';
-
-    try {
-      const res = await fetch(`${WORKER_URL}/print-link/verify?pt=${encodeURIComponent(pt)}`);
-      const data = await res.json();
-
-      if (!res.ok || !data.success || !data.record) {
-        showTokenBanner(
-          'expired',
-          currentLang === 'ml'
-            ? '⏳ ഈ ഡൗൺലോഡ് ലിങ്ക് അസാധുവാണ് അല്ലെങ്കിൽ 2 മിനിറ്റ് കഴിഞ്ഞ് കാലഹരണപ്പെട്ടു. താഴെ നമ്പറുകൾ നൽകി രേഖ എടുക്കുക.'
-            : '⏳ This print link is invalid or expired after 2 minutes. Enter your details below to retrieve your document.',
-          null
-        );
-        return;
-      }
-
-      showTokenBanner(
-        'active',
-        currentLang === 'ml'
-          ? '🔒 സുരക്ഷിത 2-മിനിറ്റ് ലിങ്ക് സാധുവാണ്. നിങ്ങളുടെ PDF രേഖ തയ്യാറാക്കുന്നു...'
-          : '🔒 Secure 2-minute link verified. Generating your PDF slip...',
-        data.expires_at
-      );
-
-      document.getElementById('f-reg').value = data.record.reg_number || '';
-      document.getElementById('f-whatsapp').value = data.record.whatsapp || '';
-
-      fillPrintDoc(data.record);
-      await new Promise(r => setTimeout(r, 400));
-      await generateAndDownload(data.record.reg_number);
-    } catch (err) {
-      showError(err.message);
-    } finally {
-      btn.classList.remove('loading');
-      btn.textContent = btn.getAttribute('data-' + currentLang);
-    }
-  }
-
-  async function handleFetch() {
+  async function handleFetch(autoFromUrl = false) {
     document.getElementById('err-reg').classList.remove('visible');
     document.getElementById('err-whatsapp').classList.remove('visible');
     document.getElementById('submit-error').classList.remove('visible');
@@ -776,58 +750,70 @@
     if (!valid) return;
 
     const canonicalReg = normaliseRegNumber(rawReg);
+    const memberToken = localStorage.getItem('elwoic_member_token') || '';
+
+    if (!activePrintKey && !memberToken) {
+      const msg = currentLang === 'ml'
+        ? '🔒 നേരിട്ടുള്ള ഡൗൺലോഡ് അനുവദനീയമല്ല. WhatsApp അല്ലെങ്കിൽ ELWOIC ആപ്പ് വഴി ലഭിക്കുന്ന 2-മിനിറ്റ് ലിങ്ക് ഉപയോഗിക്കുക അല്ലെങ്കിൽ മെമ്പർ പോർട്ടലിൽ ലോഗിൻ ചെയ്യുക.'
+        : '🔒 Open downloading is restricted. Use a 2-minute print link issued by WhatsApp or the ELWOIC App, or sign in to the Member Portal.';
+      showError(msg);
+      showTokenBanner('expired', msg, null);
+      return;
+    }
+
     const btn = document.getElementById('submit-btn');
     btn.classList.add('loading');
     btn.textContent = currentLang === 'ml' ? 'പരിശോധിക്കുന്നു...' : 'Verifying...';
 
     try {
-      const memberToken = localStorage.getItem('elwoic_member_token') || '';
-      const createRes = await fetch(`${WORKER_URL}/print-link/create`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(memberToken ? { 'Authorization': 'Bearer ' + memberToken } : {})
-        },
-        body: JSON.stringify({
-          doc_type: 'registration',
-          reg_number: canonicalReg,
-          whatsapp
-        })
-      });
-      const createData = await createRes.json();
+      let record = null;
+      let expiresAt = null;
 
-      if (!createRes.ok || !createData.success || !createData.print_token) {
-        let msg;
-        if (createRes.status === 403) {
-          msg = currentLang === 'ml' ? 'WhatsApp നമ്പർ ഈ രജിസ്ട്രേഷനുമായി പൊരുത്തപ്പെടുന്നില്ല.' : 'WhatsApp number does not match this registration.';
-        } else if (createRes.status === 404) {
-          msg = currentLang === 'ml' ? 'ഈ നമ്പർ ഉള്ള രജിസ്ട്രേഷൻ കണ്ടെത്തിയില്ല.' : 'No registration found with this number.';
-        } else {
-          msg = createData.error || (currentLang === 'ml' ? 'അജ്ഞാത പിശക്.' : 'Unknown error.');
+      if (activePrintKey) {
+        const vRes = await fetch(
+          `${WORKER_URL}/print-link/verify?pt=${encodeURIComponent(activePrintKey)}&reg_number=${encodeURIComponent(canonicalReg)}&whatsapp=${encodeURIComponent(whatsapp)}`
+        );
+        const vData = await vRes.json();
+        if (!vRes.ok || !vData.success || !vData.record) {
+          showTokenBanner(
+            'expired',
+            currentLang === 'ml'
+              ? '⏳ ഈ 2-മിനിറ്റ് പ്രിന്റ് കീ അസാധുവാണ് അല്ലെങ്കിൽ കാലഹരണപ്പെട്ടു.'
+              : '⏳ This 2-minute print key is invalid or expired.',
+            null
+          );
+          showError(vData.error || (currentLang === 'ml' ? 'പ്രിന്റ് കീ സാധുവല്ല.' : 'Invalid or expired print key.'));
+          return;
         }
-        showError(msg);
-        return;
+        record = vData.record;
+        expiresAt = vData.expires_at;
+      } else if (memberToken) {
+        const rRes = await fetch(
+          `${WORKER_URL}/get-registration?reg_number=${encodeURIComponent(canonicalReg)}&whatsapp=${encodeURIComponent(whatsapp)}`,
+          { headers: { 'Authorization': 'Bearer ' + memberToken } }
+        );
+        const rData = await rRes.json();
+        if (!rRes.ok || !rData.success || !rData.record) {
+          showError(rData.error || (currentLang === 'ml' ? 'രേഖ കണ്ടെത്തിയില്ല.' : 'Registration not found.'));
+          return;
+        }
+        record = rData.record;
       }
 
-      const verifyRes = await fetch(`${WORKER_URL}/print-link/verify?pt=${encodeURIComponent(createData.print_token)}`);
-      const verifyData = await verifyRes.json();
-      if (!verifyRes.ok || !verifyData.success || !verifyData.record) {
-        showError(verifyData.error || 'Could not retrieve document.');
-        return;
+      if (expiresAt) {
+        showTokenBanner(
+          'active',
+          currentLang === 'ml'
+            ? '🔒 2-മിനിറ്റ് സുരക്ഷിത പ്രിന്റ് കീ സാധുവാണ്.'
+            : '🔒 2-minute authorized print key is active.',
+          expiresAt
+        );
       }
 
-      showTokenBanner(
-        'active',
-        currentLang === 'ml'
-          ? '🔒 സുരക്ഷിത 2-മിനിറ്റ് സെഷൻ സജീവമാണ്.'
-          : '🔒 Secure 2-minute print session active.',
-        verifyData.expires_at
-      );
-
-      fillPrintDoc(verifyData.record);
+      fillPrintDoc(record);
       btn.textContent = currentLang === 'ml' ? 'PDF തയ്യാറാക്കുന്നു...' : 'Building PDF...';
       await new Promise(r => setTimeout(r, 400));
-      await generateAndDownload(verifyData.record.reg_number);
+      await generateAndDownload(record.reg_number, autoFromUrl);
     } catch (err) {
       showError((currentLang === 'ml' ? 'ബന്ധം സ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.' : 'Network error. Please try again.') + ' : ' + err.message);
     } finally {
@@ -882,7 +868,7 @@
     }
   }
 
-  async function generateAndDownload(regNumber) {
+  async function generateAndDownload(regNumber, autoFromUrl = false) {
     if (typeof html2pdf === 'undefined') return;
 
     const element = document.getElementById('print-doc');
@@ -964,39 +950,44 @@
         }
       } catch (measureErr) {}
 
-      if (isIOS) {
-        const pdfBlob = await worker.output('blob');
-        const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
+      const pdfBlob = await worker.output('blob');
+      const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
+      if (pendingBlobUrl) { URL.revokeObjectURL(pendingBlobUrl); }
+      pendingBlobUrl = URL.createObjectURL(pdfBlob);
 
-        if (pendingBlobUrl) { URL.revokeObjectURL(pendingBlobUrl); }
-        pendingBlobUrl = URL.createObjectURL(pdfBlob);
-
-        const openBtn = document.getElementById('open-pdf-btn');
-        openBtn.href = pendingBlobUrl;
-        openBtn.removeAttribute('target');
-        openBtn.setAttribute('rel', 'noopener');
-
-        openBtn.onclick = async function (e) {
-          e.preventDefault();
-          if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-            try {
-              await navigator.share({ files: [pdfFile] });
-              return;
-            } catch (err) {
-              if (err && err.name === 'AbortError') return;
-            }
+      const openBtn = document.getElementById('open-pdf-btn');
+      openBtn.href = pendingBlobUrl;
+      openBtn.removeAttribute('target');
+      openBtn.setAttribute('rel', 'noopener');
+      openBtn.onclick = async function (e) {
+        e.preventDefault();
+        if (isIOS && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          try {
+            await navigator.share({ files: [pdfFile] });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
           }
-          window.location.href = pendingBlobUrl;
-        };
+        }
+        const a = document.createElement('a');
+        a.href = pendingBlobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
 
+      if (isIOS) {
         document.getElementById('submit-btn').style.display = 'none';
         openBtn.style.display = 'block';
       } else {
         await worker.save();
-
-        const previewContainer = document.getElementById('preview-container');
-        previewContainer.innerHTML = element.innerHTML;
-        document.getElementById('preview-modal').classList.add('visible');
+        openBtn.style.display = 'block';
+        if (!autoFromUrl) {
+          const previewContainer = document.getElementById('preview-container');
+          previewContainer.innerHTML = element.innerHTML;
+          document.getElementById('preview-modal').classList.add('visible');
+        }
       }
     } catch (err) {
       showError('PDF Error: ' + err.message);
@@ -1006,10 +997,14 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const pt = urlParams.get('pt');
-    if (pt) {
-      verifyPrintTokenOnLoad(pt);
+    const { reg, whatsapp, key } = parsePrintUrlParams();
+    if (reg) document.getElementById('f-reg').value = reg;
+    if (whatsapp) document.getElementById('f-whatsapp').value = whatsapp;
+    if (key) {
+      activePrintKey = key;
+      if (reg && whatsapp) {
+        handleFetch(true);
+      }
     }
   });
 
