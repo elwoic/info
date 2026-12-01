@@ -550,7 +550,6 @@
     </div>
 
     <main class="max-w-6xl mx-auto p-4 md:p-8 space-y-6">
-      <!-- Summary counters -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div onclick="setUpdateWindowFilter('pending')" class="bg-amber-50 border border-amber-200 rounded-xl p-4 cursor-pointer hover:bg-amber-100 transition">
           <div class="text-xs font-bold uppercase text-amber-700">Pending Review</div>
@@ -570,7 +569,6 @@
         </div>
       </div>
 
-      <!-- Filter & search bar -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col md:flex-row items-center justify-between gap-3">
         <div class="flex flex-wrap gap-2">
           <button type="button" data-ufilter="pending" onclick="setUpdateWindowFilter('pending')" class="upd-filter-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-600 text-white cursor-pointer">Pending</button>
@@ -586,7 +584,6 @@
         </div>
       </div>
 
-      <!-- Cards container -->
       <div id="updateRequestsWindowList" class="space-y-4">
         <div class="bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-400 text-sm">
           <i class="fa-solid fa-key text-2xl mb-2 block"></i>
@@ -669,7 +666,6 @@
   <div id="tab-communications">
     <div id="commsRoot">
       <div id="app">
-        <!-- SIDEBAR -->
         <div id="sidebar">
           <div id="sidebar-header">
             <div id="sidebar-header-titles">
@@ -684,7 +680,6 @@
           <div id="chat-list"></div>
         </div>
 
-        <!-- MAIN CHAT -->
         <div id="chat-window">
           <div id="chat-header">
             <div id="chat-header-left">
@@ -974,6 +969,8 @@
 
   <!-- ═══════════════════════════ SHARED SHELL SCRIPT ═══════════════════════════ -->
   <script>
+    const DELETE_CONSOLE_URL = "https://info.elwoic.in/registration/delete-console.html";
+
     function switchTab(tab) {
       const tabs = ['registration', 'updates', 'memberSupport', 'communications', 'ewa', 'support'];
       tabs.forEach(t => {
@@ -1050,9 +1047,6 @@
 
     document.addEventListener('DOMContentLoaded', () => { switchTab('communications'); });
 
-    // ==========================================
-    // EWA ARCHIVES LOGIC
-    // ==========================================
     let EWA_DATA = {};
 
     function initEwaDates() {
@@ -1243,8 +1237,8 @@
   <script>
     const WORKER_BASE_URL = "https://elwoic-registration.bold-waterfall-0d01.workers.dev";
     let MASTER_DATASET = [];
-    let UPDATE_REQUESTS = {};      // pending map by reg_number (for table badge)
-    let ALL_UPDATE_REQUESTS = [];  // complete array of all update requests (pending + past)
+    let UPDATE_REQUESTS = {};
+    let ALL_UPDATE_REQUESTS = [];
     let UPD_WINDOW_FILTER = 'pending';
 
     let MEMBER_SUPPORT_TICKETS = [];
@@ -1277,7 +1271,13 @@
         .replace(/'/g, '&#39;');
     }
 
-    // ── New-registrant acknowledgement tracking ─────────────────────────────
+    function openDeletionConsoleFor(regNumber) {
+      const targetUrl = regNumber
+        ? `${DELETE_CONSOLE_URL}?reg=${encodeURIComponent(regNumber)}`
+        : DELETE_CONSOLE_URL;
+      window.open(targetUrl, "_blank", "noopener");
+    }
+
     const ACK_STORAGE_KEY = 'elwoic_acknowledged_regs';
 
     function getAcknowledgedSet() {
@@ -1364,7 +1364,6 @@
       filterTable();
     }
 
-    // ── Submit Manual Admin Override Registration ──────────────────────────
     async function submitManualRegistration(event) {
       event.preventDefault();
       if (!hasAdminCreds()) {
@@ -1421,7 +1420,6 @@
       }
     }
 
-    // ── Load all data ───────────────────────────────────────────────────────
     async function loadDashboardData() {
       if (!hasAdminCreds()) {
         alert("Please provide Username, Password, and System Token.");
@@ -1509,9 +1507,6 @@
       }
     }
 
-    // ════════════════════════════════════════════════════════════════════════
-    // DEDICATED UPDATE REQUESTS WINDOW (Pending + Past History)
-    // ════════════════════════════════════════════════════════════════════════
     function setUpdateWindowFilter(filter) {
       UPD_WINDOW_FILTER = filter;
       document.querySelectorAll('.upd-filter-pill').forEach(btn => {
@@ -1634,7 +1629,6 @@
               </table>
             </div>
 
-            <!-- Status note & reply controls -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1.5">
                 <label class="block text-[11px] font-bold text-slate-700 uppercase">Admin Status Note (Visible to Member)</label>
@@ -1769,9 +1763,6 @@
       }
     }
 
-    // ════════════════════════════════════════════════════════════════════════
-    // DEDICATED MEMBER SUPPORT WINDOW (Portal Support Tickets)
-    // ════════════════════════════════════════════════════════════════════════
     function setMemberSupportFilter(filter) {
       MEMBER_SUPPORT_FILTER = filter;
       document.querySelectorAll('.sup-filter-pill').forEach(btn => {
@@ -1961,7 +1952,6 @@
       }
     }
 
-    // ── Per-Registration Activity Logs ──────────────────────────────────────
     function buildLogsSectionHtml(regNumber, index) {
       const safeRegAttr = escAttr(regNumber);
       return `
@@ -2236,7 +2226,6 @@
       }
     }
 
-    // ── Render main registration table ──────────────────────────────────────
     function renderTable(dataset) {
       const tableBody = document.getElementById("registrationTableBody");
       if (dataset.length === 0) {
@@ -2354,9 +2343,9 @@
             </td>
             <td class="py-3 px-4"><div class="flex flex-wrap gap-1">${flags.join("") || '<span class="text-slate-300 text-xs">—</span>'}</div></td>
             <td class="py-3 px-4 text-right" onclick="event.stopPropagation()">
-              <button onclick="deleteEntry('${row.reg_number}','${row._folder}')"
-                class="text-rose-500 hover:text-rose-700 p-1.5 rounded hover:bg-rose-50 transition-colors" title="Delete">
-                <i class="fa-regular fa-trash-can"></i>
+              <button type="button" onclick="openDeletionConsoleFor('${escAttr(row.reg_number)}')"
+                class="text-rose-600 hover:text-rose-800 px-2 py-1 rounded hover:bg-rose-50 transition-colors text-xs font-semibold cursor-pointer inline-flex items-center gap-1" title="Open Deletion Console">
+                <i class="fa-solid fa-user-slash"></i><span>Delete ↗</span>
               </button>
             </td>
           </tr>
@@ -2473,22 +2462,6 @@
         loadDashboardData();
       } catch (err) {
         alert("Reject failed: " + err.message);
-      }
-    }
-
-    async function deleteEntry(regNumber, folder) {
-      if (!confirm(`Permanently delete ${regNumber}? This cannot be undone.`)) return;
-      try {
-        const res = await fetch(`${WORKER_BASE_URL}/admin/delete?reg_number=${regNumber}&folder=${folder}`, {
-          method:  "DELETE",
-          headers: adminHeaders()
-        });
-        const result = await res.json();
-        if (!res.ok || !result.success) throw new Error(result.error || "Delete rejected.");
-        alert(`${regNumber} deleted.`);
-        loadDashboardData();
-      } catch (err) {
-        alert("Delete failed: " + err.message);
       }
     }
 
