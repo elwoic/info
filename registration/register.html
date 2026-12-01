@@ -26,8 +26,6 @@
       --required: #DC2626;
       --success: #047857;
       --success-bg: #ECFDF5;
-      --warn: #7A5000;
-      --warn-bg: #FFF8E6;
       --font-ml: 'Noto Sans Malayalam', sans-serif;
       --font-en: 'Inter', sans-serif;
     }
@@ -166,7 +164,6 @@
     .panel-title { font-size: 14.5px; font-weight: 700; color: var(--navy); }
     .panel-body { padding: 20px; }
 
-    #stage-intro { display: none; }
     #stage-form { display: block; }
     #stage-done { display: none; }
 
@@ -488,7 +485,7 @@
       font-weight: 700;
     }
 
-    /* ── Mutual Respect & Registration Agreement Widget ── */
+    /* Mutual Respect & Registration Agreement Widget */
     .agreement-card {
       background: var(--bg);
       border: 1px solid var(--line);
@@ -681,22 +678,27 @@
     .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--font-en); }
     .leaflet-control-attribution { font-size: 10px !important; }
 
-    /* Print Document (A4 Official PDF) */
+    /* ═══════════════════════════════════════
+       OFFICIAL SINGLE-PAGE A4 PDF TEMPLATE
+       (Fixed 750px table architecture — matches member portal & print page)
+       ═══════════════════════════════════════ */
     #print-doc {
       display: none;
+      width: 750px;
+      max-width: 750px;
       background: #fff;
       font-family: 'Noto Sans Malayalam', sans-serif;
       font-size: 14px;
       color: #000;
-      line-height: 1.45;
+      line-height: 1.4;
       box-sizing: border-box;
-      padding: 14px 18px;
+      padding: 10px 15px;
     }
-    .row-table { width: 100%; border-collapse: collapse; margin-bottom: 3px; table-layout: fixed; }
-    .pd-cell { padding: 4px 0; vertical-align: top; font-size: 13.5px; }
+    .row-table { width: 100%; border-collapse: collapse; margin-bottom: 2px; table-layout: fixed; }
+    .pd-cell { padding: 3px 0; vertical-align: top; font-size: 13.5px; }
     .lbl-txt { color: #333; font-size: 13px; }
-    .val-txt { font-weight: 600; color: #000; word-break: break-word; }
-    .pd-section-header { font-weight: 700; font-size: 14px; color: #1A5F9C; padding: 8px 0 3px 0; border-bottom: 1px solid #1A5F9C; margin-bottom: 5px; margin-top: 6px; }
+    .val-txt { font-weight: 600; color: #000; word-break: break-word; overflow-wrap: break-word; }
+    .pd-section-header { font-weight: 700; font-size: 14px; color: #1A5F9C; padding: 8px 0 3px 0; border-bottom: 1px solid #1A5F9C; margin-bottom: 4px; margin-top: 4px; }
     .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #000; }
   </style>
 </head>
@@ -1047,87 +1049,197 @@
   </div>
 </main>
 
-<!-- PRINT DOCUMENT (A4 PDF) -->
-<div id="print-doc">
-  <div class="pd-header">
-    <img class="pd-logo" src="/images/ELWOIC.png" alt="ELWOIC Logo" />
-    <div class="pd-header-center">
-      <div class="pd-org-en">Elamkulam Local Weather Observation And Information Centre</div>
-      <div class="pd-org-ml">ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം</div>
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     COMPLETE OFFICIAL SINGLE-PAGE A4 REGISTRATION ACKNOWLEDGMENT PDF TEMPLATE
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<div id="print-doc-holder" style="position:absolute; left:-9999px; top:0; background:#fff;">
+  <div id="print-doc">
+
+    <table style="width: 100%; table-layout: fixed; border-bottom: 3px solid #1A5F9C; padding-bottom: 6px; margin-bottom: 6px;">
+      <tr>
+        <td style="width: 75px; vertical-align: middle;">
+          <img class="pd-logo" src="/images/ELWOIC.png" alt="Logo" style="width: 70px; height: 70px; object-fit: contain;" />
+        </td>
+        <td style="text-align: center; vertical-align: middle; padding: 0 10px;">
+          <div style="font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #1A5F9C; line-height: 1.2;">Elamkulam Local Weather Observation And Information Centre</div>
+          <div style="font-size: 13px; font-weight: 600; color: #1A5F9C; margin-top: 4px;">ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം</div>
+        </td>
+        <td style="width: 75px; vertical-align: middle; text-align: right;">
+          <img class="pd-seal" src="/images/Elamkulam Weather Logo Design.1.png" alt="Seal" style="width: 70px; height: 70px; object-fit: contain;" />
+        </td>
+      </tr>
+    </table>
+
+    <table style="width: 100%; table-layout: fixed; border-bottom: 1px solid #ddd; padding-bottom: 4px; margin-bottom: 6px; font-size: 11px; color: #333;">
+      <tr>
+        <td style="width: 42%; vertical-align: top; line-height: 1.4;">
+          <p>ഫോൺ: 04933 316 750</p>
+          <p>ഔദ്യോഗിക ഇമെയിൽ: info@elwoic.in</p>
+          <p>ഓഫീസ് ഇമെയിൽ: elwoicelamkulam@gmail.com</p>
+          <p>വെബ് സൈറ്റ്: www.elwoic.in</p>
+        </td>
+        <td style="width: 58%; text-align: right; vertical-align: top; line-height: 1.4; font-family: 'Inter', sans-serif; padding-right: 6px; box-sizing: border-box;">
+          <p>Elamkulam Local Weather Observation And Information Centre</p>
+          <p>Palathole, Elamkulam</p>
+          <p>Malappuram – 679340</p>
+          <p>Kerala, India</p>
+        </td>
+      </tr>
+    </table>
+
+    <table style="width: 100%; table-layout: fixed; border: 1px solid #1A5F9C; margin-bottom: 4px; background-color: #F4F8FC;">
+      <tr>
+        <td style="padding: 5px 10px; font-weight: 700; color: #1A5F9C; font-family: 'Inter', sans-serif; font-size: 12.5px; width: 50%;">Registration Acknowledgment</td>
+        <td style="padding: 5px 10px; font-weight: 700; color: #1A5F9C; font-size: 12px; text-align: right; width: 50%;">രജിസ്ട്രേഷൻ സ്ഥിതീകരണം</td>
+      </tr>
+    </table>
+
+    <div class="pd-section-header">രജിസ്ട്രേഷൻ വിവരങ്ങൾ</div>
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">രജിസ്ട്രേഷൻ നമ്പർ</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt reg-num-txt" id="pd-reg-number" style="width: 25%;">—</td>
+        <td class="pd-cell lbl-txt" style="width: 22%; padding-left: 15px;">രജിസ്ട്രേഷൻ തീയതി</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-reg-date" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
+      </tr>
+    </table>
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">പൂർണനാമം</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-name" style="width: 75%;">—</td>
+      </tr>
+    </table>
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">വാട്സ്ആപ്പ് നമ്പർ</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-whatsapp" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
+        <td class="pd-cell lbl-txt" style="width: 14%; padding-left: 15px;">ഇമെയിൽ</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-email" style="width: 33%; font-family:'Inter',sans-serif;">—</td>
+      </tr>
+    </table>
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">പുതുക്കിയ തവണ</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-update-count" style="width: 75%; font-family:'Inter',sans-serif;">0</td>
+      </tr>
+    </table>
+
+    <div class="pd-section-header">വാസ്തു വിവരങ്ങൾ</div>
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">വീട്/സ്ഥാപനത്തിന്റെ പേര്</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-house" style="width: 75%;">—</td>
+      </tr>
+    </table>
+
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">വാർഡ് പേര്, നമ്പർ</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-ward" style="width: 25%;">—</td>
+        <td class="pd-cell lbl-txt" style="width: 25%; padding-left: 15px;">ഏലംകുളത്ത് ഏത് ഭാഗത്ത്</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-region" style="width: 22%;">—</td>
+      </tr>
+    </table>
+
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">കെട്ടിടത്തിന്റെ തരം</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-building" style="width: 25%;">—</td>
+        <td class="pd-cell lbl-txt" style="width: 25%; padding-left: 15px;">രജിസ്ട്രേഷൻ വിഭാഗം</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-registrant" style="width: 22%;">—</td>
+      </tr>
+    </table>
+
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">തൊഴിൽ</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-occupation" style="width: 25%;">—</td>
+        <td class="pd-cell lbl-txt" style="width: 25%; padding-left: 15px;">പോസ്റ്റ് ഓഫീസ്</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-po" style="width: 22%;">—</td>
+      </tr>
+    </table>
+
+    <table class="row-table">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">PIN കോഡ്</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-pin" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
+        <td class="pd-cell" style="width: 50%;"></td>
+      </tr>
+    </table>
+
+    <table class="row-table" id="pd-gps-row">
+      <tr>
+        <td class="pd-cell lbl-txt" style="width: 22%;">GPS (Lat, Lng)</td>
+        <td class="pd-cell" style="width: 3%;">:</td>
+        <td class="pd-cell val-txt" id="pd-gps" style="width: 75%; font-family:'Inter',sans-serif;">—</td>
+      </tr>
+    </table>
+
+    <div style="margin-top: 6px; border-top: 1px solid #ddd; padding-top: 6px; font-size: 11.5px;">
+      Date of issue / നൽകിയ ദിവസം: <strong id="pd-issue-date" style="font-family:'Inter',sans-serif;">—</strong>
     </div>
-    <img class="pd-seal" src="/images/Elamkulam Weather Logo Design.1.png" alt="ELWOIC Right logo" />
-  </div>
-  <div class="pd-contact">
-    <div class="pd-contact-left">
-      <p>ഫോൺ: 04933 316 750</p>
-      <p>ഔദ്യോഗിക ഇമെയിൽ: info@elwoic.in</p>
-      <p>ഓഫീസ് ഇമെയിൽ: elwoicelamkulam@gmail.com</p>
-      <p>വെബ് സൈറ്റ്: www.elwoic.in</p>
+
+    <table style="width:100%; margin-top:10px; border-top: 1px solid #ccc; padding-top:6px; table-layout: fixed;">
+      <tr>
+        <td style="vertical-align: top; width: 80%;">
+          <div style="font-size: 11.5px; font-weight: 700; color:#000; margin-bottom: 4px; line-height: 1.4;">
+            This document is an official acknowledgement of your registration with ELWOIC.<br/>
+            ഈ രേഖ നിങ്ങൾ ELWOIC-ൽ രജിസ്റ്റർ ചെയ്തതിന്റെ ഔദ്യോഗിക സ്ഥിതീകരണമാണ്.
+          </div>
+          <ul style="padding-left: 14px; margin: 0; font-size: 11px; line-height:1.35; color:#222;">
+            <li style="margin-bottom: 2px;"><strong>Use this number when contacting ELWOIC for any service or support.</strong><br/><span style="color:#444;">എന്തെങ്കിലും സേവനത്തിനോ പിന്തുണക്കോ ELWOIC-നെ ബന്ധപ്പെടുമ്പോൾ ഈ നമ്പർ ഉപയോഗിക്കുക.</span></li>
+            <li style="margin-bottom: 2px;"><strong>This number is permanent and will never change.</strong><br/><span style="color:#444;">ഈ നമ്പർ സ്ഥിരമാണ്. മാറ്റം അനിവാര്യമെങ്കിലോ പുതുക്കണമെങ്കിലോ ELWOIC-നെ ബന്ധപ്പെടുക.</span></li>
+            <li style="margin-bottom: 2px;"><strong>Present this document as proof of registration when required.</strong><br/><span style="color:#444;">ആവശ്യമെങ്കിൽ രജിസ്ട്രേഷൻ തെളിവായി ഈ രേഖ ഹാജരാക്കുക.</span></li>
+            <li style="margin-bottom: 2px;"><strong>This document does not confer any financial benefit or government entitlement.</strong><br/><span style="color:#444;">ഈ രേഖ ഒരു സർക്കാർ ആനുകൂല്യമോ സാമ്പത്തിക നേട്ടമോ നൽകുന്നില്ല.</span></li>
+            <li style="margin-bottom: 2px;"><strong>Do not misuse or share your registration number with unknown persons.</strong><br/><span style="color:#444;">നിങ്ങളുടെ രജിസ്ട്രേഷൻ നമ്പർ അപരിചിതർക്ക് നൽകരുത്; ദുരുപയോഗം ചെയ്യരുത്.</span></li>
+          </ul>
+        </td>
+        <td style="width: 20%; text-align: center; vertical-align: top; padding-top: 5px;">
+          <img src="/images/elwoic_seal.png.png" alt="Seal" class="pd-notice-seal" style="width: 75px; height: 75px; object-fit: contain; margin-bottom: 6px;" />
+          <div style="border: 2px solid #1A5F9C; border-radius: 50%; box-sizing: border-box; width: 92px; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background-color: #F4F8FC; margin: 0 auto; padding: 6px;">
+            <div style="font-size: 16px; color: #1A7A4A; font-weight: 700; line-height: 1;">✓</div>
+            <div style="font-family: 'Inter', sans-serif; font-size: 8px; font-weight: 700; color: #1A5F9C; line-height: 1.25; margin-top: 3px;">Registered</div>
+            <div style="font-size: 7.5px; font-weight:600; color: #1A5F9C; line-height: 1.25;">രജിസ്റ്റർ ചെയ്തു</div>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <table style="width: 100%; margin-top: 6px; border-top: 1px dashed #aaa; padding-top: 8px; table-layout: fixed;">
+      <tr>
+        <td style="width: 65%; vertical-align: bottom; font-size: 11px; line-height: 1.4;">
+          <strong style="color: #000;">Digital Consent / ഡിജിറ്റൽ സമ്മതം:</strong><br/>
+          I have read the guidelines at <span style="color:#1A5F9C;">https://info.elwoic.in/registration/info&amp;guideline.html</span> and understand them.<br/>
+          <span style="color:#444;">ഞാൻ ഈ വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും വായിച്ച് മനസ്സിലാക്കിയിട്ടുണ്ട്.</span>
+          <span style="color:#444;">രജിസ്ട്രേഷൻ റദ്ദാക്കുവാൻ(CANCEL) ചെയ്യാൻ ELWOIC-നെ ബന്ധപ്പെടുക.(4933 316 750)</span>
+        </td>
+        <td style="width: 35%; text-align: center; vertical-align: bottom;">
+          <div id="pd-sign-name" style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; color: #1A5F9C; padding-bottom: 2px; border-bottom: 1px solid #000; display: inline-block; min-width: 180px; text-align: center; word-break: break-all;">—</div>
+          <div id="pd-sign-date" style="font-size: 10px; margin-top: 4px; font-family: 'Inter', sans-serif; color: #222;">—</div>
+          <div style="font-size: 9px; font-weight: 600; color: #1A7A4A; margin-top: 2px;">(Digitally Signed)</div>
+        </td>
+      </tr>
+    </table>
+
+    <div style="border-top: 1px solid #ccc; margin-top: 10px; padding-top: 6px; text-align: center; font-family: 'Inter', sans-serif; font-size: 10px; color: #555;">
+      ELWOIC · Independent, Non-profit Weather Monitoring Initiative · Serving Community<br/>info@elwoic.in · 04933 316 750 · www.elwoic.in
     </div>
-    <div class="pd-contact-right">
-      <p>Elamkulam Local Weather Observation And Information Centre</p>
-      <p>Palathole, Elamkulam</p>
-      <p>Malappuram – 679340</p>
-      <p>Kerala, India</p>
-    </div>
+
   </div>
-  <div class="pd-title-band">
-    <div class="pd-title-cell">Registration Acknowledgment</div>
-    <div class="pd-title-cell">രജിസ്ട്രേഷൻ സ്ഥിതീകരണം</div>
-  </div>
-  <div class="pd-section">രജിസ്ട്രേഷൻ വിവരങ്ങൾ</div>
-  <div class="pd-two-col">
-    <div class="pd-half"><span class="pd-lbl">രജിസ്ട്രേഷൻ നമ്പർ</span><span class="pd-colon">:</span><span class="pd-val reg-num" id="pd-reg-number">—</span></div>
-    <div class="pd-half"><span class="pd-lbl">രജിസ്ട്രേഷൻ തീയതി</span><span class="pd-colon">:</span><span class="pd-val" id="pd-reg-date" style="font-family:'Inter',sans-serif;">—</span></div>
-  </div>
-  <div class="pd-row"><span class="pd-lbl">പൂർണ്ണനാമം</span><span class="pd-colon">:</span><span class="pd-val" id="pd-name">—</span></div>
-  <div class="pd-two-col">
-    <div class="pd-half"><span class="pd-lbl">വാട്സ്ആപ്പ് നമ്പർ</span><span class="pd-colon">:</span><span class="pd-val" id="pd-whatsapp">—</span></div>
-    <div class="pd-half"><span class="pd-lbl">ഇമെയിൽ</span><span class="pd-colon">:</span><span class="pd-val" id="pd-email">—</span></div>
-  </div>
-  <div class="pd-section" style="margin-top:7pt;">വാസ്തു വിവരങ്ങൾ</div>
-  <div class="pd-row"><span class="pd-lbl">വീട്/സ്ഥാപനത്തിന്റെ പേര്</span><span class="pd-colon">:</span><span class="pd-val" id="pd-house">—</span></div>
-  <div class="pd-two-col">
-    <div class="pd-half"><span class="pd-lbl">വാർഡ് പേര്, നമ്പർ</span><span class="pd-colon">:</span><span class="pd-val" id="pd-ward">—</span></div>
-    <div class="pd-half"><span class="pd-lbl">ഏലംകുളത്ത് ഏത് ഭാഗത്ത്</span><span class="pd-colon">:</span><span class="pd-val" id="pd-region">—</span></div>
-  </div>
-  <div class="pd-two-col">
-    <div class="pd-half"><span class="pd-lbl">കെട്ടിടത്തിന്റെ തരം</span><span class="pd-colon">:</span><span class="pd-val" id="pd-building">—</span></div>
-    <div class="pd-half"><span class="pd-lbl">രജിസ്ട്രേഷൻ വിഭാഗം</span><span class="pd-colon">:</span><span class="pd-val" id="pd-registrant">—</span></div>
-  </div>
-  <div class="pd-two-col">
-    <div class="pd-half"><span class="pd-lbl">തൊഴിൽ</span><span class="pd-colon">:</span><span class="pd-val" id="pd-occupation">—</span></div>
-    <div class="pd-half"><span class="pd-lbl">പോസ്റ്റ് ഓഫീസ്</span><span class="pd-colon">:</span><span class="pd-val" id="pd-po">—</span></div>
-  </div>
-  <div class="pd-two-col">
-    <div class="pd-half"><span class="pd-lbl">PIN കോഡ്</span><span class="pd-colon">:</span><span class="pd-val" id="pd-pin" style="font-family:'Inter',sans-serif;">—</span></div>
-    <div class="pd-half"></div>
-  </div>
-  <div class="pd-row" id="pd-gps-row"><span class="pd-lbl">GPS (Lat, Lng)</span><span class="pd-colon">:</span><span class="pd-val" id="pd-gps" style="font-family:'Inter',sans-serif;">—</span></div>
-  <div class="pd-bottom-row">
-    <div class="pd-issue-date">Date of issue / നൽകിയ ദിവസം: <strong id="pd-issue-date">—</strong></div>
-  </div>
-  <div class="pd-notice-wrap">
-    <div class="pd-notice">
-      <div class="pd-notice-head">This document is an official acknowledgement of your registration with ELWOIC. ഈ രേഖ നിങ്ങൾ ELWOIC-ൽ രജിസ്റ്റർ ചെയ്തതിന്റെ ഔദ്യോഗിക സ്ഥിതീകരണമാണ്.</div>
-      <ul>
-        <li><strong>Use this number when contacting ELWOIC for any service or support.</strong><span class="ml-line">എന്തെങ്കിലും സേവനത്തിനോ പിന്തുണക്കോ ELWOIC-നെ ബന്ധപ്പെടുമ്പോൾ ഈ നമ്പർ ഉപയോഗിക്കുക.</span></li>
-        <li><strong>This number is permanent and will never change.</strong><span class="ml-line">ഈ നമ്പർ സ്ഥിരമാണ്. മാറ്റം അനിവാര്യമെങ്കിലോ പുതുക്കണമെങ്കിലോ ELWOIC-നെ ബന്ധപ്പെടുക.</span></li>
-        <li><strong>Present this document as proof of registration when required.</strong><span class="ml-line">ആവശ്യമെങ്കിൽ രജിസ്ട്രേഷൻ തെളിവായി ഈ രേഖ ഹാജരാക്കുക.</span></li>
-        <li><strong>This document does not confer any financial benefit or government entitlement.</strong><span class="ml-line">ഈ രേഖ ഒരു സർക്കാർ അനുകൂലമോ സാമ്പത്തിക നേട്ടമോ നൽകുന്നില്ല.</span></li>
-        <li><strong>Do not misuse or share your registration number with unknown persons.</strong><span class="ml-line">നിങ്ങളുടെ രജിസ്ട്രേഷൻ നമ്പർ അപരിചിതർക്ക് നൽകരുത്; ദുരുപയോഗം ചെയ്യരുത്.</span></li>
-      </ul>
-    </div>
-    <div class="pd-notice-right">
-      <img src="/images/elwoic_seal.png.png" alt="ELWOIC Seal" class="pd-notice-seal" />
-      <div class="pd-stamp">
-        <div class="pd-stamp-tick">✓</div>
-        <div class="pd-stamp-en">Registered</div>
-        <div class="pd-stamp-ml">രജിസ്റ്റർ ചെയ്തു</div>
-      </div>
-    </div>
-  </div>
-  <div class="pd-footer">ELWOIC · Independent, Non-profit Weather Monitoring Initiative · Serving Community · info@elwoic.in · 04933 316 750 · www.elwoic.in</div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1562,33 +1674,46 @@
   }
 
   function fillPrintDoc(record, p) {
-    const today   = new Date();
-    const dateStr = today.toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
-    const regionLabels = { N: 'വടക്ക്', S: 'തെക്ക്', E: 'കിഴക്ക്', W: 'പടിഞ്ഞാറ്' };
+    const createdAt = record.created_at ? new Date(record.created_at) : new Date();
+    const dateStr   = createdAt.toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+    const timeStr   = createdAt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+    const regionLabels = {
+      N: 'വടക്ക് (North)',
+      S: 'തെക്ക് (South)',
+      E: 'കിഴക്ക് (East)',
+      W: 'പടിഞ്ഞാറ് (West)',
+      C: 'മധ്യഭാഗം (Centre)'
+    };
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '—'; };
-    set('pd-reg-number', record.reg_number);
-    set('pd-reg-date',   dateStr);
-    set('pd-issue-date', dateStr);
-    set('pd-name',       p.name);
-    set('pd-whatsapp',   p.whatsapp);
-    set('pd-email',      p.email || '—');
-    set('pd-house',      p.house_name);
-    set('pd-ward',       `${p.ward_name} (${p.ward_number})`);
-    set('pd-region',     regionLabels[p.region] || p.region);
-    set('pd-building',   p.building_type);
-    set('pd-registrant', p.registrant_type);
-    set('pd-occupation', p.occupation);
-    set('pd-po',         p.post_office);
-    set('pd-pin',        p.pincode);
+
+    set('pd-reg-number',   record.reg_number);
+    set('pd-reg-date',     dateStr);
+    set('pd-issue-date',   dateStr);
+    set('pd-name',         p.name);
+    set('pd-whatsapp',     p.whatsapp);
+    set('pd-email',        p.email || '—');
+    set('pd-update-count', '0');
+    set('pd-house',        p.house_name);
+    set('pd-ward',         `${p.ward_name} (${p.ward_number})`);
+    set('pd-region',       regionLabels[p.region] || p.region);
+    set('pd-building',     p.building_type);
+    set('pd-registrant',   p.registrant_type);
+    set('pd-occupation',   p.occupation);
+    set('pd-po',           p.post_office);
+    set('pd-pin',          p.pincode);
+    set('pd-sign-name',    p.name);
+    set('pd-sign-date',    `${dateStr}, ${timeStr}`);
+
     if (p.latitude && p.longitude) {
       set('pd-gps', `${parseFloat(p.latitude).toFixed(5)}, ${parseFloat(p.longitude).toFixed(5)}`);
-      document.getElementById('pd-gps-row').style.display = 'flex';
+      document.getElementById('pd-gps-row').style.display = 'table';
     } else {
       document.getElementById('pd-gps-row').style.display = 'none';
     }
   }
 
   async function downloadRegistration() {
+    if (typeof html2pdf === 'undefined') return;
     const regNum  = submittedData.reg_number || 'ELWOIC';
     const element = document.getElementById('print-doc');
     const btn     = document.getElementById('pdf-btn');
@@ -1596,19 +1721,82 @@
     btn.classList.add('loading');
     btn.querySelector('span').textContent = currentLang === 'ml' ? 'PDF തയ്യാറാക്കുന്നു...' : 'Building PDF...';
 
+    async function toBase64(url) {
+      try {
+        const res = await fetch(url);
+        const blob = await res.blob();
+        return await new Promise(resolve => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(reader.result);
+          reader.readAsDataURL(blob);
+        });
+      } catch { return ''; }
+    }
+
+    const [logoB64, sealB64, seal2B64] = await Promise.all([
+      toBase64('/images/ELWOIC.png'),
+      toBase64('/images/elwoic_seal.png.png'),
+      toBase64('/images/Elamkulam Weather Logo Design.1.png')
+    ]);
+
+    if (logoB64)  element.querySelector('.pd-logo').src = logoB64;
+    if (sealB64)  element.querySelector('.pd-notice-seal').src = sealB64;
+    if (seal2B64) element.querySelector('.pd-seal').src = seal2B64;
+
     element.style.display = 'block';
-    await new Promise(r => setTimeout(r, 400));
+    element.style.width = '750px';
+
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch (e) {}
+    }
+    const settleImages = Array.from(element.querySelectorAll('img')).map(img => {
+      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+      return new Promise(resolve => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+        setTimeout(resolve, 1500);
+      });
+    });
+    await Promise.all(settleImages);
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+    const MARGIN_MM               = 12;
+    const PAGE_WIDTH_MM           = 210;
+    const CONTENT_WIDTH_PX        = 750;
+    const FALLBACK_PAGE_HEIGHT_MM = 330;
 
     const opt = {
-      margin:      [10, 12, 10, 12],
+      margin:      MARGIN_MM,
       filename:    `ELWOIC_Registration_${regNum}.pdf`,
       image:       { type: 'jpeg', quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true, logging: false, scrollX: 0, scrollY: 0 },
-      jsPDF:       { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        logging: false,
+        backgroundColor: '#ffffff',
+        width: CONTENT_WIDTH_PX,
+        windowWidth: CONTENT_WIDTH_PX,
+        x: 0,
+        y: 0,
+        scrollX: 0,
+        scrollY: 0
+      },
+      jsPDF: { unit: 'mm', format: [PAGE_WIDTH_MM, FALLBACK_PAGE_HEIGHT_MM], orientation: 'portrait' }
     };
 
     try {
-      await html2pdf().set(opt).from(element).save();
+      let worker = html2pdf().set(opt).from(element);
+      try {
+        await worker.toCanvas();
+        const canvas = await worker.get('canvas');
+        if (canvas && canvas.width && canvas.height) {
+          const contentWidthMM = PAGE_WIDTH_MM - MARGIN_MM * 2;
+          const realPageHeightMM = (canvas.height / canvas.width) * contentWidthMM + MARGIN_MM * 2;
+          await worker.set({ jsPDF: { unit: 'mm', format: [PAGE_WIDTH_MM, realPageHeightMM], orientation: 'portrait' } });
+        }
+      } catch (_) {}
+
+      await worker.save();
     } finally {
       element.style.display = 'none';
       btn.classList.remove('loading');
