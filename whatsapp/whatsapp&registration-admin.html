@@ -338,6 +338,17 @@
                     <option value="Other">Other</option>
                   </select>
                 </div>
+                <div class="pt-1 border-t border-slate-200">
+                  <label class="block font-semibold text-indigo-800 mb-1">
+                    <i class="fa-solid fa-lock mr-1 text-indigo-500"></i>Member Photo (Optional, Encrypted Vault):
+                  </label>
+                  <input type="file" id="manualPhotoInput" accept="image/jpeg,image/png,image/webp,image/heic" onchange="previewManualPhoto(this)"
+                    class="w-full bg-white border border-slate-200 rounded px-2 py-1 text-[11px]">
+                  <div id="manualPhotoPreviewWrap" class="hidden mt-2 flex items-center gap-2">
+                    <img id="manualPhotoPreviewImg" class="w-12 h-12 rounded-lg object-cover border border-indigo-200" alt="Preview">
+                    <button type="button" onclick="clearManualPhoto()" class="text-[11px] text-rose-600 hover:underline">Remove</button>
+                  </div>
+                </div>
               </div>
 
               <div class="space-y-3 bg-slate-50/50 p-4 rounded-xl border border-slate-200">
@@ -433,7 +444,7 @@
                 </div>
 
                 <div class="pt-4 border-t border-slate-200">
-                  <button type="submit"
+                  <button type="submit" id="manualSubmitBtn"
                     class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded shadow transition-colors flex items-center justify-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-cloud-arrow-up"></i>Commit Registry Profile
                   </button>
@@ -475,6 +486,7 @@
               <option value="">All Profiles</option>
               <option value="has_update">⚠️ Has Pending Update</option>
               <option value="is_new">🆕 New / Not Acknowledged</option>
+              <option value="has_photo">📷 Has Encrypted Photo</option>
             </select>
           </div>
           <button onclick="exportToCSV()"
@@ -1232,7 +1244,6 @@
       }
     }
   </script>
-
   <!-- ═══════════════════════════ REGISTRATION + UPDATE REQUESTS + MEMBER SUPPORT SCRIPT ═══════════════════════════ -->
   <script>
     const WORKER_BASE_URL = "https://elwoic-registration.bold-waterfall-0d01.workers.dev";
@@ -1245,6 +1256,7 @@
     let MEMBER_SUPPORT_FILTER = 'open';
 
     const REG_LOGS_CACHE = {};
+    const PHOTO_BLOB_URL_CACHE = {};
 
     function getToken()  { return document.getElementById("adminToken").value.trim(); }
     function getUser()   { return document.getElementById("adminUser").value.trim(); }
@@ -1252,13 +1264,13 @@
     function getBasic()  { return btoa(`${getUser()}:${getPass()}`); }
     function hasAdminCreds() { return Boolean(getUser() && getPass() && getToken()); }
 
-    function adminHeaders(extra = {}) {
-      return {
-        "X-Admin-Token":  getToken(),
-        "Authorization":  `Basic ${getBasic()}`,
-        "Content-Type":   "application/json",
-        ...extra
+    function adminHeaders(extra = {}, includeJson = true) {
+      const base = {
+        "X-Admin-Token": getToken(),
+        "Authorization": `Basic ${getBasic()}`
       };
+      if (includeJson) base["Content-Type"] = "application/json";
+      return { ...base, ...extra };
     }
 
     function escHtml(str) {
@@ -1276,6 +1288,228 @@
         ? `${DELETE_CONSOLE_URL}?reg=${encodeURIComponent(regNumber)}`
         : DELETE_CONSOLE_URL;
       window.open(targetUrl, "_blank", "noopener");
+    }
+
+    // ── Photo Helpers (Client Compression + Encrypted Vault Upload/View/Delete)
+    async function compressImageForVault(file, maxWidth = 1280, quality = 0.82) {
+      if (!file || !file.type.startsWith("image/")) return file;
+      if (file.type === "image/heic" || file.type === "image/heif") return file;
+      try {
+        const bitmap = await createImageBitmap(file);
+        const scale = bitmap.width > maxWidth ? maxWidth / bitmap.width : 1;
+        const targetW = Math.round(bitmap.width * scale);
+        const targetH = Math.round(bitmap.height * scale);
+        const canvas = document.createElement("canvas");
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(bitmap, 0, 0, targetW, targetH);
+        bitmap.close();
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
+        if (!blob || blob.size >= file.size) return file;
+        return new File([blob], (file.name || "photo").replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" });
+      } catch {
+        return file;
+      }
+    }
+
+    function previewManualPhoto(input) {
+      const wrap = document.getElementById("manualPhotoPreviewWrap");
+      const img = document.getElementById("manualPhotoPreviewImg");
+      const file = input?.files?.[0];
+      if (!file) {
+        wrap.classList.add("hidden");
+        img.src = "";
+        return;
+      }
+      img.src = URL.createObjectURL(file);
+      wrap.classList.remove("hidden");
+    }
+
+    function clearManualPhoto() {
+      const input = document.getElementById("manualPhotoInput");
+      const wrap = document.getElementById("manualPhotoPreviewWrap");
+      const img = document.getElementById("manualPhotoPreviewImg");
+      if (input) input.value = "";
+      if (img) img.src = "";
+      if (wrap) wrap.classList.add("hidden");
+    }
+
+    function buildPhotoCardHtml(row, index) {
+      const safeReg = escAttr(row.reg_number);
+      const photo = row.photo && typeof row.photo === "object" && row.photo.file_id ? row.photo : null;
+      const metaText = photo
+        ? `${escHtml(photo.mime_type || "image/jpeg")} · ${photo.size_bytes ? Math.round(photo.size_bytes / 1024) + " KB" : "Encrypted"} · ${photo.uploaded_at ? new Date(photo.uploaded_at).toLocaleString("en-IN") : ""}`
+        : "No encrypted photo attached to this profile yet.";
+
+      return `
+        <div id="photo-card-${index}" class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3" onclick="event.stopPropagation()">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-vault text-indigo-600"></i>
+              <h4 class="text-indigo-900 font-bold uppercase tracking-wider text-xs">Encrypted Member Photo Vault</h4>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded ${photo ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'}">
+                ${photo ? 'AES-256-GCM STORED' : 'EMPTY'}
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              ${photo ? `
+                <button type="button" id="loadPhotoBtn-${index}" onclick="loadAndDecryptRowPhoto('${safeReg}', ${index})"
+                  class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1 rounded cursor-pointer flex items-center gap-1">
+                  <i class="fa-solid fa-eye"></i><span>Decrypt &amp; View</span>
+                </button>
+                <button type="button" onclick="deleteRowPhoto('${safeReg}', ${index})"
+                  class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-2.5 py-1 rounded cursor-pointer flex items-center gap-1">
+                  <i class="fa-solid fa-trash-can"></i><span>Purge</span>
+                </button>` : ''}
+            </div>
+          </div>
+
+          <div class="text-[11px] text-slate-500 font-mono">${metaText}</div>
+
+          <div id="photo-viewer-${index}" class="hidden bg-slate-50 border border-slate-200 rounded-lg p-3 flex flex-col sm:flex-row items-center gap-4">
+            <img id="photo-img-${index}" alt="Decrypted Member Photo"
+              class="max-h-64 max-w-full rounded-lg border border-slate-300 shadow-sm object-contain bg-white">
+            <div class="text-xs text-slate-600 space-y-1.5">
+              <div class="font-bold text-emerald-700"><i class="fa-solid fa-shield-check mr-1"></i>Decrypted in memory via Worker</div>
+              <div>Provider: <span class="font-mono">${escHtml(photo?.provider || "tg-enc-v1")}</span></div>
+              <div>File ID: <span class="font-mono break-all text-[11px]">${escHtml(photo?.file_id || "")}</span></div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input type="file" id="rowPhotoFile-${index}" accept="image/jpeg,image/png,image/webp,image/heic"
+              class="flex-1 bg-slate-50 border border-slate-300 rounded px-2.5 py-1.5 text-xs">
+            <button type="button" id="uploadRowPhotoBtn-${index}" onclick="uploadRowPhoto('${safeReg}', ${index})"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer flex items-center justify-center gap-1.5 shrink-0">
+              <i class="fa-solid fa-cloud-arrow-up"></i><span>${photo ? 'Replace Photo' : 'Encrypt & Upload'}</span>
+            </button>
+          </div>
+        </div>`;
+    }
+
+    async function loadAndDecryptRowPhoto(regNumber, index, silent = false) {
+      if (!hasAdminCreds()) {
+        if (!silent) alert("Please sign in with Admin credentials first.");
+        return;
+      }
+      const viewer = document.getElementById(`photo-viewer-${index}`);
+      const img = document.getElementById(`photo-img-${index}`);
+      const btn = document.getElementById(`loadPhotoBtn-${index}`);
+      if (!viewer || !img) return;
+
+      if (PHOTO_BLOB_URL_CACHE[regNumber]) {
+        img.src = PHOTO_BLOB_URL_CACHE[regNumber];
+        viewer.classList.remove("hidden");
+        return;
+      }
+
+      const origHtml = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Decrypting...</span>`;
+      }
+
+      try {
+        const res = await fetch(`${WORKER_BASE_URL}/photo/view?reg_number=${encodeURIComponent(regNumber)}`, {
+          method: "GET",
+          headers: adminHeaders({}, false)
+        });
+        if (!res.ok) {
+          const errJson = await res.json().catch(() => ({}));
+          throw new Error(errJson.error || `Failed to decrypt photo (${res.status})`);
+        }
+        const blob = await res.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        PHOTO_BLOB_URL_CACHE[regNumber] = objectUrl;
+        img.src = objectUrl;
+        viewer.classList.remove("hidden");
+      } catch (err) {
+        if (!silent) alert("Photo view failed: " + err.message);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+    }
+
+    async function uploadRowPhoto(regNumber, index) {
+      if (!hasAdminCreds()) {
+        alert("Please sign in with Admin credentials first.");
+        return;
+      }
+      const fileInput = document.getElementById(`rowPhotoFile-${index}`);
+      const rawFile = fileInput?.files?.[0];
+      if (!rawFile) {
+        alert("Please choose an image file first.");
+        return;
+      }
+
+      const btn = document.getElementById(`uploadRowPhotoBtn-${index}`);
+      const origHtml = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Encrypting &amp; Uploading...</span>`;
+      }
+
+      try {
+        const preparedFile = await compressImageForVault(rawFile);
+        const fd = new FormData();
+        fd.append("photo", preparedFile);
+        fd.append("reg_number", regNumber);
+
+        const res = await fetch(`${WORKER_BASE_URL}/photo/upload`, {
+          method: "POST",
+          headers: adminHeaders({}, false),
+          body: fd
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.error || "Upload failed.");
+
+        if (PHOTO_BLOB_URL_CACHE[regNumber]) {
+          URL.revokeObjectURL(PHOTO_BLOB_URL_CACHE[regNumber]);
+          delete PHOTO_BLOB_URL_CACHE[regNumber];
+        }
+
+        alert(`Encrypted photo uploaded for ${regNumber}.`);
+        await loadDashboardData();
+      } catch (err) {
+        alert("Photo upload failed: " + err.message);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+    }
+
+    async function deleteRowPhoto(regNumber, index) {
+      if (!hasAdminCreds()) {
+        alert("Please sign in with Admin credentials first.");
+        return;
+      }
+      if (!confirm(`Permanently delete the encrypted photo for ${regNumber}?`)) return;
+
+      try {
+        const res = await fetch(`${WORKER_BASE_URL}/admin/photo?reg_number=${encodeURIComponent(regNumber)}`, {
+          method: "DELETE",
+          headers: adminHeaders()
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.error || "Failed to purge photo.");
+
+        if (PHOTO_BLOB_URL_CACHE[regNumber]) {
+          URL.revokeObjectURL(PHOTO_BLOB_URL_CACHE[regNumber]);
+          delete PHOTO_BLOB_URL_CACHE[regNumber];
+        }
+
+        alert(`Photo purged for ${regNumber}.`);
+        await loadDashboardData();
+      } catch (err) {
+        alert("Photo delete failed: " + err.message);
+      }
     }
 
     const ACK_STORAGE_KEY = 'elwoic_acknowledged_regs';
@@ -1332,6 +1566,7 @@
                 <span class="font-mono font-bold text-xs text-indigo-900 bg-indigo-100 px-2 py-0.5 rounded">${escHtml(row.reg_number)}</span>
                 <span class="text-xs font-bold text-slate-700">${escHtml(row.name)}</span>
                 <span class="text-[10px] bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded font-semibold">${escHtml(row._folder)}</span>
+                ${row.photo?.file_id ? `<span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold"><i class="fa-solid fa-camera mr-0.5"></i>Photo</span>` : ''}
               </div>
               <div class="text-[11px] text-slate-500 mt-1">
                 <i class="fa-brands fa-whatsapp mr-1 text-emerald-600"></i>${escHtml(row.whatsapp)}
@@ -1373,35 +1608,60 @@
 
       const form = document.getElementById("manualAdminRegForm");
       const fd = new FormData(form);
+      const submitBtn = document.getElementById("manualSubmitBtn");
+      const origHtml = submitBtn ? submitBtn.innerHTML : "";
 
-      const payload = {
-        reg_number: fd.get("reg_number"),
-        name: fd.get("name"),
-        whatsapp: fd.get("whatsapp"),
-        occupation: fd.get("occupation"),
-        alt_contact: fd.get("alt_contact"),
-        email: fd.get("email"),
-        registrant_type: fd.get("registrant_type"),
-        house_name: fd.get("house_name"),
-        landmark: fd.get("landmark"),
-        ward_number: fd.get("ward_number"),
-        ward_name: fd.get("ward_name"),
-        post_office: fd.get("post_office"),
-        pincode: fd.get("pincode"),
-        region: fd.get("region"),
-        latitude: fd.get("latitude"),
-        longitude: fd.get("longitude"),
-        building_type: fd.get("building_type"),
-        alert_language: fd.get("alert_language"),
-        near_riverbank: form.elements["near_riverbank"].checked,
-        severe_waterlogging: form.elements["severe_waterlogging"].checked,
-        landslide_prone: form.elements["landslide_prone"].checked,
-        high_altitude: form.elements["high_altitude"].checked,
-        weather_sensitive_setup: form.elements["weather_sensitive_setup"].checked,
-        safe_area: form.elements["safe_area"].checked,
-      };
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Encrypting &amp; Committing...`;
+      }
 
       try {
+        let photoMeta = null;
+        const rawPhotoFile = document.getElementById("manualPhotoInput")?.files?.[0];
+        if (rawPhotoFile) {
+          const preparedFile = await compressImageForVault(rawPhotoFile);
+          const pFd = new FormData();
+          pFd.append("photo", preparedFile);
+          pFd.append("reg_number", fd.get("reg_number"));
+          const upRes = await fetch(`${WORKER_BASE_URL}/photo/upload`, {
+            method: "POST",
+            headers: adminHeaders({}, false),
+            body: pFd
+          });
+          const upJson = await upRes.json();
+          if (!upRes.ok || !upJson.success) throw new Error(upJson.error || "Photo vault upload failed.");
+          photoMeta = upJson.photo;
+        }
+
+        const payload = {
+          reg_number: fd.get("reg_number"),
+          name: fd.get("name"),
+          whatsapp: fd.get("whatsapp"),
+          occupation: fd.get("occupation"),
+          alt_contact: fd.get("alt_contact"),
+          email: fd.get("email"),
+          registrant_type: fd.get("registrant_type"),
+          house_name: fd.get("house_name"),
+          landmark: fd.get("landmark"),
+          ward_number: fd.get("ward_number"),
+          ward_name: fd.get("ward_name"),
+          post_office: fd.get("post_office"),
+          pincode: fd.get("pincode"),
+          region: fd.get("region"),
+          latitude: fd.get("latitude"),
+          longitude: fd.get("longitude"),
+          building_type: fd.get("building_type"),
+          alert_language: fd.get("alert_language"),
+          near_riverbank: form.elements["near_riverbank"].checked,
+          severe_waterlogging: form.elements["severe_waterlogging"].checked,
+          landslide_prone: form.elements["landslide_prone"].checked,
+          high_altitude: form.elements["high_altitude"].checked,
+          weather_sensitive_setup: form.elements["weather_sensitive_setup"].checked,
+          safe_area: form.elements["safe_area"].checked,
+          photo: photoMeta
+        };
+
         const response = await fetch(`${WORKER_BASE_URL}/admin/manual-register`, {
           method: "POST",
           headers: adminHeaders(),
@@ -1411,12 +1671,18 @@
         const result = await response.json();
         if (!response.ok || !result.success) throw new Error(result.error || "Manual registration failed.");
 
-        alert(`Success! Entry ${payload.reg_number} created successfully.`);
+        alert(`Success! Entry ${payload.reg_number} created successfully${photoMeta ? " with encrypted photo" : ""}.`);
         form.reset();
+        clearManualPhoto();
         document.getElementById('manualRegFormContainer').classList.add('hidden');
         loadDashboardData();
       } catch (err) {
         alert("Error creating record: " + err.message);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origHtml;
+        }
       }
     }
 
@@ -1576,12 +1842,20 @@
           : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 animate-pulse">PENDING</span>`;
 
         const changesRows = (req.changes && typeof req.changes === 'object')
-          ? Object.entries(req.changes).map(([field, val]) => `
-              <tr class="border-b border-slate-100 text-xs">
-                <td class="py-1.5 font-bold text-slate-700 uppercase">${escHtml(field.replace(/_/g, ' '))}</td>
-                <td class="py-1.5 text-rose-600 line-through">${escHtml(val.from ?? '—')}</td>
-                <td class="py-1.5 text-emerald-700 font-semibold">→ ${escHtml(val.to)}</td>
-              </tr>`).join('')
+          ? Object.entries(req.changes).map(([field, val]) => {
+              const fromDisplay = (val && typeof val.from === 'object' && val.from !== null)
+                ? (val.from.file_id ? `Photo (${val.from.mime_type || 'enc'})` : JSON.stringify(val.from))
+                : (val?.from ?? '—');
+              const toDisplay = (val && typeof val.to === 'object' && val.to !== null)
+                ? (val.to.file_id ? `New Encrypted Photo (${val.to.mime_type || 'image'})` : JSON.stringify(val.to))
+                : (val?.to ?? '');
+              return `
+                <tr class="border-b border-slate-100 text-xs">
+                  <td class="py-1.5 font-bold text-slate-700 uppercase">${escHtml(field.replace(/_/g, ' '))}</td>
+                  <td class="py-1.5 text-rose-600 line-through">${escHtml(fromDisplay)}</td>
+                  <td class="py-1.5 text-emerald-700 font-semibold">→ ${escHtml(toDisplay)}</td>
+                </tr>`;
+            }).join('')
           : `<tr><td colspan="3" class="py-2 text-xs text-slate-400 italic">No field diffs recorded.</td></tr>`;
 
         const safeApp = escAttr(req.app_number);
@@ -1789,9 +2063,9 @@
         MEMBER_SUPPORT_TICKETS = [];
         const tree = json.data || {};
         for (const [regNum, ticketsMap] of Object.entries(tree)) {
-          if (!ticketsMap || typeof ticketsMap !== 'object') continue;
+          if (!ticketsMap || typeof ticketsMap !== "object") continue;
           for (const [tId, t] of Object.entries(ticketsMap)) {
-            if (!t || typeof t !== 'object') continue;
+            if (!t || typeof t !== "object") continue;
             MEMBER_SUPPORT_TICKETS.push({
               ticket_id: t.ticket_id || tId,
               reg_number: t.reg_number || regNum,
@@ -2247,6 +2521,7 @@
         const formattedDate = row.created_at ? new Date(row.created_at).toLocaleString("en-IN") : "N/A";
         const hasPendingUpdate = !!UPDATE_REQUESTS[row.reg_number];
         const isNewReg = !ackedSet.has(row.reg_number);
+        const hasPhoto = Boolean(row.photo && row.photo.file_id);
 
         const updateBadge = hasPendingUpdate ? `
           <button type="button" onclick="event.stopPropagation(); switchTab('updates');"
@@ -2258,6 +2533,12 @@
           <span onclick="event.stopPropagation(); acknowledgeRegistrant('${row.reg_number}')" title="Click to acknowledge"
             class="ml-1 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-300 cursor-pointer hover:bg-sky-200">
             <i class="fa-solid fa-star mr-1 text-[10px]"></i>NEW
+          </span>` : "";
+
+        const photoBadge = hasPhoto ? `
+          <span title="Encrypted Photo in Vault"
+            class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+            <i class="fa-solid fa-camera"></i>
           </span>` : "";
 
         const formHtml = `
@@ -2318,16 +2599,17 @@
             </div>
           </form>`;
 
+        const photoCardHtml = buildPhotoCardHtml(row, index);
         const logsHtml = buildLogsSectionHtml(row.reg_number, index);
 
         return `
-          <tr data-row="${index}" data-reg="${escAttr(row.reg_number)}" onclick="toggleRowDetails('details-${index}',this)"
+          <tr data-row="${index}" data-reg="${escAttr(row.reg_number)}" data-has-photo="${hasPhoto ? '1' : '0'}" onclick="toggleRowDetails('details-${index}',this)"
             class="hover:bg-slate-50/80 transition-colors cursor-pointer border-b border-slate-100 group ${hasPendingUpdate ? "bg-amber-50/20" : ""}">
             <td class="py-3 px-4 text-center text-slate-400 group-hover:text-indigo-600">
               <i class="fa-solid fa-chevron-right text-xs transform transition-transform duration-200 indicator-arrow"></i>
             </td>
             <td class="py-3 px-4 font-mono text-xs text-indigo-900 font-bold">
-              <div class="flex items-center flex-wrap gap-1">${row.reg_number}${updateBadge}${newBadge}</div>
+              <div class="flex items-center flex-wrap gap-1">${row.reg_number}${updateBadge}${newBadge}${photoBadge}</div>
             </td>
             <td class="py-3 px-4 font-medium text-slate-900">${row.name}</td>
             <td class="py-3 px-4">
@@ -2352,6 +2634,7 @@
           <tr id="details-${index}" class="hidden bg-slate-50/50">
             <td colspan="8" class="p-6 border-b border-slate-200 space-y-6">
               ${formHtml}
+              ${photoCardHtml}
               ${logsHtml}
             </td>
           </tr>`;
@@ -2385,8 +2668,12 @@
       if (!isHidden) {
         const regNumber = rowEl?.getAttribute("data-reg");
         const rowIdx = rowEl?.getAttribute("data-row");
+        const hasPhoto = rowEl?.getAttribute("data-has-photo") === "1";
         if (regNumber && rowIdx !== null) {
           loadRegistrationLogs(regNumber, Number(rowIdx));
+          if (hasPhoto) {
+            loadAndDecryptRowPhoto(regNumber, Number(rowIdx), true);
+          }
         }
       }
     }
@@ -2480,18 +2767,19 @@
         const matchR = !region  || row.region  === region;
         const matchU = !updates ||
                        (updates === "has_update" && UPDATE_REQUESTS[row.reg_number]) ||
-                       (updates === "is_new" && !ackedSet.has(row.reg_number));
+                       (updates === "is_new" && !ackedSet.has(row.reg_number)) ||
+                       (updates === "has_photo" && Boolean(row.photo && row.photo.file_id));
         return matchQ && matchF && matchR && matchU;
       }));
     }
 
     function exportToCSV() {
       if (MASTER_DATASET.length === 0) { alert("No data loaded."); return; }
-      const headers = ["Reg Number","Category","Name","WhatsApp","House","Ward No","Ward Name","Post Office","Pincode","Region","Building","Occupation","Registrant Type","Created At"];
+      const headers = ["Reg Number","Category","Name","WhatsApp","House","Ward No","Ward Name","Post Office","Pincode","Region","Building","Occupation","Registrant Type","Has Photo","Created At"];
       const rows = MASTER_DATASET.map(r => [
         r.reg_number, r._folder, r.name, r.whatsapp, r.house_name, r.ward_number,
         r.ward_name, r.post_office, r.pincode, r.region, r.building_type,
-        r.occupation, r.registrant_type, r.created_at
+        r.occupation, r.registrant_type, (r.photo && r.photo.file_id) ? "Yes" : "No", r.created_at
       ]);
       const csv = "data:text/csv;charset=utf-8," +
         [headers, ...rows].map(row =>
@@ -3672,5 +3960,6 @@
       setInterval(updateLiveTimers, 1000);
     };
   </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e9220bd56c334ef2b9294f00b8f95788","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
