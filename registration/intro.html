@@ -467,6 +467,18 @@
       flex-wrap: wrap;
       box-shadow: 0 8px 20px rgba(15, 41, 74, 0.15);
     }
+    .id-hero-left { display: flex; align-items: center; gap: 16px; }
+    .hero-photo-box {
+      width: 68px;
+      height: 82px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.1);
+      border: 1.5px solid rgba(255,255,255,0.28);
+      overflow: hidden;
+      display: none;
+      flex-shrink: 0;
+    }
+    .hero-photo-box img { width: 100%; height: 100%; object-fit: cover; }
     .id-hero-label {
       font-size: 11px;
       font-weight: 700;
@@ -720,7 +732,7 @@
     .lbl-txt { color: #333; font-size: 13px; }
     .val-txt { font-weight: 600; color: #000; word-break: break-word; overflow-wrap: break-word; }
     .pd-section-header { font-weight: 700; font-size: 14px; color: #1A5F9C; padding: 8px 0 3px 0; border-bottom: 1px solid #1A5F9C; margin-bottom: 4px; margin-top: 4px; }
-    .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #000; }
+    .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 700; color: #0F294A; letter-spacing: 0.03em; }
   </style>
 </head>
 <body>
@@ -850,10 +862,15 @@
   <div id="dashboard-view">
 
     <div class="id-hero-card">
-      <div>
-        <div class="id-hero-label">YOUR PERMANENT ELWOIC REGISTRATION ID</div>
-        <div class="id-hero-number" id="dash-reg-number">—</div>
-        <div class="id-hero-name" id="dash-member-name">—</div>
+      <div class="id-hero-left">
+        <div class="hero-photo-box" id="hero-photo-box">
+          <img id="hero-photo-img" alt="Member Photo" />
+        </div>
+        <div>
+          <div class="id-hero-label">YOUR PERMANENT ELWOIC REGISTRATION ID</div>
+          <div class="id-hero-number" id="dash-reg-number">—</div>
+          <div class="id-hero-name" id="dash-member-name">—</div>
+        </div>
       </div>
       <div class="id-hero-actions">
         <button type="button" class="btn-hero-pill" id="dash-copy-btn" onclick="copyDashRegNumber()" data-ml="ID കോപ്പി ചെയ്യുക" data-en="Copy ID">ID കോപ്പി ചെയ്യുക</button>
@@ -1004,6 +1021,12 @@
               </div>
             </div>
 
+            <div class="field-group">
+              <label class="field-label" data-ml="ഫോട്ടോ പുതുക്കുക (Optional · Encrypted Vault)" data-en="Update Profile Photo (Optional · Encrypted Vault)">ഫോട്ടോ പുതുക്കുക (Optional · Encrypted Vault)</label>
+              <div class="field-hint" data-ml="പുതിയ ഫോട്ടോ തിരഞ്ഞെടുത്താൽ അത് എൻക്രിപ്റ്റ് ചെയ്ത് അഡ്മിൻ അംഗീകാരത്തിനായി സമർപ്പിക്കപ്പെടും." data-en="Choose a new photo (JPEG/PNG/WEBP) to attach to your update request.">പുതിയ ഫോട്ടോ തിരഞ്ഞെടുത്താൽ അത് എൻക്രിപ്റ്റ് ചെയ്ത് അഡ്മിൻ അംഗീകാരത്തിനായി സമർപ്പിക്കപ്പെടും.</div>
+              <input type="file" id="du-photo" accept="image/jpeg,image/png,image/webp,image/heic" class="field-input" style="padding:8px 12px;" />
+            </div>
+
             <div class="field-label" style="margin-bottom:8px;" data-ml="സ്ഥലത്തെ പ്രത്യേകതകൾ / അപകടസാധ്യതാ വിവരങ്ങൾ" data-en="Area &amp; Vulnerability Flags">സ്ഥലത്തെ പ്രത്യേകതകൾ / അപകടസാധ്യതാ വിവരങ്ങൾ</div>
             <div class="edit-flags-grid">
               <label class="edit-flag-item"><input type="checkbox" id="du-near-riverbank" /><span>Near Riverbank (പുഴയോരം)</span></label>
@@ -1138,8 +1161,8 @@
       <tr>
         <td style="width: 42%; vertical-align: top; line-height: 1.4;">
           <p>ഫോൺ: 04933 316 750</p>
-          <p>ഔദ്യോഗിക ഇമെയിൽ: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="036a6d656c43666f746c6a602d6a6d">[email&#160;protected]</a></p>
-          <p>ഓഫീസ് ഇമെയിൽ: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="63060f140c0a00060f020e08160f020e23040e020a0f4d000c0e">[email&#160;protected]</a></p>
+          <p>ഔദ്യോഗിക ഇമെയിൽ: info@elwoic.in</p>
+          <p>ഓഫീസ് ഇമെയിൽ: elwoicelamkulam@gmail.com</p>
           <p>വെബ് സൈറ്റ്: www.elwoic.in</p>
         </td>
         <td style="width: 58%; text-align: right; vertical-align: top; line-height: 1.4; font-family: 'Inter', sans-serif; padding-right: 6px; box-sizing: border-box;">
@@ -1158,39 +1181,28 @@
       </tr>
     </table>
 
+    <!-- രജിസ്ട്രേഷൻ വിവരങ്ങൾ: Direct values on left + Member Photo on right -->
     <div class="pd-section-header">രജിസ്ട്രേഷൻ വിവരങ്ങൾ</div>
-    <table class="row-table">
+    <table style="width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 4px;">
       <tr>
-        <td class="pd-cell lbl-txt" style="width: 22%;">രജിസ്ട്രേഷൻ നമ്പർ</td>
-        <td class="pd-cell" style="width: 3%;">:</td>
-        <td class="pd-cell val-txt reg-num-txt" id="pd-reg-number" style="width: 25%;">—</td>
-        <td class="pd-cell lbl-txt" style="width: 22%; padding-left: 15px;">രജിസ്ട്രേഷൻ തീയതി</td>
-        <td class="pd-cell" style="width: 3%;">:</td>
-        <td class="pd-cell val-txt" id="pd-reg-date" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
-      </tr>
-    </table>
-    <table class="row-table">
-      <tr>
-        <td class="pd-cell lbl-txt" style="width: 22%;">പൂർണനാമം</td>
-        <td class="pd-cell" style="width: 3%;">:</td>
-        <td class="pd-cell val-txt" id="pd-name" style="width: 75%;">—</td>
-      </tr>
-    </table>
-    <table class="row-table">
-      <tr>
-        <td class="pd-cell lbl-txt" style="width: 22%;">വാട്സ്ആപ്പ് നമ്പർ</td>
-        <td class="pd-cell" style="width: 3%;">:</td>
-        <td class="pd-cell val-txt" id="pd-whatsapp" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
-        <td class="pd-cell lbl-txt" style="width: 14%; padding-left: 15px;">ഇമെയിൽ</td>
-        <td class="pd-cell" style="width: 3%;">:</td>
-        <td class="pd-cell val-txt" id="pd-email" style="width: 33%; font-family:'Inter',sans-serif;">—</td>
-      </tr>
-    </table>
-    <table class="row-table">
-      <tr>
-        <td class="pd-cell lbl-txt" style="width: 22%;">പുതുക്കിയ തവണ</td>
-        <td class="pd-cell" style="width: 3%;">:</td>
-        <td class="pd-cell val-txt" id="pd-update-count" style="width: 75%; font-family:'Inter',sans-serif;">0</td>
+        <td style="width: 78%; vertical-align: top; padding-right: 12px;">
+          <div style="margin-bottom: 3px;">
+            <span class="reg-num-txt" id="pd-reg-number">—</span>
+          </div>
+          <div style="font-size: 16px; font-weight: 700; color: #000; margin-bottom: 4px;" id="pd-name">—</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 12.5px; color: #1E293B; font-weight: 600; margin-bottom: 3px;">
+            <span id="pd-whatsapp">—</span> &nbsp;·&nbsp; <span id="pd-email">—</span>
+          </div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 12px; color: #334155; font-weight: 600;">
+            Registered: <span id="pd-reg-date">—</span> &nbsp;·&nbsp; Updates: <span id="pd-update-count">0</span>
+          </div>
+        </td>
+        <td style="width: 22%; vertical-align: middle; text-align: right;">
+          <div id="pd-photo-frame" style="width: 88px; height: 106px; border: 1.5px solid #1A5F9C; border-radius: 6px; background: #F8FAFC; margin-left: auto; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+            <img id="pd-member-photo" alt="Member Photo" style="width: 100%; height: 100%; object-fit: cover; display: none;" />
+            <span id="pd-photo-placeholder" style="font-family: 'Inter', sans-serif; font-size: 9.5px; color: #64748B; text-align: center; padding: 4px; line-height: 1.25;">No Photo</span>
+          </div>
+        </td>
       </tr>
     </table>
 
@@ -1295,11 +1307,10 @@
     </table>
 
     <div style="border-top: 1px solid #ccc; margin-top: 10px; padding-top: 6px; text-align: center; font-family: 'Inter', sans-serif; font-size: 10px; color: #555;">
-      ELWOIC · Independent, Non-profit Weather Monitoring Initiative · Serving Community<br/><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="620b0c040d22070e150d0b014c0b0c">[email&#160;protected]</a> · 04933 316 750 · www.elwoic.in
+      ELWOIC · Independent, Non-profit Weather Monitoring Initiative · Serving Community<br/>info@elwoic.in · 04933 316 750 · www.elwoic.in
     </div>
   </div>
 </div>
-
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   const WORKER_URL = 'https://elwoic-registration.bold-waterfall-0d01.workers.dev';
   const TOKEN_KEY  = 'elwoic_member_token';
@@ -1312,6 +1323,7 @@
   let loginWaChallengeId = null;
   let loginEmailChallengeId = null;
   let loginWaPollTimer = null;
+  let cachedMemberPhotoDataUrl = '';
 
   function setLang(lang) {
     currentLang = lang;
@@ -1338,12 +1350,13 @@
     if (tok) localStorage.setItem(TOKEN_KEY, tok);
     else localStorage.removeItem(TOKEN_KEY);
   }
-  function memberAuthHeaders() {
-    return {
-      'Content-Type': 'application/json',
+  function memberAuthHeaders(includeJson = true) {
+    const h = {
       'Authorization': 'Bearer ' + getMemberToken(),
       'X-Device-Label': 'ELWOIC Member Portal (Web)'
     };
+    if (includeJson) h['Content-Type'] = 'application/json';
+    return h;
   }
 
   function parseIdentifier(raw) {
@@ -1537,11 +1550,30 @@
     } catch (_) {}
   }
 
+  async function fetchMemberPhotoDataUrl(regNumber) {
+    if (!regNumber || !getMemberToken()) return '';
+    try {
+      const res = await fetch(`${WORKER_URL}/photo/view?reg_number=${encodeURIComponent(regNumber)}`, {
+        headers: { 'Authorization': 'Bearer ' + getMemberToken() }
+      });
+      if (!res.ok) return '';
+      const blob = await res.blob();
+      return await new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+        reader.readAsDataURL(blob);
+      });
+    } catch {
+      return '';
+    }
+  }
+
   function enterDashboard(record, logs, requests = [], sessions = []) {
     currentRecord = record;
     currentLogs = logs || [];
     currentRequests = requests || [];
     currentSessions = sessions || [];
+    cachedMemberPhotoDataUrl = '';
 
     document.getElementById('login-view').style.display = 'none';
     document.getElementById('dashboard-view').style.display = 'block';
@@ -1549,6 +1581,20 @@
 
     document.getElementById('dash-reg-number').textContent = record.reg_number || '—';
     document.getElementById('dash-member-name').textContent = `${record.name || ''} · +91 ${record.whatsapp || ''}`;
+
+    const heroPhotoBox = document.getElementById('hero-photo-box');
+    const heroPhotoImg = document.getElementById('hero-photo-img');
+    if (record.photo && record.photo.file_id) {
+      fetchMemberPhotoDataUrl(record.reg_number).then(dataUrl => {
+        if (!dataUrl) return;
+        cachedMemberPhotoDataUrl = dataUrl;
+        heroPhotoImg.src = dataUrl;
+        heroPhotoBox.style.display = 'block';
+      });
+    } else {
+      heroPhotoImg.removeAttribute('src');
+      heroPhotoBox.style.display = 'none';
+    }
 
     renderProfileGrid(record);
     prefillUpdateForm(record);
@@ -1564,6 +1610,8 @@
     currentLogs = [];
     currentRequests = [];
     currentSessions = [];
+    cachedMemberPhotoDataUrl = '';
+    document.getElementById('hero-photo-box').style.display = 'none';
     document.getElementById('dashboard-view').style.display = 'none';
     document.getElementById('login-view').style.display = 'block';
     document.getElementById('signout-btn').style.display = 'none';
@@ -1633,6 +1681,9 @@
     document.getElementById('du-registrant-type').value = r.registrant_type || 'Household';
     document.getElementById('du-alert-lang').value = r.alert_language || 'ml';
 
+    const photoInput = document.getElementById('du-photo');
+    if (photoInput) photoInput.value = '';
+
     document.getElementById('du-near-riverbank').checked = Boolean(r.near_riverbank);
     document.getElementById('du-severe-waterlogging').checked = Boolean(r.severe_waterlogging);
     document.getElementById('du-landslide-prone').checked = Boolean(r.landslide_prone);
@@ -1640,6 +1691,25 @@
     document.getElementById('du-weather-sensitive').checked = Boolean(r.weather_sensitive_setup);
     document.getElementById('du-safe-area').checked = Boolean(r.safe_area);
     document.getElementById('du-reason').value = '';
+  }
+
+  async function compressPhotoForUpdate(file, maxWidth = 1280, quality = 0.82) {
+    if (!file || !file.type.startsWith('image/')) return file;
+    if (file.type === 'image/heic' || file.type === 'image/heif') return file;
+    try {
+      const bitmap = await createImageBitmap(file);
+      const scale = bitmap.width > maxWidth ? maxWidth / bitmap.width : 1;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(bitmap.width * scale);
+      canvas.height = Math.round(bitmap.height * scale);
+      canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close();
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+      if (!blob || blob.size >= file.size) return file;
+      return new File([blob], (file.name || 'photo').replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' });
+    } catch {
+      return file;
+    }
   }
 
   async function submitMemberUpdate(e) {
@@ -1692,8 +1762,31 @@
       if (nextBool !== origBool) changes[key] = { from: origBool ? 'Yes' : 'No', to: nextBool ? 'Yes' : 'No' };
     }
 
+    const rawPhoto = document.getElementById('du-photo')?.files?.[0];
+    if (rawPhoto) {
+      const preparedPhoto = await compressPhotoForUpdate(rawPhoto);
+      const pFd = new FormData();
+      pFd.append('photo', preparedPhoto);
+      pFd.append('reg_number', currentRecord.reg_number);
+      const upRes = await fetch(`${WORKER_URL}/photo/upload`, {
+        method: 'POST',
+        headers: memberAuthHeaders(false),
+        body: pFd
+      });
+      const upJson = await upRes.json();
+      if (!upRes.ok || !upJson.success || !upJson.photo) {
+        errBox.textContent = upJson.error || 'Failed to upload photo.';
+        errBox.classList.add('visible');
+        return;
+      }
+      changes.photo = {
+        from: currentRecord.photo?.file_id ? 'Existing Photo' : 'None',
+        to: upJson.photo
+      };
+    }
+
     if (Object.keys(changes).length === 0) {
-      errBox.textContent = currentLang === 'ml' ? 'കുറഞ്ഞത് ഒരു ഫീൽഡെങ്കിലും മാറ്റുക.' : 'Please modify at least one field or flag.';
+      errBox.textContent = currentLang === 'ml' ? 'കുറഞ്ഞത് ഒരു ഫീൽഡെങ്കിലും മാറ്റുക.' : 'Please modify at least one field, photo, or flag.';
       errBox.classList.add('visible');
       return;
     }
@@ -1708,7 +1801,7 @@
     try {
       const res = await fetch(`${WORKER_URL}/update`, {
         method: 'POST',
-        headers: memberAuthHeaders(),
+        headers: memberAuthHeaders(true),
         body: JSON.stringify({ app_number: appNumber, reason, changes })
       });
       const data = await res.json();
@@ -1716,6 +1809,7 @@
 
       alert(currentLang === 'ml' ? `പുതുക്കൽ അഭ്യർത്ഥന സമർപ്പിച്ചു! അഭ്യർത്ഥന നമ്പർ: ${appNumber}` : `Update request submitted! Application Number: ${appNumber}`);
       document.getElementById('du-reason').value = '';
+      if (photoInput) photoInput.value = '';
       await loadMemberRequests();
       await refreshDashboardData();
       switchDashPane('requests');
@@ -1820,7 +1914,7 @@
     try {
       const res = await fetch(`${WORKER_URL}/update-request-reply`, {
         method: 'POST',
-        headers: memberAuthHeaders(),
+        headers: memberAuthHeaders(true),
         body: JSON.stringify({ app_number: appNumber, reply })
       });
       const data = await res.json();
@@ -1833,7 +1927,6 @@
     }
   }
 
-  // Combines activity logs + update request milestones into one chronological timeline
   function renderUnifiedTimeline(logs, requests) {
     const box = document.getElementById('dash-logs-list');
     const combined = [];
@@ -1909,7 +2002,7 @@
     try {
       const res = await fetch(`${WORKER_URL}/auth/sessions/revoke`, {
         method: 'POST',
-        headers: memberAuthHeaders(),
+        headers: memberAuthHeaders(true),
         body: JSON.stringify({ session_id: sessionId })
       });
       const data = await res.json();
@@ -1926,7 +2019,7 @@
     try {
       const res = await fetch(`${WORKER_URL}/auth/sessions/revoke`, {
         method: 'POST',
-        headers: memberAuthHeaders(),
+        headers: memberAuthHeaders(true),
         body: JSON.stringify({ revoke_others: true })
       });
       const data = await res.json();
@@ -1959,7 +2052,7 @@
     try {
       const res = await fetch(`${WORKER_URL}/support/message`, {
         method: 'POST',
-        headers: memberAuthHeaders(),
+        headers: memberAuthHeaders(true),
         body: JSON.stringify({ subject: subject || 'Member Support', message })
       });
       const data = await res.json();
@@ -2014,7 +2107,7 @@
     set('pd-reg-date',     dateStr);
     set('pd-issue-date',   dateStr);
     set('pd-name',         r.name);
-    set('pd-whatsapp',     r.whatsapp);
+    set('pd-whatsapp',     r.whatsapp ? `+91 ${r.whatsapp}` : '—');
     set('pd-email',        r.email || '—');
     set('pd-update-count', String(r.update_count || 0));
     set('pd-house',        r.house_name);
@@ -2050,6 +2143,22 @@
       } catch { return ''; }
     }
 
+    const memberPhotoB64 = (r.photo && r.photo.file_id)
+      ? (cachedMemberPhotoDataUrl || await fetchMemberPhotoDataUrl(r.reg_number))
+      : '';
+
+    const pdPhotoImg = document.getElementById('pd-member-photo');
+    const pdPhotoPlaceholder = document.getElementById('pd-photo-placeholder');
+    if (memberPhotoB64) {
+      pdPhotoImg.src = memberPhotoB64;
+      pdPhotoImg.style.display = 'block';
+      pdPhotoPlaceholder.style.display = 'none';
+    } else {
+      pdPhotoImg.removeAttribute('src');
+      pdPhotoImg.style.display = 'none';
+      pdPhotoPlaceholder.style.display = 'block';
+    }
+
     const [logoB64, sealB64, seal2B64] = await Promise.all([
       toBase64('/images/ELWOIC.png'),
       toBase64('/images/elwoic_seal.png.png'),
@@ -2067,7 +2176,7 @@
       try { await document.fonts.ready; } catch (e) {}
     }
     const settleImages = Array.from(element.querySelectorAll('img')).map(img => {
-      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+      if (!img.getAttribute('src') || (img.complete && img.naturalWidth > 0)) return Promise.resolve();
       return new Promise(resolve => {
         img.addEventListener('load', resolve, { once: true });
         img.addEventListener('error', resolve, { once: true });
