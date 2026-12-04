@@ -304,25 +304,27 @@
     .modal-body-frame { flex: 1; overflow-y: auto; background: #475569; padding: 20px; display: flex; justify-content: center; }
     .preview-container-wrapper { background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.3); width: 100%; max-width: 750px; padding: 20px; box-sizing: border-box; }
 
-    /* Official Single-Page Registration Slip PDF (Update count only) */
+    /* Official Single-Page Registration Slip PDF */
     #print-doc {
       display: none;
       width: 750px;
       max-width: 750px;
       background: #fff;
       font-family: 'Noto Sans Malayalam', sans-serif;
-      font-size: 14px;
+      font-size: 13.5px;
       color: #000;
-      line-height: 1.4;
+      line-height: 1.45;
       box-sizing: border-box;
-      padding: 10px 15px;
+      padding: 8px 14px;
+      word-break: normal;
+      overflow-wrap: break-word;
     }
     .row-table { width: 100%; border-collapse: collapse; margin-bottom: 2px; table-layout: fixed; }
-    .pd-cell { padding: 3px 0; vertical-align: top; font-size: 13.5px; }
-    .lbl-txt { color: #333; font-size: 13px; }
-    .val-txt { font-weight: 600; color: #000; word-break: break-word; overflow-wrap: break-word; }
-    .pd-section-header { font-weight: 700; font-size: 14px; color: #1A5F9C; padding: 8px 0 3px 0; border-bottom: 1px solid #1A5F9C; margin-bottom: 4px; margin-top: 4px; }
-    .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #000; }
+    .pd-cell { padding: 3px 2px; vertical-align: top; font-size: 13px; line-height: 1.45; word-break: normal; overflow-wrap: break-word; }
+    .lbl-txt { color: #333; font-size: 12.5px; }
+    .val-txt { font-weight: 600; color: #000; word-break: normal; overflow-wrap: break-word; }
+    .pd-section-header { font-weight: 700; font-size: 13.5px; color: #1A5F9C; padding: 6px 0 3px 0; border-bottom: 1px solid #1A5F9C; margin-bottom: 4px; margin-top: 4px; }
+    .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 14.5px; font-weight: 700; color: #000; }
   </style>
 </head>
 <body>
@@ -452,34 +454,34 @@
   </div>
 </div>
 
-<!-- Official A4 PDF Structure Container (Update Count Only — No Full Log Dump) -->
+<!-- Official A4 PDF Structure Container -->
 <div id="print-doc-holder" style="position:absolute; left:-9999px; top:0; background:#fff;">
 <div id="print-doc">
 
-  <table style="width: 100%; table-layout: fixed; border-bottom: 3px solid #1A5F9C; padding-bottom: 6px; margin-bottom: 6px;">
+  <table style="width: 100%; table-layout: fixed; border-bottom: 3px solid #1A5F9C; padding-bottom: 5px; margin-bottom: 5px;">
     <tr>
-      <td style="width: 75px; vertical-align: middle;">
-        <img class="pd-logo" src="/images/ELWOIC.png" alt="Logo" style="width: 70px; height: 70px; object-fit: contain;" />
+      <td style="width: 72px; vertical-align: middle;">
+        <img class="pd-logo" src="/images/ELWOIC.png" alt="Logo" style="width: 66px; height: 66px; object-fit: contain;" />
       </td>
-      <td style="text-align: center; vertical-align: middle; padding: 0 10px;">
-        <div style="font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #1A5F9C; line-height: 1.2;">Elamkulam Local Weather Observation And Information Centre</div>
-        <div style="font-size: 13px; font-weight: 600; color: #1A5F9C; margin-top: 4px;">ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം</div>
+      <td style="text-align: center; vertical-align: middle; padding: 0 8px;">
+        <div style="font-family: 'Inter', sans-serif; font-size: 14.5px; font-weight: 700; color: #1A5F9C; line-height: 1.2;">Elamkulam Local Weather Observation And Information Centre</div>
+        <div style="font-size: 12.5px; font-weight: 600; color: #1A5F9C; margin-top: 3px;">ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം</div>
       </td>
-      <td style="width: 75px; vertical-align: middle; text-align: right;">
-        <img class="pd-seal" src="/images/Elamkulam Weather Logo Design.1.png" alt="Seal" style="width: 70px; height: 70px; object-fit: contain;" />
+      <td style="width: 72px; vertical-align: middle; text-align: right;">
+        <img class="pd-seal" src="/images/Elamkulam Weather Logo Design.1.png" alt="Seal" style="width: 66px; height: 66px; object-fit: contain;" />
       </td>
     </tr>
   </table>
 
-  <table style="width: 100%; table-layout: fixed; border-bottom: 1px solid #ddd; padding-bottom: 4px; margin-bottom: 6px; font-size: 11px; color: #333;">
+  <table style="width: 100%; table-layout: fixed; border-bottom: 1px solid #ddd; padding-bottom: 4px; margin-bottom: 5px; font-size: 11px; color: #333;">
     <tr>
-      <td style="width: 42%; vertical-align: top; line-height: 1.4;">
+      <td style="width: 44%; vertical-align: top; line-height: 1.4;">
         <p>ഫോൺ: 04933 316 750</p>
         <p>ഔദ്യോഗിക ഇമെയിൽ: info@elwoic.in</p>
         <p>ഓഫീസ് ഇമെയിൽ: elwoicelamkulam@gmail.com</p>
         <p>വെബ് സൈറ്റ്: www.elwoic.in</p>
       </td>
-      <td style="width: 58%; text-align: right; vertical-align: top; line-height: 1.4; font-family: 'Inter', sans-serif; padding-right: 6px; box-sizing: border-box;">
+      <td style="width: 56%; text-align: right; vertical-align: top; line-height: 1.4; font-family: 'Inter', sans-serif; padding-right: 4px; box-sizing: border-box;">
         <p>Elamkulam Local Weather Observation And Information Centre</p>
         <p>Palathole, Elamkulam</p>
         <p>Malappuram – 679340</p>
@@ -490,118 +492,118 @@
 
   <table style="width: 100%; table-layout: fixed; border: 1px solid #1A5F9C; margin-bottom: 4px; background-color: #F4F8FC;">
     <tr>
-      <td style="padding: 5px 10px; font-weight: 700; color: #1A5F9C; font-family: 'Inter', sans-serif; font-size: 12.5px; width: 50%;">Registration Acknowledgment</td>
-      <td style="padding: 5px 10px; font-weight: 700; color: #1A5F9C; font-size: 12px; text-align: right; width: 50%;">രജിസ്ട്രേഷൻ സ്ഥിതീകരണം</td>
+      <td style="padding: 4px 10px; font-weight: 700; color: #1A5F9C; font-family: 'Inter', sans-serif; font-size: 12px; width: 50%;">Registration Acknowledgment</td>
+      <td style="padding: 4px 10px; font-weight: 700; color: #1A5F9C; font-size: 12px; text-align: right; width: 50%;">രജിസ്ട്രേഷൻ സ്ഥിതീകരണം</td>
     </tr>
   </table>
 
   <div class="pd-section-header">രജിസ്ട്രേഷൻ വിവരങ്ങൾ</div>
   <table class="row-table">
     <tr>
-      <td class="pd-cell lbl-txt" style="width: 22%;">രജിസ്ട്രേഷൻ നമ്പർ</td>
+      <td class="pd-cell lbl-txt" style="width: 24%;">രജിസ്ട്രേഷൻ നമ്പർ</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt reg-num-txt" id="pd-reg-number" style="width: 25%;">—</td>
-      <td class="pd-cell lbl-txt" style="width: 22%; padding-left: 15px;">രജിസ്ട്രേഷൻ തീയതി</td>
+      <td class="pd-cell val-txt reg-num-txt" id="pd-reg-number" style="width: 23%;">—</td>
+      <td class="pd-cell lbl-txt" style="width: 24%; padding-left: 12px;">രജിസ്ട്രേഷൻ തീയതി</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-reg-date" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
+      <td class="pd-cell val-txt" id="pd-reg-date" style="width: 23%; font-family:'Inter',sans-serif;">—</td>
     </tr>
   </table>
   <table class="row-table">
     <tr>
-      <td class="pd-cell lbl-txt" style="width: 22%;">പൂർണനാമം</td>
+      <td class="pd-cell lbl-txt" style="width: 24%;">പൂർണനാമം</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-name" style="width: 75%;">—</td>
+      <td class="pd-cell val-txt" id="pd-name" style="width: 73%;">—</td>
     </tr>
   </table>
   <table class="row-table">
     <tr>
-      <td class="pd-cell lbl-txt" style="width: 22%;">വാട്സ്ആപ്പ് നമ്പർ</td>
+      <td class="pd-cell lbl-txt" style="width: 24%;">വാട്സ്ആപ്പ് നമ്പർ</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-whatsapp" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
-      <td class="pd-cell lbl-txt" style="width: 14%; padding-left: 15px;">ഇമെയിൽ</td>
+      <td class="pd-cell val-txt" id="pd-whatsapp" style="width: 23%; font-family:'Inter',sans-serif;">—</td>
+      <td class="pd-cell lbl-txt" style="width: 15%; padding-left: 12px;">ഇമെയിൽ</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-email" style="width: 33%; font-family:'Inter',sans-serif;">—</td>
+      <td class="pd-cell val-txt" id="pd-email" style="width: 35%; font-family:'Inter',sans-serif;">—</td>
     </tr>
   </table>
   <table class="row-table">
     <tr>
-      <td class="pd-cell lbl-txt" style="width: 22%;">പുതുക്കിയ തവണ</td>
+      <td class="pd-cell lbl-txt" style="width: 24%;">പുതുക്കിയ തവണ</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-updated" style="width: 75%; font-family:'Inter',sans-serif;">0</td>
+      <td class="pd-cell val-txt" id="pd-updated" style="width: 73%; font-family:'Inter',sans-serif;">0</td>
     </tr>
   </table>
 
   <div class="pd-section-header">വാസ്തു വിവരങ്ങൾ</div>
   <table class="row-table">
     <tr>
-      <td class="pd-cell lbl-txt" style="width: 22%;">വീട്/സ്ഥാപനത്തിന്റെ പേര്</td>
+      <td class="pd-cell lbl-txt" style="width: 26%;">വീട്/സ്ഥാപനത്തിന്റെ പേര്</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-house" style="width: 75%;">—</td>
+      <td class="pd-cell val-txt" id="pd-house" style="width: 71%;">—</td>
     </tr>
   </table>
 
   <table class="row-table">
     <tr>
-      <td class="pd-cell lbl-txt" style="width: 22%;">വാർഡ് പേര്, നമ്പർ</td>
+      <td class="pd-cell lbl-txt" style="width: 26%;">വാർഡ് പേര്, നമ്പർ</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-ward" style="width: 25%;">—</td>
-      <td class="pd-cell lbl-txt" style="width: 25%; padding-left: 15px;">ഏലംകുളത്ത് ഏത് ഭാഗത്ത്</td>
+      <td class="pd-cell val-txt" id="pd-ward" style="width: 21%;">—</td>
+      <td class="pd-cell lbl-txt" style="width: 26%; padding-left: 12px;">ഏലംകുളത്ത് ഏത് ഭാഗത്ത്</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-region" style="width: 22%;">—</td>
+      <td class="pd-cell val-txt" id="pd-region" style="width: 21%;">—</td>
     </tr>
   </table>
 
   <table class="row-table">
     <tr>
-      <td class="pd-cell lbl-txt" style="width: 22%;">കെട്ടിടത്തിന്റെ തരം</td>
+      <td class="pd-cell lbl-txt" style="width: 26%;">കെട്ടിടത്തിന്റെ തരം</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-building" style="width: 25%;">—</td>
-      <td class="pd-cell lbl-txt" style="width: 25%; padding-left: 15px;">രജിസ്ട്രേഷൻ വിഭാഗം</td>
+      <td class="pd-cell val-txt" id="pd-building" style="width: 21%;">—</td>
+      <td class="pd-cell lbl-txt" style="width: 26%; padding-left: 12px;">രജിസ്ട്രേഷൻ വിഭാഗം</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-registrant" style="width: 22%;">—</td>
+      <td class="pd-cell val-txt" id="pd-registrant" style="width: 21%;">—</td>
     </tr>
   </table>
 
   <table class="row-table">
     <tr>
-      <td class="pd-cell lbl-txt" style="width: 22%;">തൊഴിൽ</td>
+      <td class="pd-cell lbl-txt" style="width: 26%;">തൊഴിൽ</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-occupation" style="width: 25%;">—</td>
-      <td class="pd-cell lbl-txt" style="width: 25%; padding-left: 15px;">പോസ്റ്റ് ഓഫീസ്</td>
+      <td class="pd-cell val-txt" id="pd-occupation" style="width: 21%;">—</td>
+      <td class="pd-cell lbl-txt" style="width: 26%; padding-left: 12px;">പോസ്റ്റ് ഓഫീസ്</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-po" style="width: 22%;">—</td>
+      <td class="pd-cell val-txt" id="pd-po" style="width: 21%;">—</td>
     </tr>
   </table>
 
   <table class="row-table">
     <tr>
-      <td class="pd-cell lbl-txt" style="width: 22%;">PIN കോഡ്</td>
+      <td class="pd-cell lbl-txt" style="width: 26%;">PIN കോഡ്</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-pin" style="width: 25%; font-family:'Inter',sans-serif;">—</td>
+      <td class="pd-cell val-txt" id="pd-pin" style="width: 21%; font-family:'Inter',sans-serif;">—</td>
       <td class="pd-cell" style="width: 50%;"></td>
     </tr>
   </table>
 
   <table class="row-table" id="pd-gps-row">
     <tr>
-      <td class="pd-cell lbl-txt" style="width: 22%;">GPS (Lat, Lng)</td>
+      <td class="pd-cell lbl-txt" style="width: 26%;">GPS (Lat, Lng)</td>
       <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-gps" style="width: 75%; font-family:'Inter',sans-serif;">—</td>
+      <td class="pd-cell val-txt" id="pd-gps" style="width: 71%; font-family:'Inter',sans-serif;">—</td>
     </tr>
   </table>
 
-  <div style="margin-top: 6px; border-top: 1px solid #ddd; padding-top: 6px; font-size: 11.5px;">
-    Date of issue / നൽകിയ ദിവസം: <strong id="pd-issue-date" style="font-family:'Inter',sans-serif;">—</strong>
+  <div style="margin-top: 5px; border-top: 1px solid #ddd; padding-top: 5px; font-size: 11px;">
+    Date of issue / നൽകിയ ദിവസം: <strong id="pd-issue-date-top" style="font-family:'Inter',sans-serif;">—</strong>
   </div>
 
-  <table style="width:100%; margin-top:10px; border-top: 1px solid #ccc; padding-top:6px; table-layout: fixed;">
+  <table style="width:100%; margin-top:8px; border-top: 1px solid #ccc; padding-top:5px; table-layout: fixed;">
     <tr>
       <td style="vertical-align: top; width: 80%;">
-        <div style="font-size: 11.5px; font-weight: 700; color:#000; margin-bottom: 4px; line-height: 1.4;">
+        <div style="font-size: 11px; font-weight: 700; color:#000; margin-bottom: 3px; line-height: 1.35;">
           This document is an official acknowledgement of your registration with ELWOIC.<br/>
           ഈ രേഖ നിങ്ങൾ ELWOIC-ൽ രജിസ്റ്റർ ചെയ്തതിന്റെ ഔദ്യോഗിക സ്ഥിതീകരണമാണ്.
         </div>
-        <ul style="padding-left: 14px; margin: 0; font-size: 11px; line-height:1.35; color:#222;">
+        <ul style="padding-left: 14px; margin: 0; font-size: 10.5px; line-height:1.3; color:#222;">
           <li style="margin-bottom: 2px;"><strong>Use this number when contacting ELWOIC for any service or support.</strong><br/><span style="color:#444;">എന്തെങ്കിലും സേവനത്തിനോ പിന്തുണക്കോ ELWOIC-നെ ബന്ധപ്പെടുമ്പോൾ ഈ നമ്പർ ഉപയോഗിക്കുക.</span></li>
           <li style="margin-bottom: 2px;"><strong>This number is permanent and will never change.</strong><br/><span style="color:#444;">ഈ നമ്പർ സ്ഥിരമാണ്. മാറ്റം അനിവാര്യമെങ്കിലോ പുതുക്കണമെങ്കിലോ ELWOIC-നെ ബന്ധപ്പെടുക.</span></li>
           <li style="margin-bottom: 2px;"><strong>Present this document as proof of registration when required.</strong><br/><span style="color:#444;">ആവശ്യമെങ്കിൽ രജിസ്ട്രേഷൻ തെളിവായി ഈ രേഖ ഹാജരാക്കുക.</span></li>
@@ -609,34 +611,34 @@
           <li style="margin-bottom: 2px;"><strong>Do not misuse or share your registration number with unknown persons.</strong><br/><span style="color:#444;">നിങ്ങളുടെ രജിസ്ട്രേഷൻ നമ്പർ അപരിചിതർക്ക് നൽകരുത്; ദുരുപയോഗം ചെയ്യരുത്.</span></li>
         </ul>
       </td>
-      <td style="width: 20%; text-align: center; vertical-align: top; padding-top: 5px;">
-        <img src="/images/elwoic_seal.png.png" alt="Seal" class="pd-notice-seal" style="width: 75px; height: 75px; object-fit: contain; margin-bottom: 6px;" />
-        <div style="border: 2px solid #1A5F9C; border-radius: 50%; box-sizing: border-box; width: 92px; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background-color: #F4F8FC; margin: 0 auto; padding: 6px;">
-          <div style="font-size: 16px; color: #1A7A4A; font-weight: 700; line-height: 1;">✓</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 8px; font-weight: 700; color: #1A5F9C; line-height: 1.25; margin-top: 3px;">Registered</div>
-          <div style="font-size: 7.5px; font-weight:600; color: #1A5F9C; line-height: 1.25;">രജിസ്റ്റർ ചെയ്തു</div>
+      <td style="width: 20%; text-align: center; vertical-align: top; padding-top: 4px;">
+        <img src="/images/elwoic_seal.png.png" alt="Seal" class="pd-notice-seal" style="width: 68px; height: 68px; object-fit: contain; margin-bottom: 5px;" />
+        <div style="border: 2px solid #1A5F9C; border-radius: 50%; box-sizing: border-box; width: 86px; height: 86px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background-color: #F4F8FC; margin: 0 auto; padding: 5px;">
+          <div style="font-size: 15px; color: #1A7A4A; font-weight: 700; line-height: 1;">✓</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 8px; font-weight: 700; color: #1A5F9C; line-height: 1.2; margin-top: 2px;">Registered</div>
+          <div style="font-size: 7.5px; font-weight:600; color: #1A5F9C; line-height: 1.2;">രജിസ്റ്റർ ചെയ്തു</div>
         </div>
       </td>
     </tr>
   </table>
 
-  <table style="width: 100%; margin-top: 6px; border-top: 1px dashed #aaa; padding-top: 8px; table-layout: fixed;">
+  <table style="width: 100%; margin-top: 5px; border-top: 1px dashed #aaa; padding-top: 6px; table-layout: fixed;">
     <tr>
-      <td style="width: 65%; vertical-align: bottom; font-size: 11px; line-height: 1.4;">
+      <td style="width: 65%; vertical-align: bottom; font-size: 10.5px; line-height: 1.35;">
         <strong style="color: #000;">Digital Consent / ഡിജിറ്റൽ സമ്മതം:</strong><br/>
         I have read the guidelines at <span style="color:#1A5F9C;">https://info.elwoic.in/registration/info&amp;guideline.html</span> and understand them.<br/>
         <span style="color:#444;">ഞാൻ ഈ വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും വായിച്ച് മനസ്സിലാക്കിയിട്ടുണ്ട്.</span>
         <span style="color:#444;">രജിസ്ട്രേഷൻ റദ്ദാക്കുവാൻ(CANCEL) ചെയ്യാൻ ELWOIC-നെ ബന്ധപ്പെടുക.(4933 316 750)</span>
       </td>
       <td style="width: 35%; text-align: center; vertical-align: bottom;">
-        <div id="pd-sign-name" style="font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; color: #1A5F9C; padding-bottom: 2px; border-bottom: 1px solid #000; display: inline-block; min-width: 180px; text-align: center; word-break: break-all;">—</div>
-        <div id="pd-sign-date" style="font-size: 10px; margin-top: 4px; font-family: 'Inter', sans-serif; color: #222;">—</div>
+        <div id="pd-sign-name" style="font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 700; text-transform: uppercase; color: #1A5F9C; padding-bottom: 2px; border-bottom: 1px solid #000; display: inline-block; min-width: 170px; text-align: center; word-break: break-all;">—</div>
+        <div id="pd-sign-date" style="font-size: 10px; margin-top: 3px; font-family: 'Inter', sans-serif; color: #222;">—</div>
         <div style="font-size: 9px; font-weight: 600; color: #1A7A4A; margin-top: 2px;">(Digitally Signed)</div>
       </td>
     </tr>
   </table>
 
-  <div style="border-top: 1px solid #ccc; margin-top: 10px; padding-top: 6px; text-align: center; font-family: 'Inter', sans-serif; font-size: 10px; color: #555;">
+  <div style="border-top: 1px solid #ccc; margin-top: 8px; padding-top: 5px; text-align: center; font-family: 'Inter', sans-serif; font-size: 10px; color: #555;">
     ELWOIC · Independent, Non-profit Weather Monitoring Initiative · Serving Community<br/>info@elwoic.in · 04933 316 750 · www.elwoic.in
   </div>
 
@@ -812,7 +814,7 @@
 
       fillPrintDoc(record);
       btn.textContent = currentLang === 'ml' ? 'PDF തയ്യാറാക്കുന്നു...' : 'Building PDF...';
-      await new Promise(r => setTimeout(r, 400));
+      await new Promise(r => setTimeout(r, 300));
       await generateAndDownload(record.reg_number, autoFromUrl);
     } catch (err) {
       showError((currentLang === 'ml' ? 'ബന്ധം സ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.' : 'Network error. Please try again.') + ' : ' + err.message);
@@ -840,21 +842,21 @@
     };
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '—'; };
 
-    set('pd-reg-number',  record.reg_number);
-    set('pd-reg-date',    dateStr);
-    set('pd-issue-date',  dateStr);
-    set('pd-name',        record.name);
-    set('pd-whatsapp',    record.whatsapp);
-    set('pd-email',       record.email || '—');
-    set('pd-updated',     String(record.update_count || 0));
-    set('pd-house',       record.house_name);
-    set('pd-ward',        `${record.ward_name || '—'} (${record.ward_number || '—'})`);
-    set('pd-region',      regionLabels[record.region] || record.region);
-    set('pd-building',    record.building_type);
-    set('pd-registrant',  record.registrant_type);
-    set('pd-occupation',  record.occupation);
-    set('pd-po',          record.post_office);
-    set('pd-pin',         record.pincode);
+    set('pd-reg-number',    record.reg_number);
+    set('pd-reg-date',      dateStr);
+    set('pd-issue-date-top', dateStr);
+    set('pd-name',          record.name);
+    set('pd-whatsapp',      record.whatsapp);
+    set('pd-email',         record.email || '—');
+    set('pd-updated',       String(record.update_count || 0));
+    set('pd-house',         record.house_name);
+    set('pd-ward',          `${record.ward_name || '—'} (${record.ward_number || '—'})`);
+    set('pd-region',        regionLabels[record.region] || record.region);
+    set('pd-building',      record.building_type);
+    set('pd-registrant',    record.registrant_type);
+    set('pd-occupation',    record.occupation);
+    set('pd-po',            record.post_office);
+    set('pd-pin',           record.pincode);
 
     set('pd-sign-name', record.name);
     const timeStr = createdAt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
@@ -868,28 +870,36 @@
     }
   }
 
+  async function toBase64WithTimeout(url, timeoutMs = 2000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { signal: controller.signal });
+      if (!res.ok) return '';
+      const blob = await res.blob();
+      return await new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result || '');
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(blob);
+      });
+    } catch {
+      return '';
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function generateAndDownload(regNumber, autoFromUrl = false) {
     if (typeof html2pdf === 'undefined') return;
 
     const element = document.getElementById('print-doc');
     const filename = `ELWOIC_Registration_${regNumber || 'document'}.pdf`;
 
-    async function toBase64(url) {
-      try {
-        const res = await fetch(url);
-        const blob = await res.blob();
-        return await new Promise(resolve => {
-          const reader = new FileReader();
-          reader.onloadend = () => resolve(reader.result);
-          reader.readAsDataURL(blob);
-        });
-      } catch { return ''; }
-    }
-
     const [logoB64, sealB64, seal2B64] = await Promise.all([
-      toBase64('/images/ELWOIC.png'),
-      toBase64('/images/elwoic_seal.png.png'),
-      toBase64('/images/Elamkulam Weather Logo Design.1.png')
+      toBase64WithTimeout('/images/ELWOIC.png'),
+      toBase64WithTimeout('/images/elwoic_seal.png.png'),
+      toBase64WithTimeout('/images/Elamkulam Weather Logo Design.1.png')
     ]);
 
     if (logoB64)  element.querySelector('.pd-logo').src = logoB64;
@@ -913,15 +923,15 @@
     await Promise.all(settleImages);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-    const MARGIN_MM               = 12;
-    const PAGE_WIDTH_MM           = 210;
-    const CONTENT_WIDTH_PX        = 750;
-    const FALLBACK_PAGE_HEIGHT_MM = 330;
+    const MARGIN_MM        = 10;
+    const PAGE_WIDTH_MM    = 210;
+    const CONTENT_WIDTH_PX = 750;
+    const contentWidthMM   = PAGE_WIDTH_MM - MARGIN_MM * 2;
 
     const opt = {
       margin:      MARGIN_MM,
       filename:    filename,
-      image:       { type: 'jpeg', quality: 0.98 },
+      image:       { type: 'jpeg', quality: 0.96 },
       html2canvas: {
         scale: 2,
         useCORS: true,
@@ -934,21 +944,21 @@
         scrollX: 0,
         scrollY: 0
       },
-      jsPDF: { unit: 'mm', format: [PAGE_WIDTH_MM, FALLBACK_PAGE_HEIGHT_MM], orientation: 'portrait' }
+      jsPDF: { unit: 'mm', format: [PAGE_WIDTH_MM, 320], orientation: 'portrait' }
     };
 
     try {
       let worker = html2pdf().set(opt).from(element);
+      let realPageHeightMM = 320;
 
       try {
         await worker.toCanvas();
         const canvas = await worker.get('canvas');
         if (canvas && canvas.width && canvas.height) {
-          const contentWidthMM = PAGE_WIDTH_MM - MARGIN_MM * 2;
-          const realPageHeightMM = (canvas.height / canvas.width) * contentWidthMM + MARGIN_MM * 2;
+          realPageHeightMM = Math.ceil((canvas.height / canvas.width) * contentWidthMM) + MARGIN_MM * 2 + 1;
           await worker.set({ jsPDF: { unit: 'mm', format: [PAGE_WIDTH_MM, realPageHeightMM], orientation: 'portrait' } });
         }
-      } catch (measureErr) {}
+      } catch (_) {}
 
       const pdfBlob = await worker.output('blob');
       const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
@@ -977,12 +987,14 @@
         a.remove();
       };
 
+      // Always show #open-pdf-btn immediately so WebViews/browsers that block auto-save still have a working tap target
+      openBtn.style.display = 'block';
       if (isIOS) {
         document.getElementById('submit-btn').style.display = 'none';
-        openBtn.style.display = 'block';
       } else {
-        await worker.save();
-        openBtn.style.display = 'block';
+        try {
+          await worker.save();
+        } catch (_) {}
         if (!autoFromUrl) {
           const previewContainer = document.getElementById('preview-container');
           previewContainer.innerHTML = element.innerHTML;
