@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -25,9 +25,6 @@
       --required: #DC2626;
       --success: #047857;
       --success-bg: #ECFDF5;
-      --amber: #B45309;
-      --amber-soft: #FFFBEB;
-      --amber-line: #F59E0B;
       --font-ml: 'Noto Sans Malayalam', sans-serif;
       --font-en: 'Inter', sans-serif;
     }
@@ -42,7 +39,6 @@
     }
     body.lang-en { font-family: var(--font-en); }
 
-    /* Header */
     .site-header {
       background: var(--navy);
       color: #fff;
@@ -83,7 +79,6 @@
       text-transform: uppercase;
     }
 
-    /* Language Pill Toggle */
     .lang-toggle {
       display: inline-flex;
       background: rgba(255,255,255,0.1);
@@ -108,7 +103,6 @@
 
     .main-wrap { max-width: 780px; margin: 0 auto; padding: 28px 16px 60px; }
 
-    /* Token Validity Banner */
     .token-banner {
       display: none;
       border-radius: 12px;
@@ -267,7 +261,6 @@
       font-family: var(--font-en);
     }
 
-    /* Preview Modal */
     .preview-modal {
       display: none;
       position: fixed;
@@ -301,35 +294,9 @@
     }
     .modal-title { font-size: 14px; font-weight: 700; }
     .modal-close { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; font-weight: bold; line-height: 1; }
-    .modal-body-frame { flex: 1; overflow-y: auto; background: #475569; padding: 20px; display: flex; justify-content: center; }
-    .preview-container-wrapper { background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.3); width: 100%; max-width: 750px; padding: 20px; box-sizing: border-box; }
-
-    /* Official Single-Page Registration Slip PDF */
-    #print-doc {
-      display: none;
-      width: 750px;
-      max-width: 750px;
-      background: #fff;
-      font-family: 'Noto Sans Malayalam', sans-serif;
-      font-size: 13.5px;
-      color: #000;
-      line-height: 1.55;
-      box-sizing: border-box;
-      padding: 8px 14px;
-      word-break: normal;
-      overflow-wrap: break-word;
-    }
-    #print-doc,
-    #print-doc * {
-      letter-spacing: 0 !important;
-      font-variant-ligatures: normal;
-    }
-    .row-table { width: 100%; border-collapse: collapse; margin-bottom: 2px; table-layout: fixed; }
-    .pd-cell { padding: 3px 2px; vertical-align: top; font-size: 13px; line-height: 1.55; word-break: normal; overflow-wrap: break-word; }
-    .lbl-txt { color: #333; font-size: 12.5px; }
-    .val-txt { font-weight: 600; color: #000; word-break: normal; overflow-wrap: break-word; }
-    .pd-section-header { font-weight: 700; font-size: 13.5px; color: #1A5F9C; padding: 6px 0 3px 0; border-bottom: 1px solid #1A5F9C; margin-bottom: 4px; margin-top: 4px; }
-    .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700; color: #0F294A; }
+    .modal-body-frame { flex: 1; overflow-y: auto; background: #475569; padding: 20px; display: flex; justify-content: center; align-items: flex-start; }
+    .preview-container-wrapper { background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.3); width: 100%; max-width: 750px; box-sizing: border-box; }
+    .preview-container-wrapper canvas { display: block; width: 100%; height: auto; }
   </style>
 </head>
 <body>
@@ -359,7 +326,6 @@
 
 <div class="main-wrap">
 
-  <!-- 2-Minute Print Token Status Banner -->
   <div id="token-banner" class="token-banner">
     <span id="token-banner-text"></span>
     <span id="token-timer-pill" class="token-timer-pill" style="display:none;">02:00</span>
@@ -446,7 +412,7 @@
   <p class="footer-note">ELWOIC · Elamkulam Panchayat · Malappuram, Kerala</p>
 </div>
 
-<!-- Preview Modal -->
+<!-- Preview Modal (shows the rendered slip) -->
 <div id="preview-modal" class="preview-modal">
   <div class="modal-content">
     <div class="modal-header">
@@ -459,186 +425,366 @@
   </div>
 </div>
 
-<!-- Official A4 PDF Structure Container -->
-<div id="print-doc-holder" style="position:absolute; left:-9999px; top:0; background:#fff;">
-<div id="print-doc">
+<script>
+/* ELWOIC registration slip renderer
+ * Draws the slip with native canvas text (browser shaping engine) so Malayalam
+ * conjuncts / chillus / vowel signs render correctly. html2canvas splits text
+ * runs and breaks Malayalam clusters, which is why the old PDF was unreadable.
+ * Usage: const canvas = await ELWOICSlip.render(record, { photo: dataUrlOrBlobUrl });
+ *        const pdf = ELWOICSlip.toPdf(canvas); pdf.save('file.pdf');
+ * Needs: Noto Sans Malayalam + Inter web fonts loaded on the page, and jsPDF (window.jspdf).
+ */
+(function (global) {
+  'use strict';
 
-  <table style="width: 100%; table-layout: fixed; border-bottom: 3px solid #1A5F9C; padding-bottom: 5px; margin-bottom: 5px;">
-    <tr>
-      <td style="width: 72px; vertical-align: middle;">
-        <img class="pd-logo" src="/images/ELWOIC.png" alt="Logo" style="width: 66px; height: 66px; object-fit: contain;" />
-      </td>
-      <td style="text-align: center; vertical-align: middle; padding: 0 8px;">
-        <div style="font-family: 'Inter', sans-serif; font-size: 14.5px; font-weight: 700; color: #1A5F9C; line-height: 1.2;">Elamkulam Local Weather Observation And Information Centre</div>
-        <div style="font-size: 12.5px; font-weight: 600; color: #1A5F9C; margin-top: 3px;">ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം</div>
-      </td>
-      <td style="width: 72px; vertical-align: middle; text-align: right;">
-        <img class="pd-seal" src="/images/Elamkulam Weather Logo Design.1.png" alt="Seal" style="width: 66px; height: 66px; object-fit: contain;" />
-      </td>
-    </tr>
-  </table>
+  var W = 750, PX = 14, CW = W - PX * 2, SCALE = 2;
+  var FONT = '"Inter","Noto Sans Malayalam",sans-serif';
+  var BLUE = '#1A5F9C';
 
-  <table style="width: 100%; table-layout: fixed; border-bottom: 1px solid #ddd; padding-bottom: 4px; margin-bottom: 5px; font-size: 11px; color: #333;">
-    <tr>
-      <td style="width: 44%; vertical-align: top; line-height: 1.45;">
-        <p>ഫോൺ: 04933 316 750</p>
-        <p>ഔദ്യോഗിക ഇമെയിൽ: info@elwoic.in</p>
-        <p>ഓഫീസ് ഇമെയിൽ: elwoicelamkulam@gmail.com</p>
-        <p>വെബ് സൈറ്റ്: www.elwoic.in</p>
-      </td>
-      <td style="width: 56%; text-align: right; vertical-align: top; line-height: 1.45; font-family: 'Inter', sans-serif; padding-right: 4px; box-sizing: border-box;">
-        <p>Elamkulam Local Weather Observation And Information Centre</p>
-        <p>Palathole, Elamkulam</p>
-        <p>Malappuram – 679340</p>
-        <p>Kerala, India</p>
-      </td>
-    </tr>
-  </table>
+  function loadImage(src) {
+    return new Promise(function (resolve) {
+      if (!src) return resolve(null);
+      var img = new Image();
+      var done = false;
+      var finish = function (v) { if (!done) { done = true; resolve(v); } };
+      img.onload = function () { finish(img); };
+      img.onerror = function () { finish(null); };
+      setTimeout(function () { finish(null); }, 6000);
+      img.src = src;
+    });
+  }
 
-  <table style="width: 100%; table-layout: fixed; border: 1px solid #1A5F9C; margin-bottom: 4px; background-color: #F4F8FC;">
-    <tr>
-      <td style="padding: 4px 10px; font-weight: 700; color: #1A5F9C; font-family: 'Inter', sans-serif; font-size: 12px; width: 50%;">Registration Acknowledgment</td>
-      <td style="padding: 4px 10px; font-weight: 700; color: #1A5F9C; font-size: 12px; text-align: right; width: 50%;">രജിസ്ട്രേഷൻ സ്ഥിതീകരണം</td>
-    </tr>
-  </table>
+  async function ensureFonts() {
+    if (!document.fonts || !document.fonts.load) return;
+    var ml = 'ഏലംകുളം രജിസ്ട്രേഷൻ വിവരങ്ങൾ';
+    try {
+      await Promise.all([
+        document.fonts.load('400 14px "Noto Sans Malayalam"', ml),
+        document.fonts.load('600 14px "Noto Sans Malayalam"', ml),
+        document.fonts.load('700 14px "Noto Sans Malayalam"', ml),
+        document.fonts.load('400 14px "Inter"', 'Abc 0123'),
+        document.fonts.load('600 14px "Inter"', 'Abc 0123'),
+        document.fonts.load('700 14px "Inter"', 'Abc 0123')
+      ]);
+      await document.fonts.ready;
+    } catch (e) { /* fall back to whatever is available */ }
+  }
 
-  <!-- രജിസ്ട്രേഷൻ വിവരങ്ങൾ: Direct values on left + Member Photo on right -->
-  <div class="pd-section-header">രജിസ്ട്രേഷൻ വിവരങ്ങൾ</div>
-  <table style="width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 4px;">
-    <tr>
-      <td style="width: 78%; vertical-align: top; padding-right: 12px;">
-        <div style="margin-bottom: 3px;">
-          <span class="reg-num-txt" id="pd-reg-number">—</span>
-        </div>
-        <div style="font-size: 15.5px; font-weight: 700; color: #000; margin-bottom: 3px;" id="pd-name">—</div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 12px; color: #1E293B; font-weight: 600; margin-bottom: 2px;">
-          <span id="pd-whatsapp">—</span> &nbsp;·&nbsp; <span id="pd-email">—</span>
-        </div>
-        <div style="font-family: 'Inter', sans-serif; font-size: 11.5px; color: #334155; font-weight: 600;">
-          Registered: <span id="pd-reg-date">—</span> &nbsp;·&nbsp; Updates: <span id="pd-updated">0</span>
-        </div>
-      </td>
-      <td style="width: 22%; vertical-align: middle; text-align: right;">
-        <div id="pd-photo-frame" style="width: 86px; height: 104px; border: 1.5px solid #1A5F9C; border-radius: 6px; background: #F8FAFC; margin-left: auto; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-          <img id="pd-member-photo" alt="Member Photo" style="width: 100%; height: 100%; object-fit: cover; display: none;" />
-          <span id="pd-photo-placeholder" style="font-family: 'Inter', sans-serif; font-size: 9.5px; color: #64748B; text-align: center; padding: 4px; line-height: 1.25;">No Photo</span>
-        </div>
-      </td>
-    </tr>
-  </table>
+  function setFont(ctx, w, s) { ctx.font = w + ' ' + s + 'px ' + FONT; }
 
-  <div class="pd-section-header">വാസ്തു വിവരങ്ങൾ</div>
-  <table class="row-table">
-    <tr>
-      <td class="pd-cell lbl-txt" style="width: 26%;">വീട്/സ്ഥാപനത്തിന്റെ പേര്</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-house" style="width: 71%;">—</td>
-    </tr>
-  </table>
+  function txt(ctx, s, x, y, o) {
+    o = o || {};
+    setFont(ctx, o.w || 400, o.s || 13);
+    ctx.fillStyle = o.c || '#000';
+    ctx.textAlign = o.a || 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(String(s), x, y);
+  }
 
-  <table class="row-table">
-    <tr>
-      <td class="pd-cell lbl-txt" style="width: 26%;">വാർഡ് പേര്, നമ്പർ</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-ward" style="width: 21%;">—</td>
-      <td class="pd-cell lbl-txt" style="width: 26%; padding-left: 12px;">ഏലംകുളത്ത് ഏത് ഭാഗത്ത്</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-region" style="width: 21%;">—</td>
-    </tr>
-  </table>
+  function measure(ctx, s, w, sz) {
+    setFont(ctx, w, sz);
+    return ctx.measureText(String(s)).width;
+  }
 
-  <table class="row-table">
-    <tr>
-      <td class="pd-cell lbl-txt" style="width: 26%;">കെട്ടിടത്തിന്റെ തരം</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-building" style="width: 21%;">—</td>
-      <td class="pd-cell lbl-txt" style="width: 26%; padding-left: 12px;">രജിസ്ട്രേഷൻ വിഭാഗം</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-registrant" style="width: 21%;">—</td>
-    </tr>
-  </table>
+  function wrap(ctx, s, maxW, w, sz) {
+    setFont(ctx, w, sz);
+    var words = String(s).split(/\s+/).filter(Boolean);
+    var lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var t = cur ? cur + ' ' + words[i] : words[i];
+      if (cur && ctx.measureText(t).width > maxW) { lines.push(cur); cur = words[i]; }
+      else cur = t;
+    }
+    if (cur) lines.push(cur);
+    return lines.length ? lines : [''];
+  }
 
-  <table class="row-table">
-    <tr>
-      <td class="pd-cell lbl-txt" style="width: 26%;">തൊഴിൽ</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-occupation" style="width: 21%;">—</td>
-      <td class="pd-cell lbl-txt" style="width: 26%; padding-left: 12px;">പോസ്റ്റ് ഓഫീസ്</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-po" style="width: 21%;">—</td>
-    </tr>
-  </table>
+  function rect(ctx, x, y, w, h, fill) { ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); }
 
-  <table class="row-table">
-    <tr>
-      <td class="pd-cell lbl-txt" style="width: 26%;">PIN കോഡ്</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-pin" style="width: 21%; font-family:'Inter',sans-serif;">—</td>
-      <td class="pd-cell" style="width: 50%;"></td>
-    </tr>
-  </table>
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
 
-  <table class="row-table" id="pd-gps-row">
-    <tr>
-      <td class="pd-cell lbl-txt" style="width: 26%;">GPS (Lat, Lng)</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-gps" style="width: 71%; font-family:'Inter',sans-serif;">—</td>
-    </tr>
-  </table>
+  function drawContain(ctx, img, x, y, w, h) {
+    if (!img) return;
+    var sc = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+    var dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  }
 
-  <div style="margin-top: 5px; border-top: 1px solid #ddd; padding-top: 5px; font-size: 11px;">
-    Date of issue / നൽകിയ ദിവസം: <strong id="pd-issue-date-top" style="font-family:'Inter',sans-serif;">—</strong>
-  </div>
+  function drawCover(ctx, img, x, y, w, h) {
+    var iw = img.naturalWidth, ih = img.naturalHeight;
+    var sc = Math.max(w / iw, h / ih);
+    var sw = w / sc, sh = h / sc;
+    var sx = (iw - sw) / 2, sy = (ih - sh) * 0.25; // bias to top so faces are not cut
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
 
-  <table style="width:100%; margin-top:8px; border-top: 1px solid #ccc; padding-top:5px; table-layout: fixed;">
-    <tr>
-      <td style="vertical-align: top; width: 80%;">
-        <div style="font-size: 11px; font-weight: 700; color:#000; margin-bottom: 3px; line-height: 1.4;">
-          This document is an official acknowledgement of your registration with ELWOIC.<br/>
-          ഈ രേഖ നിങ്ങൾ ELWOIC-ൽ രജിസ്റ്റർ ചെയ്തതിന്റെ ഔദ്യോഗിക സ്ഥിതീകരണമാണ്.
-        </div>
-        <ul style="padding-left: 14px; margin: 0; font-size: 10.5px; line-height:1.4; color:#222;">
-          <li style="margin-bottom: 2px;"><strong>Use this number when contacting ELWOIC for any service or support.</strong><br/><span style="color:#444;">എന്തെങ്കിലും സേവനത്തിനോ പിന്തുണക്കോ ELWOIC-നെ ബന്ധപ്പെടുമ്പോൾ ഈ നമ്പർ ഉപയോഗിക്കുക.</span></li>
-          <li style="margin-bottom: 2px;"><strong>This number is permanent and will never change.</strong><br/><span style="color:#444;">ഈ നമ്പർ സ്ഥിരമാണ്. മാറ്റം അനിവാര്യമെങ്കിലോ പുതുക്കണമെങ്കിലോ ELWOIC-നെ ബന്ധപ്പെടുക.</span></li>
-          <li style="margin-bottom: 2px;"><strong>Present this document as proof of registration when required.</strong><br/><span style="color:#444;">ആവശ്യമെങ്കിൽ രജിസ്ട്രേഷൻ തെളിവായി ഈ രേഖ ഹാജരാക്കുക.</span></li>
-          <li style="margin-bottom: 2px;"><strong>This document does not confer any financial benefit or government entitlement.</strong><br/><span style="color:#444;">ഈ രേഖ ഒരു സർക്കാർ ആനുകൂല്യമോ സാമ്പത്തിക നേട്ടമോ നൽകുന്നില്ല.</span></li>
-          <li style="margin-bottom: 2px;"><strong>Do not misuse or share your registration number with unknown persons.</strong><br/><span style="color:#444;">നിങ്ങളുടെ രജിസ്ട്രേഷൻ നമ്പർ അപരിചിതർക്ക് നൽകരുത്; ദുരുപയോഗം ചെയ്യരുത്.</span></li>
-        </ul>
-      </td>
-      <td style="width: 20%; text-align: center; vertical-align: top; padding-top: 4px;">
-        <img src="/images/elwoic_seal.png.png" alt="Seal" class="pd-notice-seal" style="width: 68px; height: 68px; object-fit: contain; margin-bottom: 5px;" />
-        <div style="border: 2px solid #1A5F9C; border-radius: 50%; box-sizing: border-box; width: 86px; height: 86px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background-color: #F4F8FC; margin: 0 auto; padding: 5px;">
-          <div style="font-size: 15px; color: #1A7A4A; font-weight: 700; line-height: 1;">✓</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 8px; font-weight: 700; color: #1A5F9C; line-height: 1.2; margin-top: 2px;">Registered</div>
-          <div style="font-size: 7.5px; font-weight:600; color: #1A5F9C; line-height: 1.2;">രജിസ്റ്റർ ചെയ്തു</div>
-        </div>
-      </td>
-    </tr>
-  </table>
+  var REGION = {
+    N: 'വടക്ക് (North)', S: 'തെക്ക് (South)', E: 'കിഴക്ക് (East)',
+    W: 'പടിഞ്ഞാറ് (West)', C: 'മധ്യഭാഗം (Centre)'
+  };
 
-  <table style="width: 100%; margin-top: 5px; border-top: 1px dashed #aaa; padding-top: 6px; table-layout: fixed;">
-    <tr>
-      <td style="width: 65%; vertical-align: bottom; font-size: 10.5px; line-height: 1.4;">
-        <strong style="color: #000;">Digital Consent / ഡിജിറ്റൽ സമ്മതം:</strong><br/>
-        I have read the guidelines at <span style="color:#1A5F9C;">https://info.elwoic.in/registration/info&amp;guideline.html</span> and understand them.<br/>
-        <span style="color:#444;">ഞാൻ ഈ വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും വായിച്ച് മനസ്സിലാക്കിയിട്ടുണ്ട്.</span>
-        <span style="color:#444;">രജിസ്ട്രേഷൻ റദ്ദാക്കുവാൻ(CANCEL) ചെയ്യാൻ ELWOIC-നെ ബന്ധപ്പെടുക.(4933 316 750)</span>
-      </td>
-      <td style="width: 35%; text-align: center; vertical-align: bottom;">
-        <div id="pd-sign-name" style="font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 700; text-transform: uppercase; color: #1A5F9C; padding-bottom: 2px; border-bottom: 1px solid #000; display: inline-block; min-width: 170px; text-align: center; word-break: break-all;">—</div>
-        <div id="pd-sign-date" style="font-size: 10px; margin-top: 3px; font-family: 'Inter', sans-serif; color: #222;">—</div>
-        <div style="font-size: 9px; font-weight: 600; color: #1A7A4A; margin-top: 2px;">(Digitally Signed)</div>
-      </td>
-    </tr>
-  </table>
+  var BULLETS = [
+    ['Use this number when contacting ELWOIC for any service or support.', 'എന്തെങ്കിലും സേവനത്തിനോ പിന്തുണക്കോ ELWOIC-നെ ബന്ധപ്പെടുമ്പോൾ ഈ നമ്പർ ഉപയോഗിക്കുക.'],
+    ['This number is permanent and will never change.', 'ഈ നമ്പർ സ്ഥിരമാണ്. മാറ്റം അനിവാര്യമെങ്കിലോ പുതുക്കണമെങ്കിലോ ELWOIC-നെ ബന്ധപ്പെടുക.'],
+    ['Present this document as proof of registration when required.', 'ആവശ്യമെങ്കിൽ രജിസ്ട്രേഷൻ തെളിവായി ഈ രേഖ ഹാജരാക്കുക.'],
+    ['This document does not confer any financial benefit or government entitlement.', 'ഈ രേഖ ഒരു സർക്കാർ ആനുകൂല്യമോ സാമ്പത്തിക നേട്ടമോ നൽകുന്നില്ല.'],
+    ['Do not misuse or share your registration number with unknown persons.', 'നിങ്ങളുടെ രജിസ്ട്രേഷൻ നമ്പർ അപരിചിതർക്ക് നൽകരുത്; ദുരുപയോഗം ചെയ്യരുത്.']
+  ];
 
-  <div style="border-top: 1px solid #ccc; margin-top: 8px; padding-top: 5px; text-align: center; font-family: 'Inter', sans-serif; font-size: 10px; color: #555;">
-    ELWOIC · Independent, Non-profit Weather Monitoring Initiative · Serving Community<br/>info@elwoic.in · 04933 316 750 · www.elwoic.in
-  </div>
+  async function render(record, opts) {
+    opts = opts || {};
+    var r = record || {};
+    await ensureFonts();
 
-</div>
-</div>
+    var imgs = await Promise.all([
+      loadImage(opts.logoUrl || '/images/ELWOIC.png'),
+      loadImage(opts.sealUrl || '/images/Elamkulam Weather Logo Design.1.png'),
+      loadImage(opts.noticeSealUrl || '/images/elwoic_seal.png.png'),
+      loadImage(opts.photo || '')
+    ]);
+    var logo = imgs[0], seal = imgs[1], noticeSeal = imgs[2], photo = imgs[3];
 
+    var MAXH = 1700;
+    var big = document.createElement('canvas');
+    big.width = W * SCALE;
+    big.height = MAXH * SCALE;
+    var ctx = big.getContext('2d');
+    ctx.scale(SCALE, SCALE);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, MAXH);
+
+    var dash = function (v) {
+      return (v === undefined || v === null || String(v).trim() === '') ? '—' : String(v);
+    };
+    var created = r.created_at ? new Date(r.created_at) : new Date();
+    var dateStr = created.toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+    var timeStr = created.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+
+    var y = 8;
+
+    /* ── Header ── */
+    drawContain(ctx, logo, PX, y, 66, 66);
+    drawContain(ctx, seal, W - PX - 66, y, 66, 66);
+    txt(ctx, 'Elamkulam Local Weather Observation And Information Centre', W / 2, y + 27, { w: 700, s: 14.5, c: BLUE, a: 'center' });
+    txt(ctx, 'ഏലംകുളം പ്രാദേശിക കാലാവസ്ഥ നിരീക്ഷണ വിജ്ഞാന കേന്ദ്രം', W / 2, y + 47, { w: 600, s: 12.5, c: BLUE, a: 'center' });
+    y += 66 + 5;
+    rect(ctx, PX, y, CW, 3, BLUE);
+    y += 3 + 5;
+
+    /* ── Contact block ── */
+    var cl = ['ഫോൺ: 04933 316 750', 'ഔദ്യോഗിക ഇമെയിൽ: info@elwoic.in', 'ഓഫീസ് ഇമെയിൽ: elwoicelamkulam@gmail.com', 'വെബ് സൈറ്റ്: www.elwoic.in'];
+    var cr = ['Elamkulam Local Weather Observation And Information Centre', 'Palathole, Elamkulam', 'Malappuram – 679340', 'Kerala, India'];
+    for (var i = 0; i < 4; i++) {
+      txt(ctx, cl[i], PX, y + 12 + i * 16, { s: 11, c: '#333' });
+      txt(ctx, cr[i], W - PX - 4, y + 12 + i * 16, { s: 11, c: '#333', a: 'right' });
+    }
+    y += 64 + 4;
+    rect(ctx, PX, y, CW, 1, '#dddddd');
+    y += 1 + 5;
+
+    /* ── Acknowledgment bar ── */
+    ctx.fillStyle = '#F4F8FC';
+    ctx.fillRect(PX, y, CW, 26);
+    ctx.strokeStyle = BLUE;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(PX + 0.5, y + 0.5, CW - 1, 25);
+    txt(ctx, 'Registration Acknowledgment', PX + 10, y + 17, { w: 700, s: 12, c: BLUE });
+    txt(ctx, 'രജിസ്ട്രേഷൻ സ്ഥിതീകരണം', W - PX - 10, y + 17, { w: 700, s: 12, c: BLUE, a: 'right' });
+    y += 26 + 4;
+
+    function section(title) {
+      y += 4;
+      txt(ctx, title, PX, y + 21, { w: 700, s: 13.5, c: BLUE });
+      rect(ctx, PX, y + 30, CW, 1, BLUE);
+      y += 31 + 4;
+    }
+
+    /* ── Registration details + photo ── */
+    section('രജിസ്ട്രേഷൻ വിവരങ്ങൾ');
+    var blockTop = y;
+    txt(ctx, dash(r.reg_number), PX, blockTop + 18, { w: 700, s: 16, c: '#0F294A' });
+    var nameLines = wrap(ctx, dash(r.name), 540, 700, 15.5);
+    txt(ctx, nameLines[0], PX, blockTop + 42, { w: 700, s: 15.5, c: '#000' });
+    var contactLine = (r.whatsapp ? '+91 ' + r.whatsapp : '—') + '  ·  ' + dash(r.email);
+    txt(ctx, contactLine, PX, blockTop + 62, { w: 600, s: 12, c: '#1E293B' });
+    txt(ctx, 'Registered: ' + dateStr + '  ·  Updates: ' + String(r.update_count || 0), PX, blockTop + 80, { w: 600, s: 11.5, c: '#334155' });
+
+    var pw = 86, ph = 104, px = W - PX - pw, py = blockTop;
+    ctx.save();
+    roundRect(ctx, px, py, pw, ph, 6);
+    ctx.fillStyle = '#F8FAFC';
+    ctx.fill();
+    ctx.clip();
+    if (photo) drawCover(ctx, photo, px, py, pw, ph);
+    ctx.restore();
+    if (!photo) txt(ctx, 'No Photo', px + pw / 2, py + ph / 2 + 3, { s: 9.5, c: '#64748B', a: 'center' });
+    ctx.strokeStyle = BLUE;
+    ctx.lineWidth = 1.5;
+    roundRect(ctx, px + 0.75, py + 0.75, pw - 1.5, ph - 1.5, 6);
+    ctx.stroke();
+    y = blockTop + ph + 4;
+
+    /* ── Property details ── */
+    section('വാസ്തു വിവരങ്ങൾ');
+    function row(left, right, single) {
+      var L = { lx: PX, cx: PX + 188, vx: PX + 210, vw: single ? CW - 214 : 148 };
+      var R = { lx: PX + 373, cx: PX + 549, vx: PX + 571, vw: 148 };
+      var items = [[L, left]];
+      if (right) items.push([R, right]);
+      var wr = items.map(function (it) { return { p: it[0], it: it[1], lines: wrap(ctx, it[1][1], it[0].vw, 600, 13) }; });
+      var n = 1;
+      wr.forEach(function (w) { if (w.lines.length > n) n = w.lines.length; });
+      wr.forEach(function (w) {
+        txt(ctx, w.it[0], w.p.lx, y + 17, { s: 12.5, c: '#333' });
+        txt(ctx, ':', w.p.cx, y + 17, { s: 13, c: '#000' });
+        w.lines.forEach(function (ln, k) { txt(ctx, ln, w.p.vx, y + 17 + k * 20, { w: 600, s: 13, c: '#000' }); });
+      });
+      y += n * 20 + 6;
+    }
+    row(['വീട്/സ്ഥാപനത്തിന്റെ പേര്', dash(r.house_name)], null, true);
+    row(['വാർഡ് പേര്, നമ്പർ', dash(r.ward_name) + ' (' + dash(r.ward_number) + ')'], ['ഏലംകുളത്ത് ഏത് ഭാഗത്ത്', REGION[r.region] || dash(r.region)]);
+    row(['കെട്ടിടത്തിന്റെ തരം', dash(r.building_type)], ['രജിസ്ട്രേഷൻ വിഭാഗം', dash(r.registrant_type)]);
+    row(['തൊഴിൽ', dash(r.occupation)], ['പോസ്റ്റ് ഓഫീസ്', dash(r.post_office)]);
+    row(['PIN കോഡ്', dash(r.pincode)], null);
+    if (r.latitude && r.longitude) {
+      row(['GPS (Lat, Lng)', parseFloat(r.latitude).toFixed(5) + ', ' + parseFloat(r.longitude).toFixed(5)], null, true);
+    }
+
+    /* ── Date of issue ── */
+    y += 5;
+    rect(ctx, PX, y, CW, 1, '#dddddd');
+    y += 1 + 5;
+    var lbl = 'Date of issue / നൽകിയ ദിവസം: ';
+    txt(ctx, lbl, PX, y + 11, { s: 11, c: '#000' });
+    txt(ctx, dateStr, PX + measure(ctx, lbl, 400, 11), y + 11, { w: 700, s: 11, c: '#000' });
+    y += 16;
+
+    /* ── Notice + seal + badge ── */
+    y += 8;
+    rect(ctx, PX, y, CW, 1, '#cccccc');
+    y += 1 + 5;
+    var nTop = y, colW = 578, lh = 14.7, ly = nTop;
+    txt(ctx, 'This document is an official acknowledgement of your registration with ELWOIC.', PX, ly + 11, { w: 700, s: 11, c: '#000' });
+    txt(ctx, 'ഈ രേഖ നിങ്ങൾ ELWOIC-ൽ രജിസ്റ്റർ ചെയ്തതിന്റെ ഔദ്യോഗിക സ്ഥിതീകരണമാണ്.', PX, ly + 11 + 15.4, { w: 700, s: 11, c: '#000' });
+    ly += 33;
+    BULLETS.forEach(function (b) {
+      var en = wrap(ctx, b[0], colW - 18, 700, 10.5);
+      var ml = wrap(ctx, b[1], colW - 18, 400, 10.5);
+      txt(ctx, '•', PX + 2, ly + 11, { w: 700, s: 10.5, c: '#222' });
+      en.forEach(function (ln, k) { txt(ctx, ln, PX + 14, ly + 11 + k * lh, { w: 700, s: 10.5, c: '#222' }); });
+      ml.forEach(function (ln, k) { txt(ctx, ln, PX + 14, ly + 11 + (en.length + k) * lh, { w: 400, s: 10.5, c: '#444' }); });
+      ly += (en.length + ml.length) * lh + 2;
+    });
+
+    var sx = PX + colW + (CW - colW) / 2;
+    var sTop = nTop + 4;
+    drawContain(ctx, noticeSeal, sx - 34, sTop, 68, 68);
+    var cy = sTop + 68 + 5 + 43;
+    ctx.beginPath();
+    ctx.arc(sx, cy, 42, 0, Math.PI * 2);
+    ctx.fillStyle = '#F4F8FC';
+    ctx.fill();
+    ctx.strokeStyle = BLUE;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(sx - 6, cy - 14);
+    ctx.lineTo(sx - 2, cy - 9);
+    ctx.lineTo(sx + 6, cy - 20);
+    ctx.strokeStyle = '#1A7A4A';
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+    txt(ctx, 'Registered', sx, cy + 6, { w: 700, s: 8, c: BLUE, a: 'center' });
+    txt(ctx, 'രജിസ്റ്റർ ചെയ്തു', sx, cy + 17, { w: 600, s: 7.5, c: BLUE, a: 'center' });
+
+    y = nTop + Math.max(ly - nTop, 4 + 68 + 5 + 86);
+
+    /* ── Digital consent + signature ── */
+    y += 5;
+    ctx.save();
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = '#aaaaaa';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(PX, y + 0.5);
+    ctx.lineTo(PX + CW, y + 0.5);
+    ctx.stroke();
+    ctx.restore();
+    y += 1 + 6;
+    var cTop = y, cly = cTop, cw2 = 460;
+    txt(ctx, 'Digital Consent / ഡിജിറ്റൽ സമ്മതം:', PX, cly + 11, { w: 700, s: 10.5, c: '#000' });
+    cly += lh;
+    var a1 = 'I have read the guidelines at ', a2 = 'https://info.elwoic.in/registration/info&guideline.html', a3 = ' and';
+    var xx = PX;
+    txt(ctx, a1, xx, cly + 11, { s: 10.5, c: '#000' });
+    xx += measure(ctx, a1, 400, 10.5);
+    txt(ctx, a2, xx, cly + 11, { s: 10.5, c: BLUE });
+    xx += measure(ctx, a2, 400, 10.5);
+    txt(ctx, a3, xx, cly + 11, { s: 10.5, c: '#000' });
+    cly += lh;
+    txt(ctx, 'understand them.', PX, cly + 11, { s: 10.5, c: '#000' });
+    cly += lh;
+    var mlConsent = 'ഞാൻ ഈ വിവരങ്ങളും മാർഗ്ഗനിർദ്ദേശങ്ങളും വായിച്ച് മനസ്സിലാക്കിയിട്ടുണ്ട്. രജിസ്ട്രേഷൻ റദ്ദാക്കുവാൻ(CANCEL) ചെയ്യാൻ ELWOIC-നെ ബന്ധപ്പെടുക.(4933 316 750)';
+    wrap(ctx, mlConsent, cw2, 400, 10.5).forEach(function (ln) {
+      txt(ctx, ln, PX, cly + 11, { s: 10.5, c: '#444' });
+      cly += lh;
+    });
+    var leftH = Math.max(cly - cTop, 52);
+
+    var gx = PX + 469 + (CW - 469) / 2;
+    var nameUp = dash(r.name).toUpperCase();
+    var nameSize = 12.5;
+    while (nameSize > 9 && measure(ctx, nameUp, 700, nameSize) > 240) nameSize -= 0.5;
+    var nameW = Math.max(170, measure(ctx, nameUp, 700, nameSize));
+    var sb = cTop + leftH;
+    txt(ctx, nameUp, gx, sb - 36, { w: 700, s: nameSize, c: BLUE, a: 'center' });
+    rect(ctx, gx - nameW / 2, sb - 33, nameW, 1, '#000000');
+    txt(ctx, dateStr + ', ' + timeStr, gx, sb - 20, { s: 10, c: '#222', a: 'center' });
+    txt(ctx, '(Digitally Signed)', gx, sb - 8, { w: 600, s: 9, c: '#1A7A4A', a: 'center' });
+    y = cTop + leftH;
+
+    /* ── Footer ── */
+    y += 8;
+    rect(ctx, PX, y, CW, 1, '#cccccc');
+    y += 1 + 5;
+    txt(ctx, 'ELWOIC · Independent, Non-profit Weather Monitoring Initiative · Serving Community', W / 2, y + 10, { s: 10, c: '#555', a: 'center' });
+    txt(ctx, 'info@elwoic.in · 04933 316 750 · www.elwoic.in', W / 2, y + 24, { s: 10, c: '#555', a: 'center' });
+    y += 28;
+
+    var H = Math.ceil(y + 8);
+    var out = document.createElement('canvas');
+    out.width = W * SCALE;
+    out.height = H * SCALE;
+    out.getContext('2d').drawImage(big, 0, 0, W * SCALE, H * SCALE, 0, 0, W * SCALE, H * SCALE);
+    return out;
+  }
+
+  /* Single-page A4-width PDF that is exactly as tall as the slip */
+  function toPdf(canvas) {
+    var jsPDF = global.jspdf && global.jspdf.jsPDF;
+    if (!jsPDF) throw new Error('jsPDF library is not loaded.');
+    var M = 10, PW = 210, cw = PW - 2 * M;
+    var ih = (canvas.height / canvas.width) * cw;
+    var PH = Math.ceil(ih) + 2 * M + 1;
+    var pdf = new jsPDF({ unit: 'mm', format: [PW, PH], orientation: 'portrait' });
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', M, M, cw, ih);
+    return pdf;
+  }
+
+  global.ELWOICSlip = { render: render, toPdf: toPdf };
+})(window);
+
+</script>
 <script>
   const WORKER_URL = 'https://elwoic-registration.bold-waterfall-0d01.workers.dev';
   let currentLang = 'ml';
@@ -840,10 +986,8 @@
         ? await fetchDecryptedSlipPhotoDataUrl(record.reg_number || canonicalReg, whatsapp)
         : '';
 
-      fillPrintDoc(record, photoDataUrl);
       btn.textContent = currentLang === 'ml' ? 'PDF തയ്യാറാക്കുന്നു...' : 'Building PDF...';
-      await new Promise(r => setTimeout(r, 300));
-      await generateAndDownload(record.reg_number, autoFromUrl);
+      await generateAndDownload(record, photoDataUrl, autoFromUrl);
     } catch (err) {
       showError((currentLang === 'ml' ? 'ബന്ധം സ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.' : 'Network error. Please try again.') + ' : ' + err.message);
     } finally {
@@ -858,158 +1002,15 @@
     box.classList.add('visible');
   }
 
-  function fillPrintDoc(record, photoDataUrl = '') {
-    const createdAt = record.created_at ? new Date(record.created_at) : new Date();
-    const dateStr   = createdAt.toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
-    const regionLabels = {
-      N: 'വടക്ക് (North)',
-      S: 'തെക്ക് (South)',
-      E: 'കിഴക്ക് (East)',
-      W: 'പടിഞ്ഞാറ് (West)',
-      C: 'മധ്യഭാഗം (Centre)'
-    };
-    const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '—'; };
-
-    set('pd-reg-number',     record.reg_number);
-    set('pd-reg-date',       dateStr);
-    set('pd-issue-date-top', dateStr);
-    set('pd-name',           record.name);
-    set('pd-whatsapp',       record.whatsapp ? `+91 ${record.whatsapp}` : '—');
-    set('pd-email',          record.email || '—');
-    set('pd-updated',        String(record.update_count || 0));
-    set('pd-house',          record.house_name);
-    set('pd-ward',           `${record.ward_name || '—'} (${record.ward_number || '—'})`);
-    set('pd-region',         regionLabels[record.region] || record.region);
-    set('pd-building',       record.building_type);
-    set('pd-registrant',     record.registrant_type);
-    set('pd-occupation',     record.occupation);
-    set('pd-po',             record.post_office);
-    set('pd-pin',            record.pincode);
-
-    const photoImg = document.getElementById('pd-member-photo');
-    const photoPlaceholder = document.getElementById('pd-photo-placeholder');
-    if (photoImg && photoPlaceholder) {
-      if (photoDataUrl) {
-        photoImg.src = photoDataUrl;
-        photoImg.style.display = 'block';
-        photoPlaceholder.style.display = 'none';
-      } else {
-        photoImg.removeAttribute('src');
-        photoImg.style.display = 'none';
-        photoPlaceholder.style.display = 'block';
-      }
-    }
-
-    set('pd-sign-name', record.name);
-    const timeStr = createdAt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
-    set('pd-sign-date', `${dateStr}, ${timeStr}`);
-
-    if (record.latitude && record.longitude) {
-      set('pd-gps', `${parseFloat(record.latitude).toFixed(5)}, ${parseFloat(record.longitude).toFixed(5)}`);
-      document.getElementById('pd-gps-row').style.display = 'table';
-    } else {
-      document.getElementById('pd-gps-row').style.display = 'none';
-    }
-  }
-
-  async function toBase64WithTimeout(url, timeoutMs = 2000) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const res = await fetch(url, { signal: controller.signal });
-      if (!res.ok) return '';
-      const blob = await res.blob();
-      return await new Promise(resolve => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(reader.result || '');
-        reader.onerror = () => resolve('');
-        reader.readAsDataURL(blob);
-      });
-    } catch {
-      return '';
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  async function generateAndDownload(regNumber, autoFromUrl = false) {
-    if (typeof html2pdf === 'undefined') return;
-
-    const element = document.getElementById('print-doc');
-    const filename = `ELWOIC_Registration_${regNumber || 'document'}.pdf`;
-
-    const [logoB64, sealB64, seal2B64] = await Promise.all([
-      toBase64WithTimeout('/images/ELWOIC.png'),
-      toBase64WithTimeout('/images/elwoic_seal.png.png'),
-      toBase64WithTimeout('/images/Elamkulam Weather Logo Design.1.png')
-    ]);
-
-    if (logoB64)  element.querySelector('.pd-logo').src = logoB64;
-    if (sealB64)  element.querySelector('.pd-notice-seal').src = sealB64;
-    if (seal2B64) element.querySelector('.pd-seal').src = seal2B64;
-
-    element.style.display = 'block';
-    element.style.width = '750px';
-
-    if (document.fonts) {
-      try {
-        await Promise.all([
-          document.fonts.load('400 14px "Noto Sans Malayalam"'),
-          document.fonts.load('600 14px "Noto Sans Malayalam"'),
-          document.fonts.load('700 14px "Noto Sans Malayalam"'),
-          document.fonts.ready
-        ]);
-      } catch (e) {}
-    }
-    const settleImages = Array.from(element.querySelectorAll('img')).map(img => {
-      if (!img.getAttribute('src') || (img.complete && img.naturalWidth > 0)) return Promise.resolve();
-      return new Promise(resolve => {
-        img.addEventListener('load', resolve, { once: true });
-        img.addEventListener('error', resolve, { once: true });
-        setTimeout(resolve, 1500);
-      });
-    });
-    await Promise.all(settleImages);
-    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-    const MARGIN_MM        = 10;
-    const PAGE_WIDTH_MM    = 210;
-    const CONTENT_WIDTH_PX = 750;
-    const contentWidthMM   = PAGE_WIDTH_MM - MARGIN_MM * 2;
-
-    const opt = {
-      margin:      MARGIN_MM,
-      filename:    filename,
-      image:       { type: 'jpeg', quality: 0.96 },
-      html2canvas: {
-        scale: 2,
-        useCORS: true,
-        logging: false,
-        backgroundColor: '#ffffff',
-        width: CONTENT_WIDTH_PX,
-        windowWidth: CONTENT_WIDTH_PX,
-        x: 0,
-        y: 0,
-        scrollX: 0,
-        scrollY: 0
-      },
-      jsPDF: { unit: 'mm', format: [PAGE_WIDTH_MM, 320], orientation: 'portrait' }
-    };
+  // The slip is drawn with native canvas text (ELWOICSlip) so Malayalam renders correctly
+  async function generateAndDownload(record, photoDataUrl, autoFromUrl = false) {
+    if (!window.ELWOICSlip) return;
+    const filename = `ELWOIC_Registration_${record.reg_number || 'document'}.pdf`;
 
     try {
-      let worker = html2pdf().set(opt).from(element);
-      let realPageHeightMM = 320;
-
-      try {
-        await worker.toCanvas();
-        const canvas = await worker.get('canvas');
-        if (canvas && canvas.width && canvas.height) {
-          realPageHeightMM = Math.ceil((canvas.height / canvas.width) * contentWidthMM) + MARGIN_MM * 2 + 1;
-          await worker.set({ jsPDF: { unit: 'mm', format: [PAGE_WIDTH_MM, realPageHeightMM], orientation: 'portrait' } });
-        }
-      } catch (_) {}
-
-      const pdfBlob = await worker.output('blob');
+      const canvas = await ELWOICSlip.render(record, { photo: photoDataUrl });
+      const pdf = ELWOICSlip.toPdf(canvas);
+      const pdfBlob = pdf.output('blob');
       const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
       if (pendingBlobUrl) { URL.revokeObjectURL(pendingBlobUrl); }
       pendingBlobUrl = URL.createObjectURL(pdfBlob);
@@ -1040,19 +1041,16 @@
       if (isIOS) {
         document.getElementById('submit-btn').style.display = 'none';
       } else {
-        try {
-          await worker.save();
-        } catch (_) {}
+        try { pdf.save(filename); } catch (_) {}
         if (!autoFromUrl) {
           const previewContainer = document.getElementById('preview-container');
-          previewContainer.innerHTML = element.innerHTML;
+          previewContainer.innerHTML = '';
+          previewContainer.appendChild(canvas);
           document.getElementById('preview-modal').classList.add('visible');
         }
       }
     } catch (err) {
       showError('PDF Error: ' + err.message);
-    } finally {
-      element.style.display = 'none';
     }
   }
 
