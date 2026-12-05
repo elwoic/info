@@ -1162,8 +1162,8 @@
       <tr>
         <td style="width: 42%; vertical-align: top; line-height: 1.4;">
           <p>ഫോൺ: 04933 316 750</p>
-          <p>ഔദ്യോഗിക ഇമെയിൽ: info@elwoic.in</p>
-          <p>ഓഫീസ് ഇമെയിൽ: elwoicelamkulam@gmail.com</p>
+          <p>ഔദ്യോഗിക ഇമെയിൽ: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cba2a5ada48baea7bca4a2a8e5a2a5">[email&#160;protected]</a></p>
+          <p>ഓഫീസ് ഇമെയിൽ: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="345158435b5d57515855595f41585559745359555d581a575b59">[email&#160;protected]</a></p>
           <p>വെബ് സൈറ്റ്: www.elwoic.in</p>
         </td>
         <td style="width: 58%; text-align: right; vertical-align: top; line-height: 1.4; font-family: 'Inter', sans-serif; padding-right: 6px; box-sizing: border-box;">
@@ -1308,11 +1308,11 @@
     </table>
 
     <div style="border-top: 1px solid #ccc; margin-top: 10px; padding-top: 6px; text-align: center; font-family: 'Inter', sans-serif; font-size: 10px; color: #555;">
-      ELWOIC · Independent, Non-profit Weather Monitoring Initiative · Serving Community<br/>info@elwoic.in · 04933 316 750 · www.elwoic.in
+      ELWOIC · Independent, Non-profit Weather Monitoring Initiative · Serving Community<br/><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7d14131b123d18110a12141e531413">[email&#160;protected]</a> · 04933 316 750 · www.elwoic.in
     </div>
   </div>
 </div>
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   const WORKER_URL = 'https://elwoic-registration.bold-waterfall-0d01.workers.dev';
   const TOKEN_KEY  = 'elwoic_member_token';
 
@@ -2135,6 +2135,17 @@
     }
 
     const element = document.getElementById('print-doc');
+    const printHolder = document.getElementById('print-doc-holder');
+    const originalHolderStyles = {
+      position: printHolder.style.position,
+      left: printHolder.style.left,
+      top: printHolder.style.top,
+      zIndex: printHolder.style.zIndex
+    };
+    printHolder.style.position = 'fixed';
+    printHolder.style.left = '0';
+    printHolder.style.top = '0';
+    printHolder.style.zIndex = '-1';
     const filename = `ELWOIC_Registration_${r.reg_number || 'document'}.pdf`;
 
     async function toBase64(url) {
@@ -2237,6 +2248,10 @@
       alert((currentLang === 'ml' ? 'PDF തയ്യാറാക്കാൻ കഴിഞ്ഞില്ല: ' : 'Could not create the PDF: ') + (err.message || 'Unknown error'));
     } finally {
       document.getElementById('print-doc').style.display = 'none';
+      printHolder.style.position = originalHolderStyles.position;
+      printHolder.style.left = originalHolderStyles.left;
+      printHolder.style.top = originalHolderStyles.top;
+      printHolder.style.zIndex = originalHolderStyles.zIndex;
       btn.disabled = false;
       btn.textContent = origBtnText;
     }
@@ -2245,6 +2260,7 @@
   setLang('ml');
   bootSession();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e9220bd56c334ef2b9294f00b8f95788","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e9220bd56c334ef2b9294f00b8f95788","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
