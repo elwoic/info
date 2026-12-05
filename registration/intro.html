@@ -574,6 +574,21 @@
     .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .photo-info { flex: 1; min-width: 220px; }
     .photo-note { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
+    .photo-approval-status {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .photo-approval-status.visible { display: block; }
+    .photo-approval-status.pending { background: var(--amber-soft); border-color: var(--amber-line); color: var(--amber-dark); }
+    .photo-approval-status.approved { background: var(--success-bg); border-color: #A7F3D0; color: var(--success); }
+    .photo-approval-status.rejected { background: #FEF2F2; border-color: #FCA5A5; color: #991B1B; }
+    .photo-approval-status.working { background: var(--indigo-soft); border-color: #BFDBFE; color: var(--indigo); }
 
     .profile-grid {
       display: grid;
@@ -916,6 +931,7 @@
             <div class="photo-frame" id="photo-frame"><span id="photo-empty" data-ml="ഫോട്ടോ ചേർത്തിട്ടില്ല" data-en="No photo added">ഫോട്ടോ ചേർത്തിട്ടില്ല</span></div>
             <div class="photo-info">
               <p class="photo-note" data-ml="ഫോട്ടോ എൻക്രിപ്റ്റ് ചെയ്ത് സുരക്ഷിതമായി സൂക്ഷിക്കുന്നു. മുഖം വ്യക്തമായി കാണുന്ന പാസ്പോർട്ട് വലിപ്പത്തിലുള്ള ഫോട്ടോ ഉപയോഗിക്കുക (പരമാവധി 8 MB). ഇത് നിങ്ങളുടെ PDF രജിസ്ട്രേഷൻ രേഖയിൽ ഉൾപ്പെടുത്തും." data-en="Your photo is stored encrypted. Use a clear, passport-style photo (max 8 MB). It appears on your PDF registration slip.">ഫോട്ടോ എൻക്രിപ്റ്റ് ചെയ്ത് സുരക്ഷിതമായി സൂക്ഷിക്കുന്നു. മുഖം വ്യക്തമായി കാണുന്ന പാസ്പോർട്ട് വലിപ്പത്തിലുള്ള ഫോട്ടോ ഉപയോഗിക്കുക (പരമാവധി 8 MB). ഇത് നിങ്ങളുടെ PDF രജിസ്ട്രേഷൻ രേഖയിൽ ഉൾപ്പെടുത്തും.</p>
+              <div class="photo-approval-status" id="photo-approval-status" role="status" aria-live="polite"></div>
               <input type="file" id="photo-file-input" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" style="display:none;" onchange="onPhotoSelected(event)" />
               <button type="button" class="btn-secondary" id="photo-upload-btn" onclick="document.getElementById('photo-file-input').click()" data-ml="ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക" data-en="Upload Photo">ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക</button>
               <div class="alert-error" id="photo-error"></div>
@@ -1540,6 +1556,7 @@
   let loginWaChallengeId = null;
   let loginEmailChallengeId = null;
   let loginWaPollTimer = null;
+  let lastBackgroundRefreshAt = 0;
 
   // Photo vault state (decrypted image streamed from the worker)
   let memberPhotoBlob = null;
@@ -1605,6 +1622,41 @@
       el.appendChild(o);
     }
     el.value = v;
+  }
+
+  function unwrapRequestedChange(value) {
+    return value && typeof value === 'object' &&
+      Object.prototype.hasOwnProperty.call(value, 'to')
+      ? value.to
+      : value;
+  }
+
+  function requestHasPhoto(req) {
+    return Boolean(unwrapRequestedChange(req?.changes?.photo)?.file_id);
+  }
+
+  function getPendingPhotoRequest() {
+    return currentRequests.find(req =>
+      requestHasPhoto(req) && String(req.status || 'pending').toLowerCase() === 'pending'
+    ) || null;
+  }
+
+  function getLatestPhotoRequest() {
+    return [...currentRequests]
+      .filter(requestHasPhoto)
+      .sort((a, b) => new Date(b.requested_at || 0) - new Date(a.requested_at || 0))[0] || null;
+  }
+
+  function generateUpdateAppNumber() {
+    const compactReg = String(currentRecord?.reg_number || 'EWA')
+      .replace(/[^A-Za-z0-9]/g, '')
+      .toUpperCase();
+    const timePart = Date.now().toString(36).toUpperCase();
+    const randomBytes = crypto.getRandomValues(new Uint8Array(3));
+    const randomPart = Array.from(randomBytes, byte =>
+      byte.toString(16).padStart(2, '0')
+    ).join('').toUpperCase();
+    return `${compactReg}U${timePart}${randomPart}`;
   }
 
   function switchLoginTab(tab) {
@@ -1899,6 +1951,51 @@
       btn.setAttribute('data-en', en);
       btn.textContent = currentLang === 'ml' ? ml : en;
     }
+    renderPhotoApprovalState();
+  }
+
+  function renderPhotoApprovalState() {
+    const statusBox = document.getElementById('photo-approval-status');
+    const btn = document.getElementById('photo-upload-btn');
+    if (!statusBox || !btn) return;
+
+    const pending = getPendingPhotoRequest();
+    const latest = pending || getLatestPhotoRequest();
+    statusBox.className = 'photo-approval-status';
+    statusBox.textContent = '';
+    btn.disabled = false;
+
+    if (!latest) return;
+
+    const status = String(latest.status || 'pending').toLowerCase();
+    const appNumber = latest.app_number || '';
+    if (status === 'pending') {
+      statusBox.classList.add('visible', 'pending');
+      statusBox.textContent = currentLang === 'ml'
+        ? `പുതിയ ഫോട്ടോ അഡ്മിൻ അംഗീകാരത്തിനായി കാത്തിരിക്കുന്നു. അഭ്യർത്ഥന: ${appNumber}`
+        : `Your new photo is awaiting administrator approval. Request: ${appNumber}`;
+      btn.disabled = true;
+      btn.textContent = currentLang === 'ml'
+        ? 'അംഗീകാരത്തിനായി കാത്തിരിക്കുന്നു'
+        : 'Awaiting Photo Approval';
+      return;
+    }
+
+    if (status === 'approved') {
+      statusBox.classList.add('visible', 'approved');
+      statusBox.textContent = currentLang === 'ml'
+        ? `നിങ്ങളുടെ പുതിയ ഫോട്ടോ അംഗീകരിച്ചു. അഭ്യർത്ഥന: ${appNumber}`
+        : `Your new photo has been approved. Request: ${appNumber}`;
+      return;
+    }
+
+    if (status === 'rejected' || status === 'closed') {
+      const note = latest.status_note ? ` ${latest.status_note}` : '';
+      statusBox.classList.add('visible', 'rejected');
+      statusBox.textContent = currentLang === 'ml'
+        ? `ഫോട്ടോ അഭ്യർത്ഥന ${status === 'rejected' ? 'നിരസിച്ചു' : 'അടച്ചു'}.${note}`
+        : `The photo request was ${status}.${note}`;
+    }
   }
 
   // Resize + convert any browser-decodable image to JPEG (keeps uploads small, avoids HEIC/EXIF trouble)
@@ -1940,8 +2037,22 @@
     okBox.classList.remove('visible');
 
     const ml = currentLang === 'ml';
+    if (getPendingPhotoRequest()) {
+      errBox.textContent = ml
+        ? 'നിലവിലുള്ള ഫോട്ടോ അഭ്യർത്ഥന പരിശോധിച്ച ശേഷം മാത്രമേ മറ്റൊരു ഫോട്ടോ സമർപ്പിക്കാൻ കഴിയൂ.'
+        : 'Wait for the existing photo request to be reviewed before submitting another photo.';
+      errBox.classList.add('visible');
+      renderPhotoUI();
+      return;
+    }
+
     btn.disabled = true;
-    btn.textContent = ml ? 'അപ്‌ലോഡ് ചെയ്യുന്നു...' : 'Uploading...';
+    btn.textContent = ml ? 'സുരക്ഷിതമായി തയ്യാറാക്കുന്നു...' : 'Preparing secure photo...';
+    const approvalBox = document.getElementById('photo-approval-status');
+    approvalBox.className = 'photo-approval-status visible working';
+    approvalBox.textContent = ml
+      ? 'ഫോട്ടോ എൻക്രിപ്റ്റ് ചെയ്ത് അംഗീകാര അഭ്യർത്ഥന തയ്യാറാക്കുന്നു...'
+      : 'Encrypting the photo and creating an approval request...';
 
     try {
       let blob;
@@ -1965,18 +2076,52 @@
         body: form
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.success) throw new Error(data.error || (ml ? 'ഫോട്ടോ അപ്‌ലോഡ് പരാജയപ്പെട്ടു.' : 'Photo upload failed.'));
+      if (!res.ok || !data.success || !data.photo) {
+        throw new Error(data.error || (ml ? 'ഫോട്ടോ അപ്‌ലോഡ് പരാജയപ്പെട്ടു.' : 'Photo upload failed.'));
+      }
+      if (data.requires_update_approval !== true) {
+        throw new Error(ml
+          ? 'ഫോട്ടോ അംഗീകാര നടപടിയിലേക്ക് ചേർക്കാൻ കഴിഞ്ഞില്ല.'
+          : 'The worker did not stage this photo for approval.');
+      }
 
-      currentRecord.photo = data.photo;
-      memberPhotoFileId = data.photo && data.photo.file_id ? String(data.photo.file_id) : '';
-      await loadMemberPhoto();
+      const appNumber = generateUpdateAppNumber();
+      const reason = ml
+        ? 'രജിസ്ട്രേഷൻ പ്രൊഫൈൽ ഫോട്ടോ മാറ്റുന്നതിനുള്ള അഭ്യർത്ഥന'
+        : 'Request to replace registration profile photo';
+      const updateRes = await fetch(`${WORKER_URL}/update`, {
+        method: 'POST',
+        headers: memberAuthHeaders(),
+        body: JSON.stringify({
+          app_number: appNumber,
+          reason,
+          changes: {
+            photo: {
+              from: currentRecord.photo || null,
+              to: data.photo
+            }
+          }
+        })
+      });
+      const updateData = await updateRes.json().catch(() => ({}));
+      if (!updateRes.ok || !updateData.success) {
+        throw new Error(updateData.error || (ml
+          ? 'ഫോട്ടോ പുതുക്കൽ അഭ്യർത്ഥന സമർപ്പിക്കാൻ കഴിഞ്ഞില്ല.'
+          : 'Could not submit the photo update request.'));
+      }
 
-      okBox.textContent = ml ? 'ഫോട്ടോ സുരക്ഷിതമായി സേവ് ചെയ്തു.' : 'Photo saved securely.';
+      okBox.textContent = ml
+        ? `ഫോട്ടോ അഡ്മിൻ അംഗീകാരത്തിനായി സമർപ്പിച്ചു. നിലവിലെ ഫോട്ടോ അംഗീകാരം ലഭിക്കുന്നതുവരെ മാറ്റില്ല. അഭ്യർത്ഥന: ${appNumber}`
+        : `Photo submitted for administrator approval. Your current photo remains unchanged until approval. Request: ${appNumber}`;
       okBox.classList.add('visible');
-      refreshDashboardData();
+      await loadMemberRequests();
+      await refreshDashboardData();
+      switchDashPane('requests');
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.add('visible');
+      approvalBox.className = 'photo-approval-status';
+      approvalBox.textContent = '';
     } finally {
       btn.disabled = false;
       renderPhotoUI();
@@ -2109,9 +2254,7 @@
       return;
     }
 
-    const compact = currentRecord.reg_number.replace(/[_\-]/g, '');
-    const suffix = Math.random().toString(36).substring(2, 4).toUpperCase();
-    const appNumber = `${compact}U${suffix}`;
+    const appNumber = generateUpdateAppNumber();
 
     const btn = document.getElementById('du-submit-btn');
     btn.classList.add('loading');
@@ -2157,6 +2300,7 @@
     currentRequests = list || [];
     if (!currentRequests.length) {
       box.innerHTML = `<div style="font-size:13px;color:var(--muted);">${currentLang === 'ml' ? 'പുതുക്കൽ അഭ്യർത്ഥനകളൊന്നും ഇല്ല.' : 'No update requests submitted yet.'}</div>`;
+      renderPhotoApprovalState();
       return;
     }
 
@@ -2208,6 +2352,7 @@
           ${threadHtml}
         </div>`;
     }).join('');
+    renderPhotoApprovalState();
   }
 
   async function loadMemberRequests() {
@@ -2421,6 +2566,19 @@
       btn.textContent = origBtnText;
     }
   }
+
+  async function refreshAfterNotification() {
+    if (!getMemberToken() || document.visibilityState !== 'visible') return;
+    const now = Date.now();
+    if (now - lastBackgroundRefreshAt < 10000) return;
+    lastBackgroundRefreshAt = now;
+    try {
+      await refreshDashboardData();
+    } catch (_) {}
+  }
+
+  document.addEventListener('visibilitychange', refreshAfterNotification);
+  window.addEventListener('focus', refreshAfterNotification);
 
   setLang('ml');
   bootSession();
