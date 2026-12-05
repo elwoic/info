@@ -324,7 +324,7 @@
     .lbl-txt { color: #333; font-size: 12.5px; }
     .val-txt { font-weight: 600; color: #000; word-break: normal; overflow-wrap: break-word; }
     .pd-section-header { font-weight: 700; font-size: 13.5px; color: #1A5F9C; padding: 6px 0 3px 0; border-bottom: 1px solid #1A5F9C; margin-bottom: 4px; margin-top: 4px; }
-    .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 14.5px; font-weight: 700; color: #000; }
+    .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700; color: #0F294A; letter-spacing: 0.03em; }
   </style>
 </head>
 <body>
@@ -497,39 +497,28 @@
     </tr>
   </table>
 
+  <!-- രജിസ്ട്രേഷൻ വിവരങ്ങൾ: Direct values on left + Member Photo on right -->
   <div class="pd-section-header">രജിസ്ട്രേഷൻ വിവരങ്ങൾ</div>
-  <table class="row-table">
+  <table style="width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 4px;">
     <tr>
-      <td class="pd-cell lbl-txt" style="width: 24%;">രജിസ്ട്രേഷൻ നമ്പർ</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt reg-num-txt" id="pd-reg-number" style="width: 23%;">—</td>
-      <td class="pd-cell lbl-txt" style="width: 24%; padding-left: 12px;">രജിസ്ട്രേഷൻ തീയതി</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-reg-date" style="width: 23%; font-family:'Inter',sans-serif;">—</td>
-    </tr>
-  </table>
-  <table class="row-table">
-    <tr>
-      <td class="pd-cell lbl-txt" style="width: 24%;">പൂർണനാമം</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-name" style="width: 73%;">—</td>
-    </tr>
-  </table>
-  <table class="row-table">
-    <tr>
-      <td class="pd-cell lbl-txt" style="width: 24%;">വാട്സ്ആപ്പ് നമ്പർ</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-whatsapp" style="width: 23%; font-family:'Inter',sans-serif;">—</td>
-      <td class="pd-cell lbl-txt" style="width: 15%; padding-left: 12px;">ഇമെയിൽ</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-email" style="width: 35%; font-family:'Inter',sans-serif;">—</td>
-    </tr>
-  </table>
-  <table class="row-table">
-    <tr>
-      <td class="pd-cell lbl-txt" style="width: 24%;">പുതുക്കിയ തവണ</td>
-      <td class="pd-cell" style="width: 3%;">:</td>
-      <td class="pd-cell val-txt" id="pd-updated" style="width: 73%; font-family:'Inter',sans-serif;">0</td>
+      <td style="width: 78%; vertical-align: top; padding-right: 12px;">
+        <div style="margin-bottom: 3px;">
+          <span class="reg-num-txt" id="pd-reg-number">—</span>
+        </div>
+        <div style="font-size: 15.5px; font-weight: 700; color: #000; margin-bottom: 3px;" id="pd-name">—</div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 12px; color: #1E293B; font-weight: 600; margin-bottom: 2px;">
+          <span id="pd-whatsapp">—</span> &nbsp;·&nbsp; <span id="pd-email">—</span>
+        </div>
+        <div style="font-family: 'Inter', sans-serif; font-size: 11.5px; color: #334155; font-weight: 600;">
+          Registered: <span id="pd-reg-date">—</span> &nbsp;·&nbsp; Updates: <span id="pd-updated">0</span>
+        </div>
+      </td>
+      <td style="width: 22%; vertical-align: middle; text-align: right;">
+        <div id="pd-photo-frame" style="width: 86px; height: 104px; border: 1.5px solid #1A5F9C; border-radius: 6px; background: #F8FAFC; margin-left: auto; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+          <img id="pd-member-photo" alt="Member Photo" style="width: 100%; height: 100%; object-fit: cover; display: none;" />
+          <span id="pd-photo-placeholder" style="font-family: 'Inter', sans-serif; font-size: 9.5px; color: #64748B; text-align: center; padding: 4px; line-height: 1.25;">No Photo</span>
+        </div>
+      </td>
     </tr>
   </table>
 
@@ -645,7 +634,7 @@
 </div>
 </div>
 
-<script>
+  <script>
   const WORKER_URL = 'https://elwoic-registration.bold-waterfall-0d01.workers.dev';
   let currentLang = 'ml';
   let activePrintKey = '';
@@ -735,6 +724,36 @@
     }
   }
 
+  async function fetchDecryptedSlipPhotoDataUrl(regNumber, whatsapp) {
+    if (!regNumber) return '';
+    try {
+      const memberToken = localStorage.getItem('elwoic_member_token') || '';
+      const params = new URLSearchParams({ reg_number: normaliseRegNumber(regNumber) });
+      const headers = {};
+
+      if (activePrintKey) {
+        params.set('key', activePrintKey);
+        if (whatsapp) params.set('whatsapp', whatsapp);
+      } else if (memberToken) {
+        headers['Authorization'] = 'Bearer ' + memberToken;
+      } else {
+        return '';
+      }
+
+      const res = await fetch(`${WORKER_URL}/photo/view?${params.toString()}`, { headers });
+      if (!res.ok) return '';
+      const blob = await res.blob();
+      return await new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(blob);
+      });
+    } catch {
+      return '';
+    }
+  }
+
   async function handleFetch(autoFromUrl = false) {
     document.getElementById('err-reg').classList.remove('visible');
     document.getElementById('err-whatsapp').classList.remove('visible');
@@ -812,7 +831,11 @@
         );
       }
 
-      fillPrintDoc(record);
+      const photoDataUrl = (record.photo && record.photo.file_id)
+        ? await fetchDecryptedSlipPhotoDataUrl(record.reg_number || canonicalReg, whatsapp)
+        : '';
+
+      fillPrintDoc(record, photoDataUrl);
       btn.textContent = currentLang === 'ml' ? 'PDF തയ്യാറാക്കുന്നു...' : 'Building PDF...';
       await new Promise(r => setTimeout(r, 300));
       await generateAndDownload(record.reg_number, autoFromUrl);
@@ -830,7 +853,7 @@
     box.classList.add('visible');
   }
 
-  function fillPrintDoc(record) {
+  function fillPrintDoc(record, photoDataUrl = '') {
     const createdAt = record.created_at ? new Date(record.created_at) : new Date();
     const dateStr   = createdAt.toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
     const regionLabels = {
@@ -842,21 +865,35 @@
     };
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '—'; };
 
-    set('pd-reg-number',    record.reg_number);
-    set('pd-reg-date',      dateStr);
+    set('pd-reg-number',     record.reg_number);
+    set('pd-reg-date',       dateStr);
     set('pd-issue-date-top', dateStr);
-    set('pd-name',          record.name);
-    set('pd-whatsapp',      record.whatsapp);
-    set('pd-email',         record.email || '—');
-    set('pd-updated',       String(record.update_count || 0));
-    set('pd-house',         record.house_name);
-    set('pd-ward',          `${record.ward_name || '—'} (${record.ward_number || '—'})`);
-    set('pd-region',        regionLabels[record.region] || record.region);
-    set('pd-building',      record.building_type);
-    set('pd-registrant',    record.registrant_type);
-    set('pd-occupation',    record.occupation);
-    set('pd-po',            record.post_office);
-    set('pd-pin',           record.pincode);
+    set('pd-name',           record.name);
+    set('pd-whatsapp',       record.whatsapp ? `+91 ${record.whatsapp}` : '—');
+    set('pd-email',          record.email || '—');
+    set('pd-updated',        String(record.update_count || 0));
+    set('pd-house',          record.house_name);
+    set('pd-ward',           `${record.ward_name || '—'} (${record.ward_number || '—'})`);
+    set('pd-region',         regionLabels[record.region] || record.region);
+    set('pd-building',       record.building_type);
+    set('pd-registrant',     record.registrant_type);
+    set('pd-occupation',     record.occupation);
+    set('pd-po',             record.post_office);
+    set('pd-pin',            record.pincode);
+
+    const photoImg = document.getElementById('pd-member-photo');
+    const photoPlaceholder = document.getElementById('pd-photo-placeholder');
+    if (photoImg && photoPlaceholder) {
+      if (photoDataUrl) {
+        photoImg.src = photoDataUrl;
+        photoImg.style.display = 'block';
+        photoPlaceholder.style.display = 'none';
+      } else {
+        photoImg.removeAttribute('src');
+        photoImg.style.display = 'none';
+        photoPlaceholder.style.display = 'block';
+      }
+    }
 
     set('pd-sign-name', record.name);
     const timeStr = createdAt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
@@ -913,7 +950,7 @@
       try { await document.fonts.ready; } catch (e) {}
     }
     const settleImages = Array.from(element.querySelectorAll('img')).map(img => {
-      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+      if (!img.getAttribute('src') || (img.complete && img.naturalWidth > 0)) return Promise.resolve();
       return new Promise(resolve => {
         img.addEventListener('load', resolve, { once: true });
         img.addEventListener('error', resolve, { once: true });
@@ -987,7 +1024,6 @@
         a.remove();
       };
 
-      // Always show #open-pdf-btn immediately so WebViews/browsers that block auto-save still have a working tap target
       openBtn.style.display = 'block';
       if (isIOS) {
         document.getElementById('submit-btn').style.display = 'none';
