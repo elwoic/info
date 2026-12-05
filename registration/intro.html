@@ -45,7 +45,7 @@
       -webkit-font-smoothing: antialiased;
     }
     body.lang-en { font-family: var(--font-en); }
-
+ 
     /* Header */
     .site-header {
       background: var(--navy);
@@ -87,7 +87,7 @@
       text-transform: uppercase;
     }
     .header-actions { display: flex; align-items: center; gap: 10px; }
-
+ 
     .lang-toggle {
       display: inline-flex;
       background: rgba(255,255,255,0.1);
@@ -109,7 +109,7 @@
     .lang-btn.active { background: #fff; color: var(--navy); }
     .lang-btn:first-child { font-family: var(--font-ml); }
     .lang-btn:last-child { font-family: var(--font-en); }
-
+ 
     .btn-signout {
       padding: 6px 14px;
       background: rgba(239, 68, 68, 0.16);
@@ -123,9 +123,9 @@
       display: none;
     }
     .btn-signout:hover { background: #DC2626; color: #fff; border-color: #DC2626; }
-
+ 
     .main-wrap { max-width: 820px; margin: 0 auto; padding: 28px 16px 64px; }
-
+ 
     .panel {
       background: var(--card);
       border: 1px solid var(--line);
@@ -161,7 +161,7 @@
     .panel-icon svg { width: 17px; height: 17px; fill: currentColor; }
     .panel-title { font-size: 14.5px; font-weight: 700; color: var(--navy); }
     .panel-body { padding: 20px; }
-
+ 
     .btn-primary {
       display: flex;
       align-items: center;
@@ -185,7 +185,7 @@
     body.lang-en .btn-primary { font-family: var(--font-en); }
     .btn-primary:hover { background: var(--indigo-dark); }
     .btn-primary:disabled, .btn-primary.loading { pointer-events: none; opacity: 0.65; }
-
+ 
     .btn-amber {
       display: flex;
       align-items: center;
@@ -208,7 +208,7 @@
     body.lang-en .btn-amber { font-family: var(--font-en); }
     .btn-amber:hover { background: var(--amber-dark); }
     .btn-amber:disabled, .btn-amber.loading { pointer-events: none; opacity: 0.65; }
-
+ 
     .btn-secondary {
       padding: 9px 15px;
       border: 1px solid #CBD5E1;
@@ -229,7 +229,7 @@
     body.lang-en .btn-secondary { font-family: var(--font-en); }
     .btn-secondary:hover { background: #F1F5F9; border-color: var(--indigo); color: var(--indigo); }
     .btn-secondary:disabled { opacity: 0.55; pointer-events: none; }
-
+ 
     .btn-danger-sm {
       padding: 6px 11px;
       border: 1px solid #FCA5A5;
@@ -242,7 +242,7 @@
       transition: all 0.15s ease;
     }
     .btn-danger-sm:hover { background: #DC2626; color: #fff; border-color: #DC2626; }
-
+ 
     .field-group { margin-bottom: 16px; }
     .field-group:last-child { margin-bottom: 0; }
     .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
@@ -273,10 +273,10 @@
       background-position: right 14px center;
       padding-right: 36px;
     }
-
+ 
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 540px) { .two-col { grid-template-columns: 1fr; gap: 0; } }
-
+ 
     .alert-error {
       background: #FEF2F2;
       border: 1px solid #FCA5A5;
@@ -290,7 +290,7 @@
       line-height: 1.5;
     }
     .alert-error.visible { display: block; }
-
+ 
     .alert-success {
       background: var(--success-bg);
       border: 1px solid #A7F3D0;
@@ -305,7 +305,7 @@
       font-weight: 600;
     }
     .alert-success.visible { display: block; }
-
+ 
     .new-reg-card {
       background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%);
       border: 1px solid #BFDBFE;
@@ -335,7 +335,7 @@
     .new-reg-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
     .new-reg-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
     .new-reg-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
+ 
     .verify-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -369,7 +369,7 @@
       border-radius: 10px;
       padding: 16px;
     }
-
+ 
     .transparency-box {
       background: #FFFFFF;
       border: 1px solid #BFDBFE;
@@ -400,7 +400,7 @@
       margin-top: 3px;
       line-height: 1.45;
     }
-
+ 
     .verify-code-pill {
       display: inline-block;
       font-family: var(--font-en);
@@ -450,10 +450,10 @@
     .otp-input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
     .verify-status-msg { font-size: 12.5px; margin-top: 10px; color: var(--muted); line-height: 1.5; }
     .verify-status-msg.err { color: var(--required); font-weight: 600; }
-
+ 
     /* ── DASHBOARD VIEW ── */
     #dashboard-view { display: none; }
-
+ 
     .id-hero-card {
       background: var(--navy);
       color: #fff;
@@ -467,18 +467,24 @@
       flex-wrap: wrap;
       box-shadow: 0 8px 20px rgba(15, 41, 74, 0.15);
     }
-    .id-hero-left { display: flex; align-items: center; gap: 16px; }
-    .hero-photo-box {
-      width: 68px;
-      height: 82px;
+    .id-hero-main { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .hero-avatar {
+      width: 72px;
+      height: 90px;
       border-radius: 10px;
-      background: rgba(255,255,255,0.1);
-      border: 1.5px solid rgba(255,255,255,0.28);
-      overflow: hidden;
-      display: none;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #BFDBFE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-en);
+      font-size: 28px;
+      font-weight: 700;
       flex-shrink: 0;
+      overflow: hidden;
     }
-    .hero-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .id-hero-label {
       font-size: 11px;
       font-weight: 700;
@@ -513,7 +519,8 @@
     .btn-hero-pill:hover { background: rgba(255,255,255,0.22); }
     .btn-hero-pill.primary { background: #2563EB; border-color: #3B82F6; }
     .btn-hero-pill.primary:hover { background: #1D4ED8; }
-
+    .btn-hero-pill:disabled { opacity: 0.6; pointer-events: none; }
+ 
     .dash-tabs {
       display: flex;
       gap: 6px;
@@ -540,10 +547,34 @@
     }
     body.lang-en .dash-tab { font-family: var(--font-en); }
     .dash-tab.active { background: var(--indigo); color: #fff; }
-
+ 
     .dash-pane { display: none; }
     .dash-pane.active { display: block; }
-
+ 
+    /* Photo card */
+    .photo-card-body { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+    .photo-frame {
+      width: 120px;
+      height: 154px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--input-border);
+      background: var(--bg);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.4;
+      padding: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .photo-frame.has-photo { border-style: solid; border-color: #BFDBFE; padding: 0; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-info { flex: 1; min-width: 220px; }
+    .photo-note { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
+ 
     .profile-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -558,7 +589,7 @@
     }
     .profile-lbl { display: block; font-size: 11px; color: var(--muted); }
     .profile-val { font-size: 13.5px; font-weight: 700; color: var(--text); word-break: break-word; }
-
+ 
     .flags-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -582,7 +613,7 @@
       border-color: var(--line);
       font-weight: 500;
     }
-
+ 
     .edit-flags-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -602,12 +633,12 @@
       cursor: pointer;
     }
     .edit-flag-item input { width: 16px; height: 16px; accent-color: var(--indigo); }
-
+ 
     .status-badge { display: inline-block; padding: 4px 12px; font-size: 11.5px; font-weight: 700; font-family: var(--font-en); border-radius: 999px; }
     .status-pending  { background: var(--amber-soft); color: var(--amber-dark); border: 1px solid var(--amber-line); }
     .status-approved { background: var(--success-bg); color: var(--success); border: 1px solid #A7F3D0; }
     .status-rejected, .status-closed { background: #FEF2F2; color: var(--required); border: 1px solid #FCA5A5; }
-
+ 
     .upd-card {
       border: 1px solid var(--line);
       border-radius: 10px;
@@ -619,7 +650,7 @@
     .upd-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
     .upd-app-id { font-family: var(--font-en); font-weight: 700; font-size: 13.5px; color: var(--amber-dark); }
     .upd-reason { font-size: 13px; color: var(--text); margin-bottom: 6px; }
-
+ 
     /* Full conversation thread styles */
     .thread-box {
       margin-top: 10px;
@@ -658,14 +689,14 @@
       margin-bottom: 2px;
       font-weight: 700;
     }
-
+ 
     .upd-closed-msg {
       font-size: 12px;
       color: var(--muted);
       font-style: italic;
       margin-top: 8px;
     }
-
+ 
     .log-item {
       border-left: 3px solid var(--indigo);
       background: var(--bg);
@@ -678,7 +709,7 @@
     .log-title { font-size: 13.5px; font-weight: 700; color: var(--navy); }
     .log-details { font-size: 12.5px; color: var(--text); margin-top: 2px; white-space: pre-wrap; }
     .log-meta { font-size: 11px; color: var(--muted); font-family: var(--font-en); margin-top: 4px; }
-
+ 
     .session-item {
       display: flex;
       align-items: center;
@@ -704,7 +735,7 @@
       margin-left: 6px;
       font-family: var(--font-en);
     }
-
+ 
     .footer-note {
       text-align: center;
       font-size: 12px;
@@ -714,7 +745,7 @@
       border-top: 1px solid var(--line);
       font-family: var(--font-en);
     }
-
+ 
     #print-doc {
       display: none;
       width: 750px;
@@ -728,16 +759,16 @@
       padding: 10px 15px;
     }
     .row-table { width: 100%; border-collapse: collapse; margin-bottom: 2px; table-layout: fixed; }
-    .pd-cell { padding: 3px 0; vertical-align: top; font-size: 13.5px; overflow-wrap: anywhere; }
+    .info-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .pd-cell { padding: 3px 0; vertical-align: top; font-size: 13.5px; }
     .lbl-txt { color: #333; font-size: 13px; }
-    .val-txt { font-weight: 600; color: #000; overflow-wrap: anywhere; }
-    #print-doc p, #print-doc li, #print-doc span { overflow-wrap: anywhere; }
+    .val-txt { font-weight: 600; color: #000; word-break: break-word; overflow-wrap: break-word; }
     .pd-section-header { font-weight: 700; font-size: 14px; color: #1A5F9C; padding: 8px 0 3px 0; border-bottom: 1px solid #1A5F9C; margin-bottom: 4px; margin-top: 4px; }
-    .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 16.5px; font-weight: 700; color: #0F294A; letter-spacing: 0.03em; }
+    .reg-num-txt { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #000; }
   </style>
 </head>
 <body>
-
+ 
 <header class="site-header">
   <div class="header-inner">
     <div class="brand-group">
@@ -749,7 +780,7 @@
         <div class="header-sub">ELWOIC · Member &amp; Registration Portal</div>
       </div>
     </div>
-
+ 
     <div class="header-actions">
       <div class="lang-toggle" role="group" aria-label="Language toggle">
         <button type="button" class="lang-btn active" data-lang="ml" onclick="setLang('ml')">മലയാളം</button>
@@ -759,12 +790,12 @@
     </div>
   </div>
 </header>
-
+ 
 <main class="main-wrap">
-
+ 
   <!-- ═══════════════════ VIEW 1: LOGIN & REGISTRATION HUB ═══════════════════ -->
   <div id="login-view">
-
+ 
     <section class="new-reg-card">
       <div class="new-reg-info">
         <div class="new-reg-badge" data-ml="പുതിയ അംഗങ്ങൾക്കായി" data-en="For New Registrants">പുതിയ അംഗങ്ങൾക്കായി</div>
@@ -776,7 +807,7 @@
         <a href="register.html" class="btn-primary" style="width:auto;" data-ml="പുതിയ രജിസ്ട്രേഷൻ →" data-en="New Registration →">പുതിയ രജിസ്ട്രേഷൻ →</a>
       </div>
     </section>
-
+ 
     <section class="panel">
       <div class="panel-head">
         <div class="panel-head-left">
@@ -789,7 +820,7 @@
           </div>
         </div>
       </div>
-
+ 
       <div class="panel-body">
         <div class="field-group">
           <label class="field-label" for="login-identifier">
@@ -799,22 +830,22 @@
           <div class="field-hint" data-ml="ഉദാ: 9876543210 അല്ലെങ്കിൽ EWAS170" data-en="e.g. 9876543210 or EWAS170">ഉദാ: 9876543210 അല്ലെങ്കിൽ EWAS170</div>
           <input type="text" id="login-identifier" class="field-input" placeholder="9876543210 / EWAS170" style="font-family:var(--font-en);" />
         </div>
-
+ 
         <div class="field-label" style="margin-bottom:8px;" data-ml="സ്ഥിരീകരണ മാർഗ്ഗം തിരഞ്ഞെടുക്കുക" data-en="Choose Verification Method">സ്ഥിരീകരണ മാർഗ്ഗം തിരഞ്ഞെടുക്കുക</div>
         <div class="verify-tabs">
           <button type="button" class="verify-tab-btn active" id="ltab-wa" onclick="switchLoginTab('whatsapp')" data-ml="1 · WhatsApp വഴി (Reverse OTP)" data-en="1 · Reverse WhatsApp OTP">1 · WhatsApp വഴി (Reverse OTP)</button>
           <button type="button" class="verify-tab-btn" id="ltab-email" onclick="switchLoginTab('email')" data-ml="2 · ഇ-മെയിൽ OTP വഴി" data-en="2 · Email OTP">2 · ഇ-മെയിൽ OTP വഴി</button>
         </div>
-
+ 
         <div id="lpane-wa" class="verify-box">
           <div class="transparency-box">
             <div class="transparency-label" data-ml="സന്ദേശം അയക്കേണ്ട ഔദ്യോഗിക നമ്പർ (Recipient)" data-en="Official Recipient WhatsApp Number">സന്ദേശം അയക്കേണ്ട ഔദ്യോഗിക നമ്പർ (Recipient)</div>
             <div class="transparency-number">+91 4933 316 750 · ELWOIC Official WhatsApp Centre</div>
             <div class="transparency-note" data-ml="സുതാര്യത അറിയിപ്പ്: നിങ്ങളുടെ രജിസ്റ്റർ ചെയ്ത WhatsApp നമ്പറിൽ നിന്ന് മുകളിൽ കാണുന്ന ELWOIC-ന്റെ ഔദ്യോഗിക നമ്പറിലേക്ക് (+91 4933 316 750) മാത്രമാണ് സ്ഥിരീകരണ കോഡ് അയക്കുന്നത്. ഇതിന് നിരക്കൊന്നുമില്ല." data-en="Transparency Notice: You will send a one-time verification code from your WhatsApp directly to ELWOIC's official number (+91 4933 316 750) shown above. Completely free.">സുതാര്യത അറിയിപ്പ്: നിങ്ങളുടെ രജിസ്റ്റർ ചെയ്ത WhatsApp നമ്പറിൽ നിന്ന് മുകളിൽ കാണുന്ന ELWOIC-ന്റെ ഔദ്യോഗിക നമ്പറിലേക്ക് (+91 4933 316 750) മാത്രമാണ് സ്ഥിരീകരണ കോഡ് അയക്കുന്നത്. ഇതിന് നിരക്കൊന്നുമില്ല.</div>
           </div>
-
+ 
           <button type="button" class="btn-primary" id="btn-login-wa-start" onclick="startLoginWhatsappOtp()" data-ml="WhatsApp സ്ഥിരീകരണ കോഡ് നിർമ്മിക്കുക →" data-en="Generate WhatsApp Verification Code →">WhatsApp സ്ഥിരീകരണ കോഡ് നിർമ്മിക്കുക →</button>
-
+ 
           <div id="login-wa-challenge" style="display:none;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);">
             <div style="font-size:12px;color:var(--muted);" data-ml="താഴെ കാണുന്ന കോഡ് +91 4933 316 750 എന്ന നമ്പറിലേക്ക് അയക്കുക:" data-en="Send this code to +91 4933 316 750 on WhatsApp:">താഴെ കാണുന്ന കോഡ് +91 4933 316 750 എന്ന നമ്പറിലേക്ക് അയക്കുക:</div>
             <div class="verify-code-pill" id="login-wa-code">ELW-000000</div>
@@ -825,11 +856,11 @@
           </div>
           <div class="verify-status-msg" id="login-wa-status"></div>
         </div>
-
+ 
         <div id="lpane-email" class="verify-box" style="display:none;">
           <p style="font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:10px;" data-ml="നിങ്ങളുടെ രജിസ്ട്രേഷനിൽ നൽകിയിട്ടുള്ള ഇ-മെയിൽ വിലാസത്തിലേക്ക് 6 അക്ക OTP അയച്ച് ലോഗിൻ ചെയ്യാം." data-en="We will send a 6-digit OTP to the email address registered on your profile.">നിങ്ങളുടെ രജിസ്ട്രേഷനിൽ നൽകിയിട്ടുള്ള ഇ-മെയിൽ വിലാസത്തിലേക്ക് 6 അക്ക OTP അയച്ച് ലോഗിൻ ചെയ്യാം.</p>
           <button type="button" class="btn-primary" id="btn-login-email-send" onclick="sendLoginEmailOtp()" data-ml="രജിസ്റ്റർ ചെയ്ത ഇ-മെയിലിലേക്ക് OTP അയക്കുക →" data-en="Send OTP to Registered Email →">രജിസ്റ്റർ ചെയ്ത ഇ-മെയിലിലേക്ക് OTP അയക്കുക →</button>
-
+ 
           <div id="login-email-entry" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);">
             <div class="otp-row">
               <input type="text" id="login-email-otp" class="otp-input" maxlength="6" inputmode="numeric" placeholder="000000" />
@@ -838,11 +869,11 @@
           </div>
           <div class="verify-status-msg" id="login-email-status"></div>
         </div>
-
+ 
         <div class="alert-error" id="login-error"></div>
       </div>
     </section>
-
+ 
     <section class="panel">
       <div class="panel-head">
         <div class="panel-head-left">
@@ -858,15 +889,13 @@
       </div>
     </section>
   </div>
-
+ 
   <!-- ═══════════════════ VIEW 2: LOGGED-IN MEMBER DASHBOARD ═══════════════════ -->
   <div id="dashboard-view">
-
+ 
     <div class="id-hero-card">
-      <div class="id-hero-left">
-        <div class="hero-photo-box" id="hero-photo-box">
-          <img id="hero-photo-img" alt="Member Photo" />
-        </div>
+      <div class="id-hero-main">
+        <div class="hero-avatar" id="dash-avatar">—</div>
         <div>
           <div class="id-hero-label">YOUR PERMANENT ELWOIC REGISTRATION ID</div>
           <div class="id-hero-number" id="dash-reg-number">—</div>
@@ -878,7 +907,7 @@
         <button type="button" class="btn-hero-pill primary" id="dash-pdf-btn" onclick="downloadMemberSlip()" data-ml="PDF രേഖ ഡൗൺലോഡ്" data-en="Download PDF Slip">PDF രേഖ ഡൗൺലോഡ്</button>
       </div>
     </div>
-
+ 
     <div class="dash-tabs">
       <button type="button" class="dash-tab active" data-pane="profile" onclick="switchDashPane('profile')" data-ml="മുഴുവൻ വിവരങ്ങൾ" data-en="Full Profile">മുഴുവൻ വിവരങ്ങൾ</button>
       <button type="button" class="dash-tab" data-pane="update" onclick="switchDashPane('update')" data-ml="വിവരങ്ങൾ പുതുക്കുക" data-en="Request Update">വിവരങ്ങൾ പുതുക്കുക</button>
@@ -887,9 +916,34 @@
       <button type="button" class="dash-tab" data-pane="sessions" onclick="switchDashPane('sessions')" data-ml="ഉപകരണങ്ങൾ" data-en="Devices">ഉപകരണങ്ങൾ</button>
       <button type="button" class="dash-tab" data-pane="support" onclick="switchDashPane('support')" data-ml="സഹായം / Support" data-en="Support">സഹായം / Support</button>
     </div>
-
+ 
     <!-- PANE 1: FULL PROFILE -->
     <div id="pane-profile" class="dash-pane active">
+ 
+      <!-- Photo card -->
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-head-left">
+            <div class="panel-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            </div>
+            <div class="panel-title" data-ml="പ്രൊഫൈൽ ഫോട്ടോ" data-en="Profile Photo">പ്രൊഫൈൽ ഫോട്ടോ</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="photo-card-body">
+            <div class="photo-frame" id="photo-frame"><span id="photo-empty" data-ml="ഫോട്ടോ ചേർത്തിട്ടില്ല" data-en="No photo added">ഫോട്ടോ ചേർത്തിട്ടില്ല</span></div>
+            <div class="photo-info">
+              <p class="photo-note" data-ml="ഫോട്ടോ എൻക്രിപ്റ്റ് ചെയ്ത് സുരക്ഷിതമായി സൂക്ഷിക്കുന്നു. മുഖം വ്യക്തമായി കാണുന്ന പാസ്പോർട്ട് വലിപ്പത്തിലുള്ള ഫോട്ടോ ഉപയോഗിക്കുക (പരമാവധി 8 MB). ഇത് നിങ്ങളുടെ PDF രജിസ്ട്രേഷൻ രേഖയിൽ ഉൾപ്പെടുത്തും." data-en="Your photo is stored encrypted. Use a clear, passport-style photo (max 8 MB). It appears on your PDF registration slip.">ഫോട്ടോ എൻക്രിപ്റ്റ് ചെയ്ത് സുരക്ഷിതമായി സൂക്ഷിക്കുന്നു. മുഖം വ്യക്തമായി കാണുന്ന പാസ്പോർട്ട് വലിപ്പത്തിലുള്ള ഫോട്ടോ ഉപയോഗിക്കുക (പരമാവധി 8 MB). ഇത് നിങ്ങളുടെ PDF രജിസ്ട്രേഷൻ രേഖയിൽ ഉൾപ്പെടുത്തും.</p>
+              <input type="file" id="photo-file-input" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" style="display:none;" onchange="onPhotoSelected(event)" />
+              <button type="button" class="btn-secondary" id="photo-upload-btn" onclick="document.getElementById('photo-file-input').click()" data-ml="ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക" data-en="Upload Photo">ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക</button>
+              <div class="alert-error" id="photo-error"></div>
+              <div class="alert-success" id="photo-success"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
       <div class="panel">
         <div class="panel-head">
           <div class="panel-head-left">
@@ -906,7 +960,7 @@
         </div>
       </div>
     </div>
-
+ 
     <!-- PANE 2: SUBMIT UPDATE REQUEST -->
     <div id="pane-update" class="dash-pane">
       <div class="panel">
@@ -1021,13 +1075,7 @@
                 </select>
               </div>
             </div>
-
-            <div class="field-group">
-              <label class="field-label" data-ml="ഫോട്ടോ പുതുക്കുക (Optional · Encrypted Vault)" data-en="Update Profile Photo (Optional · Encrypted Vault)">ഫോട്ടോ പുതുക്കുക (Optional · Encrypted Vault)</label>
-              <div class="field-hint" data-ml="പുതിയ ഫോട്ടോ തിരഞ്ഞെടുത്താൽ അത് എൻക്രിപ്റ്റ് ചെയ്ത് അഡ്മിൻ അംഗീകാരത്തിനായി സമർപ്പിക്കപ്പെടും." data-en="Choose a new photo (JPEG/PNG/WEBP) to attach to your update request.">പുതിയ ഫോട്ടോ തിരഞ്ഞെടുത്താൽ അത് എൻക്രിപ്റ്റ് ചെയ്ത് അഡ്മിൻ അംഗീകാരത്തിനായി സമർപ്പിക്കപ്പെടും.</div>
-              <input type="file" id="du-photo" accept="image/jpeg,image/png,image/webp,image/heic" class="field-input" style="padding:8px 12px;" />
-            </div>
-
+ 
             <div class="field-label" style="margin-bottom:8px;" data-ml="സ്ഥലത്തെ പ്രത്യേകതകൾ / അപകടസാധ്യതാ വിവരങ്ങൾ" data-en="Area &amp; Vulnerability Flags">സ്ഥലത്തെ പ്രത്യേകതകൾ / അപകടസാധ്യതാ വിവരങ്ങൾ</div>
             <div class="edit-flags-grid">
               <label class="edit-flag-item"><input type="checkbox" id="du-near-riverbank" /><span>Near Riverbank (പുഴയോരം)</span></label>
@@ -1037,7 +1085,7 @@
               <label class="edit-flag-item"><input type="checkbox" id="du-weather-sensitive" /><span>Weather Sensitive Setup (സോളാർ / മറ്റുള്ളവ)</span></label>
               <label class="edit-flag-item"><input type="checkbox" id="du-safe-area" /><span>Safe Area (സുരക്ഷിത പ്രദേശം)</span></label>
             </div>
-
+ 
             <div class="field-group">
               <label class="field-label"><span data-ml="മാറ്റത്തിന്റെ കാരണം" data-en="Reason for Update">മാറ്റത്തിന്റെ കാരണം</span><span class="req">*</span></label>
               <textarea id="du-reason" rows="3" class="field-input" style="resize:vertical;"></textarea>
@@ -1048,7 +1096,7 @@
         </div>
       </div>
     </div>
-
+ 
     <!-- PANE 3: UPDATE REQUESTS & FULL CONVERSATION THREADS -->
     <div id="pane-requests" class="dash-pane">
       <div class="panel">
@@ -1066,7 +1114,7 @@
         </div>
       </div>
     </div>
-
+ 
     <!-- PANE 4: UNIFIED ACTIVITY LOGS (LOGS + UPDATE REQUESTS) -->
     <div id="pane-logs" class="dash-pane">
       <div class="panel">
@@ -1084,7 +1132,7 @@
         </div>
       </div>
     </div>
-
+ 
     <!-- PANE 5: ACTIVE DEVICES / MULTI-DEVICE SESSIONS -->
     <div id="pane-sessions" class="dash-pane">
       <div class="panel">
@@ -1105,7 +1153,7 @@
         </div>
       </div>
     </div>
-
+ 
     <!-- PANE 6: SUPPORT WINDOW -->
     <div id="pane-support" class="dash-pane">
       <div class="panel">
@@ -1136,10 +1184,10 @@
       </div>
     </div>
   </div>
-
+ 
   <p class="footer-note">ELWOIC · Elamkulam Panchayat · Malappuram, Kerala</p>
 </main>
-
+ 
 <!-- OFFICIAL SINGLE-PAGE REGISTRATION SLIP PDF -->
 <div id="print-doc-holder" style="position:absolute; left:-9999px; top:0; background:#fff;">
   <div id="print-doc">
@@ -1157,13 +1205,13 @@
         </td>
       </tr>
     </table>
-
+ 
     <table style="width: 100%; table-layout: fixed; border-bottom: 1px solid #ddd; padding-bottom: 4px; margin-bottom: 6px; font-size: 11px; color: #333;">
       <tr>
         <td style="width: 42%; vertical-align: top; line-height: 1.4;">
           <p>ഫോൺ: 04933 316 750</p>
-          <p>ഔദ്യോഗിക ഇമെയിൽ: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="cba2a5ada48baea7bca4a2a8e5a2a5">[email&#160;protected]</a></p>
-          <p>ഓഫീസ് ഇമെയിൽ: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="345158435b5d57515855595f41585559745359555d581a575b59">[email&#160;protected]</a></p>
+          <p>ഔദ്യോഗിക ഇമെയിൽ: info@elwoic.in</p>
+          <p>ഓഫീസ് ഇമെയിൽ: elwoicelamkulam@gmail.com</p>
           <p>വെബ് സൈറ്റ്: www.elwoic.in</p>
         </td>
         <td style="width: 58%; text-align: right; vertical-align: top; line-height: 1.4; font-family: 'Inter', sans-serif; padding-right: 6px; box-sizing: border-box;">
@@ -1174,39 +1222,58 @@
         </td>
       </tr>
     </table>
-
+ 
     <table style="width: 100%; table-layout: fixed; border: 1px solid #1A5F9C; margin-bottom: 4px; background-color: #F4F8FC;">
       <tr>
         <td style="padding: 5px 10px; font-weight: 700; color: #1A5F9C; font-family: 'Inter', sans-serif; font-size: 12.5px; width: 50%;">Registration Acknowledgment</td>
         <td style="padding: 5px 10px; font-weight: 700; color: #1A5F9C; font-size: 12px; text-align: right; width: 50%;">രജിസ്ട്രേഷൻ സ്ഥിതീകരണം</td>
       </tr>
     </table>
-
-    <!-- രജിസ്ട്രേഷൻ വിവരങ്ങൾ: Direct values on left + Member Photo on right -->
+ 
     <div class="pd-section-header">രജിസ്ട്രേഷൻ വിവരങ്ങൾ</div>
-    <table style="width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 4px;">
+    <!-- Registration details (left) + member photo (right) -->
+    <table style="width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 2px;">
       <tr>
-        <td style="width: 78%; vertical-align: top; padding-right: 12px;">
-          <div style="margin-bottom: 3px;">
-            <span class="reg-num-txt" id="pd-reg-number">—</span>
-          </div>
-          <div style="font-size: 16px; font-weight: 700; color: #000; margin-bottom: 4px;" id="pd-name">—</div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 12.5px; color: #1E293B; font-weight: 600; margin-bottom: 3px;">
-            <span id="pd-whatsapp">—</span> &nbsp;·&nbsp; <span id="pd-email">—</span>
-          </div>
-          <div style="font-family: 'Inter', sans-serif; font-size: 12px; color: #334155; font-weight: 600;">
-            Registered: <span id="pd-reg-date">—</span> &nbsp;·&nbsp; Updates: <span id="pd-update-count">0</span>
-          </div>
+        <td style="vertical-align: top; padding: 0;">
+          <table class="info-table">
+            <tr>
+              <td class="pd-cell lbl-txt" style="width: 30%;">രജിസ്ട്രേഷൻ നമ്പർ</td>
+              <td class="pd-cell" style="width: 3%;">:</td>
+              <td class="pd-cell val-txt reg-num-txt" id="pd-reg-number" style="width: 67%;">—</td>
+            </tr>
+            <tr>
+              <td class="pd-cell lbl-txt">രജിസ്ട്രേഷൻ തീയതി</td>
+              <td class="pd-cell">:</td>
+              <td class="pd-cell val-txt" id="pd-reg-date" style="font-family:'Inter',sans-serif;">—</td>
+            </tr>
+            <tr>
+              <td class="pd-cell lbl-txt">പൂർണനാമം</td>
+              <td class="pd-cell">:</td>
+              <td class="pd-cell val-txt" id="pd-name">—</td>
+            </tr>
+            <tr>
+              <td class="pd-cell lbl-txt">വാട്സ്ആപ്പ് നമ്പർ</td>
+              <td class="pd-cell">:</td>
+              <td class="pd-cell val-txt" id="pd-whatsapp" style="font-family:'Inter',sans-serif;">—</td>
+            </tr>
+            <tr>
+              <td class="pd-cell lbl-txt">ഇമെയിൽ</td>
+              <td class="pd-cell">:</td>
+              <td class="pd-cell val-txt" id="pd-email" style="font-family:'Inter',sans-serif;">—</td>
+            </tr>
+            <tr>
+              <td class="pd-cell lbl-txt">പുതുക്കിയ തവണ</td>
+              <td class="pd-cell">:</td>
+              <td class="pd-cell val-txt" id="pd-update-count" style="font-family:'Inter',sans-serif;">0</td>
+            </tr>
+          </table>
         </td>
-        <td style="width: 22%; vertical-align: middle; text-align: right;">
-          <div id="pd-photo-frame" style="width: 88px; height: 106px; border: 1.5px solid #1A5F9C; border-radius: 6px; background: #F8FAFC; margin-left: auto; overflow: hidden; display: flex; align-items: center; justify-content: center;">
-            <img id="pd-member-photo" alt="Member Photo" style="width: 100%; height: 100%; object-fit: cover; display: none;" />
-            <span id="pd-photo-placeholder" style="font-family: 'Inter', sans-serif; font-size: 9.5px; color: #64748B; text-align: center; padding: 4px; line-height: 1.25;">No Photo</span>
-          </div>
+        <td id="pd-photo-cell" style="width: 125px; vertical-align: top; text-align: right; padding: 3px 0 0 0; display: none;">
+          <img id="pd-photo" alt="Photo" style="width: 105px; height: 135px; border: 1px solid #1A5F9C; border-radius: 3px; display: inline-block;" />
         </td>
       </tr>
     </table>
-
+ 
     <div class="pd-section-header">വാസ്തു വിവരങ്ങൾ</div>
     <table class="row-table">
       <tr>
@@ -1260,11 +1327,11 @@
         <td class="pd-cell val-txt" id="pd-gps" style="width: 75%; font-family:'Inter',sans-serif;">—</td>
       </tr>
     </table>
-
+ 
     <div style="margin-top: 6px; border-top: 1px solid #ddd; padding-top: 6px; font-size: 11.5px;">
       Date of issue / നൽകിയ ദിവസം: <strong id="pd-issue-date" style="font-family:'Inter',sans-serif;">—</strong>
     </div>
-
+ 
     <table style="width:100%; margin-top:10px; border-top: 1px solid #ccc; padding-top:6px; table-layout: fixed;">
       <tr>
         <td style="vertical-align: top; width: 80%;">
@@ -1290,7 +1357,7 @@
         </td>
       </tr>
     </table>
-
+ 
     <table style="width: 100%; margin-top: 6px; border-top: 1px dashed #aaa; padding-top: 8px; table-layout: fixed;">
       <tr>
         <td style="width: 65%; vertical-align: bottom; font-size: 11px; line-height: 1.4;">
@@ -1306,16 +1373,17 @@
         </td>
       </tr>
     </table>
-
+ 
     <div style="border-top: 1px solid #ccc; margin-top: 10px; padding-top: 6px; text-align: center; font-family: 'Inter', sans-serif; font-size: 10px; color: #555;">
-      ELWOIC · Independent, Non-profit Weather Monitoring Initiative · Serving Community<br/><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7d14131b123d18110a12141e531413">[email&#160;protected]</a> · 04933 316 750 · www.elwoic.in
+      ELWOIC · Independent, Non-profit Weather Monitoring Initiative · Serving Community<br/>info@elwoic.in · 04933 316 750 · www.elwoic.in
     </div>
   </div>
 </div>
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+ 
+<script>
   const WORKER_URL = 'https://elwoic-registration.bold-waterfall-0d01.workers.dev';
   const TOKEN_KEY  = 'elwoic_member_token';
-
+ 
   let currentLang = 'ml';
   let currentRecord = null;
   let currentLogs = [];
@@ -1324,8 +1392,12 @@
   let loginWaChallengeId = null;
   let loginEmailChallengeId = null;
   let loginWaPollTimer = null;
-  let cachedMemberPhotoDataUrl = '';
-
+ 
+  // Photo vault state (decrypted image streamed from the worker)
+  let memberPhotoBlob = null;
+  let memberPhotoUrl = '';
+  let memberPhotoFileId = '';
+ 
   function setLang(lang) {
     currentLang = lang;
     document.documentElement.lang = lang;
@@ -1339,34 +1411,54 @@
       renderRequestsList(currentRequests);
       renderUnifiedTimeline(currentLogs, currentRequests);
       renderSessionsList(currentSessions);
+      renderPhotoUI();
     }
   }
-
+ 
   function esc(v) {
     return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-
+ 
   function getMemberToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
   function setMemberToken(tok) {
     if (tok) localStorage.setItem(TOKEN_KEY, tok);
     else localStorage.removeItem(TOKEN_KEY);
   }
-  function memberAuthHeaders(includeJson = true) {
-    const h = {
+  function memberAuthHeaders() {
+    return {
+      'Content-Type': 'application/json',
       'Authorization': 'Bearer ' + getMemberToken(),
       'X-Device-Label': 'ELWOIC Member Portal (Web)'
     };
-    if (includeJson) h['Content-Type'] = 'application/json';
-    return h;
   }
-
+ 
   function parseIdentifier(raw) {
     const clean = String(raw || '').trim();
     if (!clean) return {};
     if (/^EWA/i.test(clean.replace(/[\s_\-]/g, ''))) return { reg_number: clean };
     return { whatsapp: clean };
   }
-
+ 
+  // Records created by admin/manual flows may store "Malayalam"/"English"; the form uses ml/en
+  function normAlert(v) {
+    const s = String(v || '').trim().toLowerCase();
+    if (s.startsWith('en')) return 'en';
+    return 'ml';
+  }
+ 
+  // Set a <select> value even if the stored value isn't one of the fixed options
+  function setSelect(id, val, fallback) {
+    const el = document.getElementById(id);
+    const v = String(val || '').trim() || fallback;
+    if (!Array.from(el.options).some(o => o.value === v)) {
+      const o = document.createElement('option');
+      o.value = v;
+      o.textContent = v;
+      el.appendChild(o);
+    }
+    el.value = v;
+  }
+ 
   function switchLoginTab(tab) {
     const isWa = tab === 'whatsapp';
     document.getElementById('ltab-wa').classList.toggle('active', isWa);
@@ -1375,24 +1467,24 @@
     document.getElementById('lpane-email').style.display = isWa ? 'none' : 'block';
     showLoginError('');
   }
-
+ 
   function showLoginError(msg) {
     const box = document.getElementById('login-error');
     box.textContent = msg || '';
     box.classList.toggle('visible', Boolean(msg));
   }
-
+ 
   function setStatusMsg(id, msg, isErr = false) {
     const el = document.getElementById(id);
     if (!el) return;
     el.textContent = msg || '';
     el.classList.toggle('err', Boolean(isErr));
   }
-
+ 
   function stopLoginWaPolling() {
     if (loginWaPollTimer) { clearInterval(loginWaPollTimer); loginWaPollTimer = null; }
   }
-
+ 
   async function startLoginWhatsappOtp() {
     showLoginError('');
     const idObj = parseIdentifier(document.getElementById('login-identifier').value);
@@ -1401,11 +1493,11 @@
       document.getElementById('login-identifier').focus();
       return;
     }
-
+ 
     const btn = document.getElementById('btn-login-wa-start');
     btn.disabled = true;
     setStatusMsg('login-wa-status', currentLang === 'ml' ? 'കോഡ് തയ്യാറാക്കുന്നു...' : 'Generating verification code...');
-
+ 
     try {
       const res = await fetch(`${WORKER_URL}/auth/otp/whatsapp/create`, {
         method: 'POST',
@@ -1414,19 +1506,19 @@
       });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.error || 'Failed to start verification.');
-
+ 
       loginWaChallengeId = data.challenge_id;
       document.getElementById('login-wa-code').textContent = data.verify_code;
       document.getElementById('login-wa-link').href = data.whatsapp_url;
       document.getElementById('login-wa-challenge').style.display = 'block';
-
+ 
       setStatusMsg(
         'login-wa-status',
         currentLang === 'ml'
           ? 'മുകളിലെ പച്ച ബട്ടൺ അമർത്തി +91 4933 316 750 എന്ന നമ്പറിലേക്ക് സന്ദേശം അയച്ച ശേഷം ഈ പേജിലേക്ക് മടങ്ങുക. ലോഗിൻ സ്വയമേവ പൂർത്തിയാകും...'
           : 'Tap the green button above to send the code to +91 4933 316 750 in WhatsApp, then return here. Signing you in automatically...'
       );
-
+ 
       stopLoginWaPolling();
       loginWaPollTimer = setInterval(() => checkLoginWhatsappStatus(false), 3000);
     } catch (err) {
@@ -1435,7 +1527,7 @@
       btn.disabled = false;
     }
   }
-
+ 
   async function checkLoginWhatsappStatus(manual) {
     if (!loginWaChallengeId) return;
     if (manual) setStatusMsg('login-wa-status', currentLang === 'ml' ? 'പരിശോധിക്കുന്നു...' : 'Checking verification...');
@@ -1443,7 +1535,7 @@
       const res = await fetch(`${WORKER_URL}/auth/otp/whatsapp/status?challenge_id=${encodeURIComponent(loginWaChallengeId)}`);
       const data = await res.json();
       if (!res.ok || !data.success) return;
-
+ 
       if (data.verified && data.proof) {
         stopLoginWaPolling();
         await completeLoginWithProof(data.proof);
@@ -1455,7 +1547,7 @@
       }
     } catch (_) {}
   }
-
+ 
   async function sendLoginEmailOtp() {
     showLoginError('');
     const idObj = parseIdentifier(document.getElementById('login-identifier').value);
@@ -1464,11 +1556,11 @@
       document.getElementById('login-identifier').focus();
       return;
     }
-
+ 
     const btn = document.getElementById('btn-login-email-send');
     btn.disabled = true;
     setStatusMsg('login-email-status', currentLang === 'ml' ? 'OTP അയക്കുന്നു...' : 'Sending OTP...');
-
+ 
     try {
       const res = await fetch(`${WORKER_URL}/auth/otp/email/send`, {
         method: 'POST',
@@ -1477,12 +1569,12 @@
       });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.error || 'Failed to send Email OTP.');
-
+ 
       loginEmailChallengeId = data.challenge_id;
       document.getElementById('login-email-entry').style.display = 'block';
       document.getElementById('login-email-otp').value = '';
       document.getElementById('login-email-otp').focus();
-
+ 
       setStatusMsg('login-email-status', currentLang === 'ml' ? `${data.masked_email} എന്ന വിലാസത്തിലേക്ക് 6 അക്ക OTP അയച്ചിട്ടുണ്ട്.` : `A 6-digit OTP has been sent to ${data.masked_email}.`);
     } catch (err) {
       setStatusMsg('login-email-status', err.message, true);
@@ -1490,18 +1582,18 @@
       btn.disabled = false;
     }
   }
-
+ 
   async function verifyLoginEmailOtp() {
     const otp = document.getElementById('login-email-otp').value.trim();
     if (!loginEmailChallengeId || !/^\d{6}$/.test(otp)) {
       setStatusMsg('login-email-status', currentLang === 'ml' ? '6 അക്ക OTP നൽകുക.' : 'Enter the 6-digit OTP.', true);
       return;
     }
-
+ 
     const btn = document.getElementById('btn-login-email-verify');
     btn.disabled = true;
     setStatusMsg('login-email-status', currentLang === 'ml' ? 'പരിശോധിക്കുന്നു...' : 'Verifying...');
-
+ 
     try {
       const res = await fetch(`${WORKER_URL}/auth/otp/email/verify`, {
         method: 'POST',
@@ -1510,7 +1602,7 @@
       });
       const data = await res.json();
       if (!res.ok || !data.success || !data.proof) throw new Error(data.error || 'Invalid OTP.');
-
+ 
       await completeLoginWithProof(data.proof);
     } catch (err) {
       setStatusMsg('login-email-status', err.message, true);
@@ -1518,7 +1610,7 @@
       btn.disabled = false;
     }
   }
-
+ 
   async function completeLoginWithProof(proof) {
     const idObj = parseIdentifier(document.getElementById('login-identifier').value);
     try {
@@ -1535,13 +1627,20 @@
       showLoginError(err.message);
     }
   }
-
+ 
   async function bootSession() {
     const tok = getMemberToken();
     if (!tok) return;
     try {
       const res = await fetch(`${WORKER_URL}/auth/me`, { headers: { 'Authorization': 'Bearer ' + tok } });
-      if (!res.ok) { setMemberToken(''); return; }
+      if (!res.ok) {
+        // Session expired or revoked from another device
+        if (res.status === 401 || res.status === 403) {
+          setMemberToken('');
+          if (currentRecord) signOut();
+        }
+        return;
+      }
       const data = await res.json();
       if (data.success && data.record) {
         enterDashboard(data.record, data.logs || [], data.update_requests || [], data.sessions || []);
@@ -1550,81 +1649,225 @@
       }
     } catch (_) {}
   }
-
-  async function fetchMemberPhotoDataUrl(regNumber) {
-    if (!regNumber || !getMemberToken()) return '';
-    try {
-      const res = await fetch(`${WORKER_URL}/photo/view?reg_number=${encodeURIComponent(regNumber)}`, {
-        headers: { 'Authorization': 'Bearer ' + getMemberToken() }
-      });
-      if (!res.ok) return '';
-      const blob = await res.blob();
-      return await new Promise(resolve => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-        reader.readAsDataURL(blob);
-      });
-    } catch {
-      return '';
-    }
-  }
-
+ 
   function enterDashboard(record, logs, requests = [], sessions = []) {
     currentRecord = record;
     currentLogs = logs || [];
     currentRequests = requests || [];
     currentSessions = sessions || [];
-    cachedMemberPhotoDataUrl = '';
-
+ 
     document.getElementById('login-view').style.display = 'none';
     document.getElementById('dashboard-view').style.display = 'block';
     document.getElementById('signout-btn').style.display = 'inline-block';
-
+ 
     document.getElementById('dash-reg-number').textContent = record.reg_number || '—';
     document.getElementById('dash-member-name').textContent = `${record.name || ''} · +91 ${record.whatsapp || ''}`;
-
-    const heroPhotoBox = document.getElementById('hero-photo-box');
-    const heroPhotoImg = document.getElementById('hero-photo-img');
-    if (record.photo && record.photo.file_id) {
-      fetchMemberPhotoDataUrl(record.reg_number).then(dataUrl => {
-        if (!dataUrl) return;
-        cachedMemberPhotoDataUrl = dataUrl;
-        heroPhotoImg.src = dataUrl;
-        heroPhotoBox.style.display = 'block';
-      });
-    } else {
-      heroPhotoImg.removeAttribute('src');
-      heroPhotoBox.style.display = 'none';
-    }
-
+ 
     renderProfileGrid(record);
     prefillUpdateForm(record);
     renderRequestsList(currentRequests);
     renderUnifiedTimeline(currentLogs, currentRequests);
     renderSessionsList(currentSessions);
+ 
+    // Only re-download the photo when it actually changed
+    const fid = (record.photo && record.photo.file_id) ? String(record.photo.file_id) : '';
+    if (fid !== memberPhotoFileId) {
+      memberPhotoFileId = fid;
+      loadMemberPhoto();
+    } else {
+      renderPhotoUI();
+    }
   }
-
+ 
   function signOut() {
     stopLoginWaPolling();
     setMemberToken('');
+    clearMemberPhoto();
+    memberPhotoFileId = '';
     currentRecord = null;
     currentLogs = [];
     currentRequests = [];
     currentSessions = [];
-    cachedMemberPhotoDataUrl = '';
-    document.getElementById('hero-photo-box').style.display = 'none';
     document.getElementById('dashboard-view').style.display = 'none';
     document.getElementById('login-view').style.display = 'block';
     document.getElementById('signout-btn').style.display = 'none';
   }
-
+ 
   function switchDashPane(pane) {
     document.querySelectorAll('.dash-tab').forEach(b => b.classList.toggle('active', b.dataset.pane === pane));
     document.querySelectorAll('.dash-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + pane));
   }
-
+ 
   async function refreshDashboardData() { await bootSession(); }
-
+ 
+  // ══════════ PHOTO VAULT (encrypted Telegram storage via worker) ══════════
+ 
+  function clearMemberPhoto() {
+    if (memberPhotoUrl) URL.revokeObjectURL(memberPhotoUrl);
+    memberPhotoUrl = '';
+    memberPhotoBlob = null;
+  }
+ 
+  async function loadMemberPhoto() {
+    clearMemberPhoto();
+    if (currentRecord && currentRecord.photo && currentRecord.photo.file_id) {
+      try {
+        const res = await fetch(`${WORKER_URL}/photo/view`, {
+          headers: { 'Authorization': 'Bearer ' + getMemberToken() }
+        });
+        const type = res.headers.get('Content-Type') || '';
+        if (res.ok && type.startsWith('image/')) {
+          memberPhotoBlob = await res.blob();
+          memberPhotoUrl = URL.createObjectURL(memberPhotoBlob);
+        }
+      } catch (_) {}
+    }
+    renderPhotoUI();
+  }
+ 
+  function renderPhotoUI() {
+    const hasPhoto = Boolean(memberPhotoUrl);
+    const name = currentRecord ? String(currentRecord.name || '').trim() : '';
+    const initial = name ? name.charAt(0).toUpperCase() : '—';
+ 
+    const avatar = document.getElementById('dash-avatar');
+    if (avatar) {
+      avatar.innerHTML = hasPhoto ? `<img src="${memberPhotoUrl}" alt="Member photo" />` : esc(initial);
+    }
+ 
+    const frame = document.getElementById('photo-frame');
+    if (frame) {
+      frame.classList.toggle('has-photo', hasPhoto);
+      frame.innerHTML = hasPhoto
+        ? `<img src="${memberPhotoUrl}" alt="Member photo" />`
+        : `<span>${currentLang === 'ml' ? 'ഫോട്ടോ ചേർത്തിട്ടില്ല' : 'No photo added'}</span>`;
+    }
+ 
+    const btn = document.getElementById('photo-upload-btn');
+    if (btn) {
+      const ml = hasPhoto ? 'ഫോട്ടോ മാറ്റുക' : 'ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക';
+      const en = hasPhoto ? 'Replace Photo' : 'Upload Photo';
+      btn.setAttribute('data-ml', ml);
+      btn.setAttribute('data-en', en);
+      btn.textContent = currentLang === 'ml' ? ml : en;
+    }
+  }
+ 
+  // Resize + convert any browser-decodable image to JPEG (keeps uploads small, avoids HEIC/EXIF trouble)
+  function prepareUploadImage(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const MAX = 1280;
+        let w = img.naturalWidth, h = img.naturalHeight;
+        const s = Math.min(1, MAX / Math.max(w, h));
+        w = Math.round(w * s);
+        h = Math.round(h * s);
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        c.toBlob(b => b ? resolve(b) : reject(new Error('encode')), 'image/jpeg', 0.88);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('decode')); };
+      img.src = url;
+    });
+  }
+ 
+  async function onPhotoSelected(ev) {
+    const input = ev.target;
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+ 
+    const errBox = document.getElementById('photo-error');
+    const okBox = document.getElementById('photo-success');
+    const btn = document.getElementById('photo-upload-btn');
+    errBox.classList.remove('visible');
+    okBox.classList.remove('visible');
+ 
+    const ml = currentLang === 'ml';
+    btn.disabled = true;
+    btn.textContent = ml ? 'അപ്‌ലോഡ് ചെയ്യുന്നു...' : 'Uploading...';
+ 
+    try {
+      let blob;
+      try {
+        blob = await prepareUploadImage(file);
+      } catch (_) {
+        throw new Error(ml
+          ? 'ഈ ഫോട്ടോ വായിക്കാൻ കഴിഞ്ഞില്ല. JPEG അല്ലെങ്കിൽ PNG ഫോട്ടോ തിരഞ്ഞെടുക്കുക.'
+          : 'Could not read this photo. Please choose a JPEG or PNG image.');
+      }
+ 
+      const form = new FormData();
+      form.append('photo', blob, 'photo.jpg');
+ 
+      const res = await fetch(`${WORKER_URL}/photo/upload`, {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + getMemberToken(),
+          'X-Device-Label': 'ELWOIC Member Portal (Web)'
+        },
+        body: form
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) throw new Error(data.error || (ml ? 'ഫോട്ടോ അപ്‌ലോഡ് പരാജയപ്പെട്ടു.' : 'Photo upload failed.'));
+ 
+      currentRecord.photo = data.photo;
+      memberPhotoFileId = data.photo && data.photo.file_id ? String(data.photo.file_id) : '';
+      await loadMemberPhoto();
+ 
+      okBox.textContent = ml ? 'ഫോട്ടോ സുരക്ഷിതമായി സേവ് ചെയ്തു.' : 'Photo saved securely.';
+      okBox.classList.add('visible');
+      refreshDashboardData();
+    } catch (err) {
+      errBox.textContent = err.message;
+      errBox.classList.add('visible');
+    } finally {
+      btn.disabled = false;
+      renderPhotoUI();
+    }
+  }
+ 
+  // Cover-crop the photo to a 3:4 portrait data URL (so the PDF renderer needs no object-fit support)
+  async function blobToPortraitDataUrl(blob) {
+    const url = URL.createObjectURL(blob);
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const i = new Image();
+        i.onload = () => resolve(i);
+        i.onerror = reject;
+        i.src = url;
+      });
+      const W = 420, H = 540;
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const scale = Math.max(W / iw, H / ih);
+      const sw = W / scale, sh = H / scale;
+      const sx = (iw - sw) / 2;
+      const sy = (ih - sh) * 0.25; // bias towards the top so faces aren't cut off
+      const c = document.createElement('canvas');
+      c.width = W;
+      c.height = H;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+      return c.toDataURL('image/jpeg', 0.92);
+    } catch (_) {
+      return '';
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+ 
+  // ══════════ PROFILE / UPDATE ══════════
+ 
   function renderProfileGrid(r) {
     const regionMap = { N: 'North (വടക്ക്)', S: 'South (തെക്ക്)', E: 'East (കിഴക്ക്)', W: 'West (പടിഞ്ഞാറ്)', C: 'Centre (മധ്യഭാഗം)' };
     const gpsText = (r.latitude && r.longitude) ? `${Number(r.latitude).toFixed(5)}, ${Number(r.longitude).toFixed(5)}` : '—';
@@ -1644,14 +1887,14 @@
       [currentLang === 'ml' ? 'അറിയിപ്പ് ഭാഷ' : 'Alert Language', r.alert_language || '—'],
       ['GPS Coordinates', gpsText]
     ];
-
+ 
     document.getElementById('dash-profile-grid').innerHTML = items.map(([lbl, val]) => `
       <div class="profile-item">
         <span class="profile-lbl">${esc(lbl)}</span>
         <span class="profile-val">${esc(val)}</span>
       </div>
     `).join('');
-
+ 
     const flags = [
       ['Near Riverbank (പുഴയോരം)', Boolean(r.near_riverbank)],
       ['Severe Waterlogging (വെള്ളക്കെട്ട്)', Boolean(r.severe_waterlogging)],
@@ -1660,12 +1903,12 @@
       ['Weather Sensitive Setup (സോളാർ)', Boolean(r.weather_sensitive_setup)],
       ['Safe Area (സുരക്ഷിത പ്രദേശം)', Boolean(r.safe_area)]
     ];
-
+ 
     document.getElementById('dash-flags-wrap').innerHTML = flags.map(([lbl, active]) => `
       <span class="flag-chip ${active ? '' : 'off'}">${active ? '✓ ' : ''}${esc(lbl)}</span>
     `).join('');
   }
-
+ 
   function prefillUpdateForm(r) {
     document.getElementById('du-name').value = r.name || '';
     document.getElementById('du-email').value = r.email || '';
@@ -1676,15 +1919,12 @@
     document.getElementById('du-po').value = r.post_office || '';
     document.getElementById('du-pin').value = r.pincode || '';
     document.getElementById('du-landmark').value = r.landmark || '';
-    document.getElementById('du-region').value = r.region || 'N';
-    document.getElementById('du-building-type').value = r.building_type || 'Concrete';
-    document.getElementById('du-occupation').value = r.occupation || 'Other';
-    document.getElementById('du-registrant-type').value = r.registrant_type || 'Household';
-    document.getElementById('du-alert-lang').value = r.alert_language || 'ml';
-
-    const photoInput = document.getElementById('du-photo');
-    if (photoInput) photoInput.value = '';
-
+    setSelect('du-region', r.region, 'N');
+    setSelect('du-building-type', r.building_type, 'Concrete');
+    setSelect('du-occupation', r.occupation, 'Other');
+    setSelect('du-registrant-type', r.registrant_type, 'Household');
+    document.getElementById('du-alert-lang').value = normAlert(r.alert_language);
+ 
     document.getElementById('du-near-riverbank').checked = Boolean(r.near_riverbank);
     document.getElementById('du-severe-waterlogging').checked = Boolean(r.severe_waterlogging);
     document.getElementById('du-landslide-prone').checked = Boolean(r.landslide_prone);
@@ -1693,38 +1933,19 @@
     document.getElementById('du-safe-area').checked = Boolean(r.safe_area);
     document.getElementById('du-reason').value = '';
   }
-
-  async function compressPhotoForUpdate(file, maxWidth = 1280, quality = 0.82) {
-    if (!file || !file.type.startsWith('image/')) return file;
-    if (file.type === 'image/heic' || file.type === 'image/heif') return file;
-    try {
-      const bitmap = await createImageBitmap(file);
-      const scale = bitmap.width > maxWidth ? maxWidth / bitmap.width : 1;
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.round(bitmap.width * scale);
-      canvas.height = Math.round(bitmap.height * scale);
-      canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      bitmap.close();
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
-      if (!blob || blob.size >= file.size) return file;
-      return new File([blob], (file.name || 'photo').replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' });
-    } catch {
-      return file;
-    }
-  }
-
+ 
   async function submitMemberUpdate(e) {
     e.preventDefault();
     const errBox = document.getElementById('du-error');
     errBox.classList.remove('visible');
-
+ 
     const reason = document.getElementById('du-reason').value.trim();
     if (!reason) {
       errBox.textContent = currentLang === 'ml' ? 'മാറ്റത്തിന്റെ കാരണം നൽകുക.' : 'Please enter the reason for this update.';
       errBox.classList.add('visible');
       return;
     }
-
+ 
     const fieldMap = [
       ['du-name', 'name'],
       ['du-email', 'email'],
@@ -1741,14 +1962,16 @@
       ['du-registrant-type', 'registrant_type'],
       ['du-alert-lang', 'alert_language']
     ];
-
+ 
     const changes = {};
     for (const [elId, key] of fieldMap) {
       const nextVal = document.getElementById(elId).value.trim();
-      const origVal = String(currentRecord[key] || '').trim();
+      const origVal = key === 'alert_language'
+        ? normAlert(currentRecord[key])
+        : String(currentRecord[key] || '').trim();
       if (nextVal !== origVal) changes[key] = { from: origVal || '—', to: nextVal || '—' };
     }
-
+ 
     const flagMap = [
       ['du-near-riverbank', 'near_riverbank'],
       ['du-severe-waterlogging', 'severe_waterlogging'],
@@ -1762,55 +1985,31 @@
       const origBool = Boolean(currentRecord[key]);
       if (nextBool !== origBool) changes[key] = { from: origBool ? 'Yes' : 'No', to: nextBool ? 'Yes' : 'No' };
     }
-
-    const rawPhoto = document.getElementById('du-photo')?.files?.[0];
-    if (rawPhoto) {
-      const preparedPhoto = await compressPhotoForUpdate(rawPhoto);
-      const pFd = new FormData();
-      pFd.append('photo', preparedPhoto);
-      pFd.append('reg_number', currentRecord.reg_number);
-      const upRes = await fetch(`${WORKER_URL}/photo/upload`, {
-        method: 'POST',
-        headers: memberAuthHeaders(false),
-        body: pFd
-      });
-      const upJson = await upRes.json();
-      if (!upRes.ok || !upJson.success || !upJson.photo) {
-        errBox.textContent = upJson.error || 'Failed to upload photo.';
-        errBox.classList.add('visible');
-        return;
-      }
-      changes.photo = {
-        from: currentRecord.photo?.file_id ? 'Existing Photo' : 'None',
-        to: upJson.photo
-      };
-    }
-
+ 
     if (Object.keys(changes).length === 0) {
-      errBox.textContent = currentLang === 'ml' ? 'കുറഞ്ഞത് ഒരു ഫീൽഡെങ്കിലും മാറ്റുക.' : 'Please modify at least one field, photo, or flag.';
+      errBox.textContent = currentLang === 'ml' ? 'കുറഞ്ഞത് ഒരു ഫീൽഡെങ്കിലും മാറ്റുക.' : 'Please modify at least one field or flag.';
       errBox.classList.add('visible');
       return;
     }
-
+ 
     const compact = currentRecord.reg_number.replace(/[_\-]/g, '');
     const suffix = Math.random().toString(36).substring(2, 4).toUpperCase();
     const appNumber = `${compact}U${suffix}`;
-
+ 
     const btn = document.getElementById('du-submit-btn');
     btn.classList.add('loading');
-
+ 
     try {
       const res = await fetch(`${WORKER_URL}/update`, {
         method: 'POST',
-        headers: memberAuthHeaders(true),
+        headers: memberAuthHeaders(),
         body: JSON.stringify({ app_number: appNumber, reason, changes })
       });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.error || 'Update submission failed.');
-
+ 
       alert(currentLang === 'ml' ? `പുതുക്കൽ അഭ്യർത്ഥന സമർപ്പിച്ചു! അഭ്യർത്ഥന നമ്പർ: ${appNumber}` : `Update request submitted! Application Number: ${appNumber}`);
       document.getElementById('du-reason').value = '';
-      if (photoInput) photoInput.value = '';
       await loadMemberRequests();
       await refreshDashboardData();
       switchDashPane('requests');
@@ -1821,7 +2020,7 @@
       btn.classList.remove('loading');
     }
   }
-
+ 
   function getConversationThread(req) {
     if (Array.isArray(req.messages) && req.messages.length > 0) {
       return req.messages;
@@ -1835,7 +2034,7 @@
     }
     return items;
   }
-
+ 
   function renderRequestsList(list) {
     const box = document.getElementById('dash-requests-list');
     currentRequests = list || [];
@@ -1843,7 +2042,7 @@
       box.innerHTML = `<div style="font-size:13px;color:var(--muted);">${currentLang === 'ml' ? 'പുതുക്കൽ അഭ്യർത്ഥനകളൊന്നും ഇല്ല.' : 'No update requests submitted yet.'}</div>`;
       return;
     }
-
+ 
     box.innerHTML = currentRequests.map(req => {
       const st = String(req.status || 'pending').toLowerCase();
       const isClosedOrDone = ['approved', 'closed', 'rejected'].includes(st);
@@ -1854,7 +2053,7 @@
         : (st === 'rejected' ? (currentLang === 'ml' ? 'നിരസിച്ചു' : 'Rejected') : (currentLang === 'ml' ? 'പരിശോധനയിലാണ്' : 'Pending Review')));
       const dt = req.requested_at ? new Date(req.requested_at).toLocaleString('en-IN') : '';
       const thread = getConversationThread(req);
-
+ 
       let threadHtml = '';
       if (thread.length > 0) {
         threadHtml += `<div class="thread-box">` + thread.map(m => {
@@ -1870,7 +2069,7 @@
             </div>`;
         }).join('') + `</div>`;
       }
-
+ 
       if (isClosedOrDone) {
         threadHtml += `<div class="upd-closed-msg">${currentLang === 'ml' ? 'ഈ അഭ്യർത്ഥന പൂർത്തിയായി/അടച്ചു; ഇതിൽ കൂടുതൽ മറുപടികൾ അയക്കാൻ കഴിയില്ല.' : 'This update request is finalized/closed and no longer accepts replies.'}</div>`;
       } else if (req.status_note && req.reply_enabled === true) {
@@ -1880,7 +2079,7 @@
             <button type="button" class="btn-secondary" style="margin-top:6px;" onclick="sendMemberReply('${esc(req.app_number)}')">${currentLang === 'ml' ? 'മറുപടി അയക്കുക' : 'Send Reply'}</button>
           </div>`;
       }
-
+ 
       return `
         <div class="upd-card">
           <div class="upd-card-top">
@@ -1893,7 +2092,7 @@
         </div>`;
     }).join('');
   }
-
+ 
   async function loadMemberRequests() {
     const box = document.getElementById('dash-requests-list');
     try {
@@ -1906,16 +2105,16 @@
       box.innerHTML = `<div style="font-size:13px;color:var(--muted);">${currentLang === 'ml' ? 'പുതുക്കൽ അഭ്യർത്ഥനകളൊന്നും ലഭ്യമല്ല.' : 'No update requests found.'}</div>`;
     }
   }
-
+ 
   async function sendMemberReply(appNumber) {
     const ta = document.getElementById('mreply-' + appNumber);
     const reply = ta ? ta.value.trim() : '';
     if (!reply) return;
-
+ 
     try {
       const res = await fetch(`${WORKER_URL}/update-request-reply`, {
         method: 'POST',
-        headers: memberAuthHeaders(true),
+        headers: memberAuthHeaders(),
         body: JSON.stringify({ app_number: appNumber, reply })
       });
       const data = await res.json();
@@ -1927,11 +2126,12 @@
       alert(err.message);
     }
   }
-
+ 
+  // Combines activity logs + update request milestones into one chronological timeline
   function renderUnifiedTimeline(logs, requests) {
     const box = document.getElementById('dash-logs-list');
     const combined = [];
-
+ 
     (logs || []).forEach(item => {
       combined.push({
         kind: 'log',
@@ -1941,7 +2141,7 @@
         ts: item.created_at || ''
       });
     });
-
+ 
     (requests || []).forEach(req => {
       combined.push({
         kind: 'update_req',
@@ -1951,14 +2151,14 @@
         ts: req.resolved_at || req.requested_at || ''
       });
     });
-
+ 
     combined.sort((a, b) => new Date(b.ts || 0) - new Date(a.ts || 0));
-
+ 
     if (!combined.length) {
       box.innerHTML = `<div style="font-size:13px;color:var(--muted);">${currentLang === 'ml' ? 'പ്രവർത്തന രേഖകളൊന്നും ഇല്ല.' : 'No activity logs recorded yet.'}</div>`;
       return;
     }
-
+ 
     box.innerHTML = combined.map(item => {
       const dt = item.ts ? new Date(item.ts).toLocaleString('en-IN') : '—';
       return `
@@ -1969,7 +2169,7 @@
         </div>`;
     }).join('');
   }
-
+ 
   function renderSessionsList(sessions) {
     const box = document.getElementById('dash-sessions-list');
     currentSessions = sessions || [];
@@ -1977,7 +2177,7 @@
       box.innerHTML = `<div style="font-size:13px;color:var(--muted);">${currentLang === 'ml' ? 'സജീവ ഉപകരണ വിവരങ്ങൾ ലഭ്യമല്ല.' : 'No active device sessions recorded.'}</div>`;
       return;
     }
-
+ 
     box.innerHTML = currentSessions.map(s => {
       const lastSeen = s.last_active_at ? new Date(s.last_active_at).toLocaleString('en-IN') : '—';
       const created = s.created_at ? new Date(s.created_at).toLocaleString('en-IN') : '—';
@@ -1987,7 +2187,7 @@
       const revokeBtn = !s.current
         ? `<button type="button" class="btn-danger-sm" onclick="revokeSingleDevice('${esc(s.session_id)}')">${currentLang === 'ml' ? 'ലോഗ് ഔട്ട്' : 'Revoke'}</button>`
         : '';
-
+ 
       return `
         <div class="session-item">
           <div>
@@ -1998,12 +2198,12 @@
         </div>`;
     }).join('');
   }
-
+ 
   async function revokeSingleDevice(sessionId) {
     try {
       const res = await fetch(`${WORKER_URL}/auth/sessions/revoke`, {
         method: 'POST',
-        headers: memberAuthHeaders(true),
+        headers: memberAuthHeaders(),
         body: JSON.stringify({ session_id: sessionId })
       });
       const data = await res.json();
@@ -2014,13 +2214,13 @@
       alert(err.message);
     }
   }
-
+ 
   async function revokeOtherDevices() {
     if (!confirm(currentLang === 'ml' ? 'മറ്റെല്ലാ ഉപകരണങ്ങളിൽ നിന്നും ലോഗ് ഔട്ട് ചെയ്യണോ?' : 'Sign out of all other active devices?')) return;
     try {
       const res = await fetch(`${WORKER_URL}/auth/sessions/revoke`, {
         method: 'POST',
-        headers: memberAuthHeaders(true),
+        headers: memberAuthHeaders(),
         body: JSON.stringify({ revoke_others: true })
       });
       const data = await res.json();
@@ -2031,14 +2231,14 @@
       alert(err.message);
     }
   }
-
+ 
   async function submitSupportMessage(e) {
     e.preventDefault();
     const errBox = document.getElementById('sup-error');
     const okBox = document.getElementById('sup-success');
     errBox.classList.remove('visible');
     okBox.classList.remove('visible');
-
+ 
     const subject = document.getElementById('sup-subject').value.trim();
     const message = document.getElementById('sup-message').value.trim();
     if (!message) {
@@ -2046,19 +2246,19 @@
       errBox.classList.add('visible');
       return;
     }
-
+ 
     const btn = document.getElementById('sup-submit-btn');
     btn.classList.add('loading');
-
+ 
     try {
       const res = await fetch(`${WORKER_URL}/support/message`, {
         method: 'POST',
-        headers: memberAuthHeaders(true),
+        headers: memberAuthHeaders(),
         body: JSON.stringify({ subject: subject || 'Member Support', message })
       });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.error || 'Could not send support message.');
-
+ 
       document.getElementById('sup-subject').value = '';
       document.getElementById('sup-message').value = '';
       okBox.textContent = currentLang === 'ml'
@@ -2073,7 +2273,7 @@
       btn.classList.remove('loading');
     }
   }
-
+ 
   function copyDashRegNumber() {
     if (!currentRecord || !currentRecord.reg_number) return;
     navigator.clipboard.writeText(currentRecord.reg_number).then(() => {
@@ -2083,20 +2283,15 @@
       setTimeout(() => { btn.textContent = orig; }, 2000);
     });
   }
-
+ 
   async function downloadMemberSlip() {
-    if (!currentRecord) return;
-    if (typeof html2pdf === 'undefined') {
-      alert(currentLang === 'ml' ? 'PDF തയ്യാറാക്കാൻ കഴിഞ്ഞില്ല. പേജ് പുതുക്കി വീണ്ടും ശ്രമിക്കുക.' : 'The PDF library could not be loaded. Refresh the page and try again.');
-      return;
-    }
+    if (!currentRecord || typeof html2pdf === 'undefined') return;
     const r = currentRecord;
     const btn = document.getElementById('dash-pdf-btn');
     const origBtnText = btn.textContent;
     btn.disabled = true;
     btn.textContent = currentLang === 'ml' ? 'PDF തയ്യാറാക്കുന്നു...' : 'Building PDF...';
-
-    try {
+ 
     const createdAt = r.created_at ? new Date(r.created_at) : new Date();
     const dateStr = createdAt.toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
     const timeStr = createdAt.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
@@ -2107,13 +2302,13 @@
       W: 'പടിഞ്ഞാറ് (West)',
       C: 'മധ്യഭാഗം (Centre)'
     };
-
+ 
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v || '—'; };
     set('pd-reg-number',   r.reg_number);
     set('pd-reg-date',     dateStr);
     set('pd-issue-date',   dateStr);
     set('pd-name',         r.name);
-    set('pd-whatsapp',     r.whatsapp ? `+91 ${r.whatsapp}` : '—');
+    set('pd-whatsapp',     r.whatsapp);
     set('pd-email',        r.email || '—');
     set('pd-update-count', String(r.update_count || 0));
     set('pd-house',        r.house_name);
@@ -2126,34 +2321,37 @@
     set('pd-pin',          r.pincode);
     set('pd-sign-name',    r.name);
     set('pd-sign-date',    `${dateStr}, ${timeStr}`);
-
+ 
     if (r.latitude && r.longitude) {
       set('pd-gps', `${parseFloat(r.latitude).toFixed(5)}, ${parseFloat(r.longitude).toFixed(5)}`);
       document.getElementById('pd-gps-row').style.display = 'table';
     } else {
       document.getElementById('pd-gps-row').style.display = 'none';
     }
-
+ 
+    // Member photo (decrypted by the worker) → PDF slip
+    const photoCell = document.getElementById('pd-photo-cell');
+    const photoImg = document.getElementById('pd-photo');
+    let photoDataUrl = '';
+    if (r.photo && r.photo.file_id) {
+      if (!memberPhotoBlob) await loadMemberPhoto();
+      if (memberPhotoBlob) photoDataUrl = await blobToPortraitDataUrl(memberPhotoBlob);
+    }
+    if (photoDataUrl) {
+      photoImg.src = photoDataUrl;
+      photoCell.style.display = 'table-cell';
+    } else {
+      photoImg.removeAttribute('src');
+      photoCell.style.display = 'none';
+    }
+ 
     const element = document.getElementById('print-doc');
-    const printHolder = document.getElementById('print-doc-holder');
-    const originalHolderStyles = {
-      position: printHolder.style.position,
-      left: printHolder.style.left,
-      top: printHolder.style.top,
-      zIndex: printHolder.style.zIndex
-    };
-    printHolder.style.position = 'fixed';
-    printHolder.style.left = '0';
-    printHolder.style.top = '0';
-    printHolder.style.zIndex = '-1';
     const filename = `ELWOIC_Registration_${r.reg_number || 'document'}.pdf`;
-
+ 
     async function toBase64(url) {
       try {
         const res = await fetch(url);
-        if (!res.ok) return '';
         const blob = await res.blob();
-        if (!blob.type.startsWith('image/')) return '';
         return await new Promise(resolve => {
           const reader = new FileReader();
           reader.onloadend = () => resolve(reader.result);
@@ -2161,45 +2359,25 @@
         });
       } catch { return ''; }
     }
-
-    const memberPhotoB64 = (r.photo && r.photo.file_id)
-      ? (cachedMemberPhotoDataUrl || await fetchMemberPhotoDataUrl(r.reg_number))
-      : '';
-
-    const pdPhotoImg = document.getElementById('pd-member-photo');
-    const pdPhotoPlaceholder = document.getElementById('pd-photo-placeholder');
-    if (memberPhotoB64) {
-      pdPhotoImg.src = memberPhotoB64;
-      pdPhotoImg.style.display = 'block';
-      pdPhotoPlaceholder.style.display = 'none';
-    } else {
-      pdPhotoImg.removeAttribute('src');
-      pdPhotoImg.style.display = 'none';
-      pdPhotoPlaceholder.style.display = 'block';
-    }
-
+ 
     const [logoB64, sealB64, seal2B64] = await Promise.all([
       toBase64('/images/ELWOIC.png'),
       toBase64('/images/elwoic_seal.png.png'),
       toBase64('/images/Elamkulam Weather Logo Design.1.png')
     ]);
-
-    [[element.querySelector('.pd-logo'), logoB64],
-     [element.querySelector('.pd-notice-seal'), sealB64],
-     [element.querySelector('.pd-seal'), seal2B64]].forEach(([img, data]) => {
-      img.style.display = data ? '' : 'none';
-      if (data) img.src = data;
-      else img.removeAttribute('src');
-    });
-
+ 
+    if (logoB64)  element.querySelector('.pd-logo').src = logoB64;
+    if (sealB64)  element.querySelector('.pd-notice-seal').src = sealB64;
+    if (seal2B64) element.querySelector('.pd-seal').src = seal2B64;
+ 
     element.style.display = 'block';
     element.style.width = '750px';
-
+ 
     if (document.fonts && document.fonts.ready) {
       try { await document.fonts.ready; } catch (e) {}
     }
-    const settleImages = Array.from(element.querySelectorAll('img')).map(img => {
-      if (!img.getAttribute('src') || img.complete) return Promise.resolve();
+    const settleImages = Array.from(element.querySelectorAll('img')).filter(img => img.getAttribute('src')).map(img => {
+      if (img.complete && img.naturalWidth > 0) return Promise.resolve();
       return new Promise(resolve => {
         img.addEventListener('load', resolve, { once: true });
         img.addEventListener('error', resolve, { once: true });
@@ -2208,13 +2386,16 @@
     });
     await Promise.all(settleImages);
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-    const MARGIN_MM = 12;
-    const CONTENT_WIDTH_PX = 750;
+ 
+    const MARGIN_MM               = 12;
+    const PAGE_WIDTH_MM           = 210;
+    const CONTENT_WIDTH_PX        = 750;
+    const FALLBACK_PAGE_HEIGHT_MM = 330;
+ 
     const opt = {
-      margin: MARGIN_MM,
-      filename: filename,
-      image: { type: 'jpeg', quality: 0.98 },
+      margin:      MARGIN_MM,
+      filename:    filename,
+      image:       { type: 'jpeg', quality: 0.98 },
       html2canvas: {
         scale: 2,
         useCORS: true,
@@ -2222,45 +2403,37 @@
         backgroundColor: '#ffffff',
         width: CONTENT_WIDTH_PX,
         windowWidth: CONTENT_WIDTH_PX,
+        x: 0,
+        y: 0,
         scrollX: 0,
         scrollY: 0
       },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      jsPDF: { unit: 'mm', format: [PAGE_WIDTH_MM, FALLBACK_PAGE_HEIGHT_MM], orientation: 'portrait' }
     };
-
-    const worker = html2pdf().set(opt).from(element).toCanvas();
-    const source = await worker.get('canvas');
-    if (!source || !source.width || !source.height) throw new Error('Could not render the document.');
-
-    // Fit the whole rendered document into the printable area of one A4 page.
-    const pageCanvas = document.createElement('canvas');
-    pageCanvas.width = source.width;
-    pageCanvas.height = Math.floor(source.width * (297 - 2 * MARGIN_MM) / (210 - 2 * MARGIN_MM)) - 2;
-    const context = pageCanvas.getContext('2d');
-    if (!context) throw new Error('Could not prepare the PDF page.');
-    context.fillStyle = '#ffffff';
-    context.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
-    const scale = Math.min(1, pageCanvas.width / source.width, pageCanvas.height / source.height);
-    const width = source.width * scale;
-    context.drawImage(source, (pageCanvas.width - width) / 2, 0, width, source.height * scale);
-    await html2pdf().set(opt).from(pageCanvas, 'canvas').save();
-    } catch (err) {
-      alert((currentLang === 'ml' ? 'PDF തയ്യാറാക്കാൻ കഴിഞ്ഞില്ല: ' : 'Could not create the PDF: ') + (err.message || 'Unknown error'));
+ 
+    try {
+      let worker = html2pdf().set(opt).from(element);
+      try {
+        await worker.toCanvas();
+        const canvas = await worker.get('canvas');
+        if (canvas && canvas.width && canvas.height) {
+          const contentWidthMM = PAGE_WIDTH_MM - MARGIN_MM * 2;
+          const realPageHeightMM = (canvas.height / canvas.width) * contentWidthMM + MARGIN_MM * 2;
+          await worker.set({ jsPDF: { unit: 'mm', format: [PAGE_WIDTH_MM, realPageHeightMM], orientation: 'portrait' } });
+        }
+      } catch (_) {}
+ 
+      await worker.save();
     } finally {
-      document.getElementById('print-doc').style.display = 'none';
-      printHolder.style.position = originalHolderStyles.position;
-      printHolder.style.left = originalHolderStyles.left;
-      printHolder.style.top = originalHolderStyles.top;
-      printHolder.style.zIndex = originalHolderStyles.zIndex;
+      element.style.display = 'none';
       btn.disabled = false;
       btn.textContent = origBtnText;
     }
   }
-
+ 
   setLang('ml');
   bootSession();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e9220bd56c334ef2b9294f00b8f95788","r":1,"spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e9220bd56c334ef2b9294f00b8f95788","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
+ 
