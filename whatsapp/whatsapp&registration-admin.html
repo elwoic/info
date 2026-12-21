@@ -2841,6 +2841,7 @@
       document.getElementById("commsStatusText").textContent = loggedIn ? "Live" : "Sign in to view messages";
 
       if (!loggedIn) {
+        document.getElementById("chat-photo-dialog")?.close();
         document.getElementById("chat-list").innerHTML =
           '<div class="no-results"><i class="fa-solid fa-lock" style="display:block;font-size:20px;margin-bottom:8px;"></i>Sign in below to load chats.</div>';
         document.getElementById("messages").innerHTML = "";
@@ -3200,15 +3201,20 @@
 
         const failed = results.filter(r => !r.ok).length;
 
-        ids.forEach(id => {
-          if (activeChatMessages[id]) delete activeChatMessages[id];
+        ids.forEach((id, index) => {
+          if (!results[index].ok) return;
+          if (activePhone === phone && activeChatMessages[id]) delete activeChatMessages[id];
           if (latestChatsData[phone]) delete latestChatsData[phone][id];
         });
 
         if (activePhone === phone) renderMessages(phone, activeChatMessages);
         else renderChatList(latestChatsData);
 
-        if (failed > 0) alert(`${failed} message(s) failed to delete.`);
+        if (failed > 0) {
+          const unavailable = results.find(r => r.status === 409);
+          const detail = unavailable ? await unavailable.json().catch(() => ({})) : {};
+          alert(`${failed} message(s) failed to delete.${unavailable ? ' ' + (detail.error || 'Wait for media processing, then try again.') : ''}`);
+        }
       } catch (err) {
         alert("Delete failed: " + err.message);
       }
@@ -3410,6 +3416,98 @@
       refreshSavedTemplateDropdown();
     }
 
+    async function showChatPhoto(phone, id, opener) {
+      if (!commsLoggedIn()) return;
+      const dialog = document.createElement("dialog");
+      dialog.id = "chat-photo-dialog";
+      dialog.className = "m-auto w-[min(92vw,48rem)] rounded-xl bg-white p-5 text-slate-900 shadow-xl backdrop:bg-black/60";
+      dialog.setAttribute("aria-labelledby", "chat-photo-title");
+      const heading = document.createElement("h2");
+      heading.id = "chat-photo-title";
+      heading.className = "mb-2 text-lg font-bold";
+      heading.textContent = "WhatsApp photo";
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "mb-3 min-h-11 rounded-lg border border-slate-300 px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-indigo-600";
+      close.textContent = "Close photo";
+      close.onclick = () => dialog.close();
+      const status = document.createElement("p");
+      status.setAttribute("role", "status");
+      status.textContent = "Loading photo…";
+      const img = document.createElement("img");
+      img.className = "mx-auto hidden max-h-[65vh] max-w-full object-contain";
+      img.alt = "Photo sent in this WhatsApp conversation";
+      const controller = new AbortController();
+      let objectUrl;
+      const token = sessionStorage.getItem("sessionToken");
+      dialog.addEventListener("close", () => {
+        controller.abort();
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        dialog.remove();
+        if (opener.isConnected) opener.focus();
+        else document.getElementById("chat-search")?.focus();
+      }, { once: true });
+      dialog.append(heading, close, status, img);
+      document.body.appendChild(dialog);
+      dialog.showModal();
+      close.focus();
+      try {
+        const res = await fetch(`${COMMS_WORKER_BASE}/chats/${encodeURIComponent(phone)}/${encodeURIComponent(id)}/image`, {
+          headers: authHeader(), signal: controller.signal, cache: "no-store",
+        });
+        if (res.status === 401 && token === sessionStorage.getItem("sessionToken")) {
+          dialog.close();
+          forceCommsLogout("Session expired. Please sign in again.");
+          return;
+        }
+        if (!res.ok) throw new Error();
+        const blob = await res.blob();
+        if (!dialog.open || token !== sessionStorage.getItem("sessionToken")) return;
+        if (!["image/jpeg", "image/png", "image/webp"].includes(blob.type)) throw new Error();
+        objectUrl = URL.createObjectURL(blob);
+        img.onload = () => { status.textContent = ""; img.classList.remove("hidden"); };
+        img.onerror = () => { status.textContent = "This photo could not be displayed."; };
+        img.src = objectUrl;
+      } catch {
+        if (!controller.signal.aborted) status.textContent = "Photo unavailable. Close and try again.";
+      }
+    }
+
+    function appendChatMedia(div, phone, msg) {
+      if (!msg.media_kind) return;
+      const note = document.createElement("p");
+      note.className = "mt-1 text-sm text-slate-700";
+      if (msg.media_status === "pending") {
+        note.textContent = Date.now() - msg.timestamp > 60000 ? "Media processing did not finish."
+          : msg.media_kind === "audio" ? "Transcribing voice note…" : "Saving photo…";
+      } else if (msg.media_status === "failed") {
+        const reasons = { too_large: "File exceeds 8 MB.", unsupported: "Unsupported media format.",
+          rate_limited: "Transcription limit reached.", not_configured: "Media service not configured." };
+        note.textContent = reasons[msg.media_error] || "Media could not be processed.";
+      } else if (msg.media_status === "registration") {
+        note.textContent = "Handled by the registration flow.";
+      } else if (msg.media_status === "ready" && msg.media_kind === "audio") {
+        note.classList.add("font-semibold");
+        note.textContent = msg.transcript_partial ? "AI transcript (partial)" : "AI transcript";
+        const transcript = document.createElement("p");
+        transcript.className = "mt-1 whitespace-pre-wrap break-words text-sm";
+        transcript.textContent = msg.transcript || "Transcript unavailable.";
+        div.append(note, transcript);
+        return;
+      } else if (msg.media_status === "ready" && msg.media_kind === "image") {
+        if (!selectionMode) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "mt-2 block min-h-11 rounded-lg border border-indigo-200 bg-indigo-50 px-3 text-sm font-semibold text-indigo-800 focus-visible:outline-2 focus-visible:outline-indigo-600";
+          button.textContent = "View photo";
+          button.onclick = () => showChatPhoto(phone, msg.id, button);
+          div.appendChild(button);
+        }
+        return;
+      }
+      if (note.textContent) div.appendChild(note);
+    }
+
     function renderMessages(phone, messages) {
       const msgDiv = document.getElementById('messages');
       const toolbar = document.getElementById('selection-toolbar');
@@ -3450,6 +3548,7 @@
           const textSpan = document.createElement('span');
           textSpan.innerText = msg.text;
           div.appendChild(textSpan);
+          appendChatMedia(div, phone, msg);
 
           if (isFailed && (msg.error_text || msg.error_code)) {
             const errSpan = document.createElement('span');
@@ -3987,8 +4086,3 @@
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"e9220bd56c334ef2b9294f00b8f95788","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
-
-
-didn't i already gave you this?
-
-and your answers and new implementation are smart. i really like it. and why you need wrangler.toml? those are already done in my cloudflare worker, i don't think you need those to write the updated codes. now i think you can start. 
