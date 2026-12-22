@@ -2841,7 +2841,7 @@
       document.getElementById("commsStatusText").textContent = loggedIn ? "Live" : "Sign in to view messages";
 
       if (!loggedIn) {
-        document.getElementById("chat-photo-dialog")?.close();
+        document.getElementById("chat-media-dialog")?.close();
         document.getElementById("chat-list").innerHTML =
           '<div class="no-results"><i class="fa-solid fa-lock" style="display:block;font-size:20px;margin-bottom:8px;"></i>Sign in below to load chats.</div>';
         document.getElementById("messages").innerHTML = "";
@@ -3416,43 +3416,63 @@
       refreshSavedTemplateDropdown();
     }
 
-    async function showChatPhoto(phone, id, opener) {
-      if (!commsLoggedIn()) return;
+    const CHAT_AUDIO_EXTENSIONS = new Map([
+      ["audio/ogg", "ogg"], ["audio/aac", "aac"], ["audio/amr", "amr"],
+      ["audio/mpeg", "mp3"], ["audio/mp4", "m4a"],
+    ]);
+
+    async function showChatMedia(phone, id, kind, opener) {
+      if (!commsLoggedIn() || document.getElementById("chat-media-dialog")) return;
+      const isAudio = kind === "audio";
+      const label = isAudio ? "voice note" : "photo";
       const dialog = document.createElement("dialog");
-      dialog.id = "chat-photo-dialog";
+      dialog.id = "chat-media-dialog";
       dialog.className = "m-auto w-[min(92vw,48rem)] rounded-xl bg-white p-5 text-slate-900 shadow-xl backdrop:bg-black/60";
-      dialog.setAttribute("aria-labelledby", "chat-photo-title");
+      dialog.setAttribute("aria-labelledby", "chat-media-title");
       const heading = document.createElement("h2");
-      heading.id = "chat-photo-title";
+      heading.id = "chat-media-title";
       heading.className = "mb-2 text-lg font-bold";
-      heading.textContent = "WhatsApp photo";
+      heading.textContent = `WhatsApp ${label}`;
       const close = document.createElement("button");
       close.type = "button";
       close.className = "mb-3 min-h-11 rounded-lg border border-slate-300 px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-indigo-600";
-      close.textContent = "Close photo";
+      close.textContent = "Close";
       close.onclick = () => dialog.close();
       const status = document.createElement("p");
       status.setAttribute("role", "status");
-      status.textContent = "Loading photo…";
-      const img = document.createElement("img");
-      img.className = "mx-auto hidden max-h-[65vh] max-w-full object-contain";
-      img.alt = "Photo sent in this WhatsApp conversation";
+      status.className = "text-sm";
+      status.textContent = `Loading ${label}…`;
+      const preview = document.createElement(isAudio ? "audio" : "img");
+      const download = document.createElement("a");
+      if (isAudio) {
+        preview.className = "my-2 hidden min-h-11 w-full focus-visible:outline-2 focus-visible:outline-indigo-600";
+        preview.controls = true;
+        preview.preload = "metadata";
+        preview.setAttribute("aria-label", "Original WhatsApp voice note");
+        download.className = "mt-2 hidden w-fit min-h-11 items-center rounded-lg border border-indigo-200 px-3 py-2.5 text-sm font-semibold text-indigo-800 focus-visible:outline-2 focus-visible:outline-indigo-600";
+        download.textContent = "Download original";
+      } else {
+        preview.className = "mx-auto hidden max-h-[65vh] max-w-full object-contain";
+        preview.alt = "Photo sent in this WhatsApp conversation";
+      }
       const controller = new AbortController();
       let objectUrl;
       const token = sessionStorage.getItem("sessionToken");
       dialog.addEventListener("close", () => {
         controller.abort();
+        if (isAudio) preview.pause();
         if (objectUrl) URL.revokeObjectURL(objectUrl);
         dialog.remove();
         if (opener.isConnected) opener.focus();
         else document.getElementById("chat-search")?.focus();
       }, { once: true });
-      dialog.append(heading, close, status, img);
+      dialog.append(heading, close, status, preview);
+      if (isAudio) dialog.appendChild(download);
       document.body.appendChild(dialog);
       dialog.showModal();
       close.focus();
       try {
-        const res = await fetch(`${COMMS_WORKER_BASE}/chats/${encodeURIComponent(phone)}/${encodeURIComponent(id)}/image`, {
+        const res = await fetch(`${COMMS_WORKER_BASE}/chats/${encodeURIComponent(phone)}/${encodeURIComponent(id)}/${kind}`, {
           headers: authHeader(), signal: controller.signal, cache: "no-store",
         });
         if (res.status === 401 && token === sessionStorage.getItem("sessionToken")) {
@@ -3463,13 +3483,25 @@
         if (!res.ok) throw new Error();
         const blob = await res.blob();
         if (!dialog.open || token !== sessionStorage.getItem("sessionToken")) return;
-        if (!["image/jpeg", "image/png", "image/webp"].includes(blob.type)) throw new Error();
+        const ext = CHAT_AUDIO_EXTENSIONS.get(blob.type);
+        if (isAudio ? !ext : !["image/jpeg", "image/png", "image/webp"].includes(blob.type)) throw new Error();
         objectUrl = URL.createObjectURL(blob);
-        img.onload = () => { status.textContent = ""; img.classList.remove("hidden"); };
-        img.onerror = () => { status.textContent = "This photo could not be displayed."; };
-        img.src = objectUrl;
+        if (isAudio) {
+          status.textContent = "";
+          download.download = `whatsapp-voice-note.${ext}`;
+          download.href = objectUrl;
+          download.classList.replace("hidden", "inline-flex");
+          preview.classList.remove("hidden");
+          preview.onerror = () => {
+            status.textContent = "This browser could not play the recording. Download the original to listen in another player.";
+          };
+        } else {
+          preview.onload = () => { status.textContent = ""; preview.classList.remove("hidden"); };
+          preview.onerror = () => { status.textContent = "This photo could not be displayed."; };
+        }
+        preview.src = objectUrl;
       } catch {
-        if (!controller.signal.aborted) status.textContent = "Photo unavailable. Close and try again.";
+        if (!controller.signal.aborted) status.textContent = `Could not load this ${label}. Close and try again.`;
       }
     }
 
@@ -3479,28 +3511,31 @@
       note.className = "mt-1 text-sm text-slate-700";
       if (msg.media_status === "pending") {
         note.textContent = Date.now() - msg.timestamp > 60000 ? "Media processing did not finish."
-          : msg.media_kind === "audio" ? "Transcribing voice note…" : "Saving photo…";
+          : msg.media_kind === "audio" ? "Saving voice note…" : "Saving photo…";
       } else if (msg.media_status === "failed") {
         const reasons = { too_large: "File exceeds 8 MB.", unsupported: "Unsupported media format.",
           rate_limited: "Transcription limit reached.", not_configured: "Media service not configured." };
         note.textContent = reasons[msg.media_error] || "Media could not be processed.";
       } else if (msg.media_status === "registration") {
         note.textContent = "Handled by the registration flow.";
-      } else if (msg.media_status === "ready" && msg.media_kind === "audio") {
+      } else if (msg.media_status === "ready" && msg.media_kind === "audio" && !msg.audio) {
         note.classList.add("font-semibold");
         note.textContent = msg.transcript_partial ? "AI transcript (partial)" : "AI transcript";
         const transcript = document.createElement("p");
         transcript.className = "mt-1 whitespace-pre-wrap break-words text-sm";
         transcript.textContent = msg.transcript || "Transcript unavailable.";
-        div.append(note, transcript);
+        const original = document.createElement("p");
+        original.className = "mt-1 text-sm text-slate-700";
+        original.textContent = "The original recording was not saved.";
+        div.append(note, transcript, original);
         return;
-      } else if (msg.media_status === "ready" && msg.media_kind === "image") {
+      } else if (msg.media_status === "ready" && ["image", "audio"].includes(msg.media_kind)) {
         if (!selectionMode) {
           const button = document.createElement("button");
           button.type = "button";
           button.className = "mt-2 block min-h-11 rounded-lg border border-indigo-200 bg-indigo-50 px-3 text-sm font-semibold text-indigo-800 focus-visible:outline-2 focus-visible:outline-indigo-600";
-          button.textContent = "View photo";
-          button.onclick = () => showChatPhoto(phone, msg.id, button);
+          button.textContent = msg.media_kind === "audio" ? "Play voice note" : "View photo";
+          button.onclick = () => showChatMedia(phone, msg.id, msg.media_kind, button);
           div.appendChild(button);
         }
         return;
